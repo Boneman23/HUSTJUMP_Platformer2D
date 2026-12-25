@@ -1,5 +1,5 @@
 // GameCoreIntegrationTests.cs -- Integration Test (NUnit) ghép nhiều thành phần lõi
-// Game 2D Platformer "HUST Jump" (đồ án môn OOP) - Thành viên 2: Nguyễn Hồng Nhung
+// Game 2D Platformer "HUST Jump" (đồ án môn OOP)
 //
 // Khác Unit Test (test 1 lớp): các test dưới đây ghép GradeBook + ScoreModel +
 // HealthModel + ScoreSubject để kiểm "một lượt nhặt vật phẩm" chạy đúng từ đầu
