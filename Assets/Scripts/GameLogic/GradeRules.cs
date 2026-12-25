@@ -1,5 +1,5 @@
 // GradeRules.cs -- Mẫu Strategy + Factory/Registry cho vật phẩm điểm (tầng lõi thuần C#)
-// Game 2D Platformer "HUST Jump" (đồ án môn OOP) - Thành viên 2: Nguyễn Hồng Nhung
+// Game 2D Platformer "HUST Jump" (đồ án môn OOP)
 //
 // Vì sao có file này:
 //   GradeEffect.Of() cũ là một switch cố định -> muốn thêm loại điểm mới phải SỬA code cũ (vi phạm OCP).

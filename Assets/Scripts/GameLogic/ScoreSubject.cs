@@ -1,5 +1,5 @@
 // ScoreSubject.cs -- Mẫu Observer tường minh cho điểm số (tầng lõi thuần C#)
-// Game 2D Platformer "HUST Jump" (đồ án môn OOP) - Thành viên 2: Nguyễn Hồng Nhung
+// Game 2D Platformer "HUST Jump" (đồ án môn OOP)
 //
 // Vì sao có file này:
 //   Game đang thông báo đổi điểm bằng C# event (một dạng Observer ngầm). File này
