@@ -36,7 +36,7 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 \begin{itemize}
   \item \textbf{Thành phần A (Chỉ tiêu):} Đóng gói chạy sạch trên máy chấm trong $\le 3$ phút; đủ \texttt{README.md}, bản thực thi, slide, video demo, tệp \texttt{.gitignore} chuẩn Unity; kho Git đạt $\ge 24$ commits rải $\ge 3$ tuần với tỷ lệ đóng góp 40--60\%.
   \item \textbf{Thành phần B (Hiện trạng v1.0):} Kho GitHub công khai đạt đầy đủ hồ sơ chuẩn mực: \texttt{README.md} trực quan (badge, sơ đồ Mermaid, hướng dẫn chơi/test), \texttt{LICENSE} (MIT), \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md}, \texttt{.gitattributes}, biểu mẫu \texttt{.github/}, slide \texttt{docs/report\_OOP.pptx}, 02 bản báo cáo LaTeX/PDF, tệp \texttt{.gitignore} chuẩn Unity loại trừ sạch \texttt{Library/} và thư mục build, cùng gói \texttt{HUSTJUMP\_Build.zip} ($\approx 60{,}4\text{ MB}$).
-  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Kiểm toán đối chiếu trực tiếp ghi nhận \textbf{245/245 tệp} khớp 100\% bản gốc đã build thành công, không có tệp rác. Lịch sử Git ghi nhận \textbf{17 commits} từ ngày 13/12/2026 đến 25/12/2026 với 06 Pull Request.
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Kiểm toán đối chiếu trực tiếp ghi nhận \textbf{251/251 tệp} trong kho mã nguồn, không có tệp rác. Lịch sử Git ghi nhận \textbf{41 commits} từ ngày 13/12/2026 đến 26/12/2026 với nhiều Pull Request.
   \item \textbf{Định hướng v2.0 ($\Delta$):} Chia nhỏ commit theo từng tính năng đơn lẻ (đạt $\ge 24$ commits trên $\ge 3$ tuần), bổ sung Video Demo 3--5 phút gắn trực tiếp trong trang GitHub Release.
 \end{itemize}
 
@@ -59,14 +59,14 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 \subsection{Tiêu chí 2.3 --- Hiệu năng Real-time và cấu hình ngoài}
 \begin{itemize}
   \item \textbf{Thành phần A (Chỉ tiêu):} Nạp tham số từ cấu hình ngoài bằng đường dẫn tương đối (0 đường dẫn cứng \texttt{C:\textbackslash...}); nhánh Real-time dùng \texttt{deltaTime}/\texttt{FixedUpdate}, đạt $30$--$60\text{ FPS}$ ổn định và áp dụng \textit{Object Pool} cho các đối tượng sinh/hủy liên tục.
-  \item \textbf{Thành phần B (Hiện trạng v1.0):} Không tồn tại bất kỳ đường dẫn tuyệt đối cứng nào trong 24 tệp C\#. Physics cập nhật chuẩn trong \texttt{FixedUpdate}, camera cập nhật mượt trong \texttt{LateUpdate}, nền \texttt{ParallaxBackground} chỉ tạo cố định 02 bản sao khi khởi tạo để xoay vòng vô tận không cấp phát bộ nhớ theo từng khung hình.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Không tồn tại bất kỳ đường dẫn tuyệt đối cứng nào trong 28 tệp C\#. Physics cập nhật chuẩn trong \texttt{FixedUpdate}, camera cập nhật mượt trong \texttt{LateUpdate}, nền \texttt{ParallaxBackground} chỉ tạo cố định 02 bản sao khi khởi tạo để xoay vòng vô tận không cấp phát bộ nhớ theo từng khung hình.
   \item \textbf{Định hướng v2.0 ($\Delta$):} Khi bổ sung kẻ địch bắn đạn và hiệu ứng hạt liên tục trong v2.0, áp dụng mẫu \textit{Object Pool} dùng chung cho đạn và hạt hiệu ứng để ngăn suy giảm bộ nhớ (GC spike).
 \end{itemize}
 
 \subsection{Tiêu chí 2.4 --- Chất lượng mã nguồn, Clean Code và quy ước đồng nhất}
 \begin{itemize}
   \item \textbf{Thành phần A (Chỉ tiêu):} Quy ước đặt tên/thư mục thống nhất giữa hai thành viên như một kiến trúc duy nhất, áp dụng DRY loại bỏ mã lặp, không tồn tại dead code hay tệp rác.
-  \item \textbf{Thành phần B (Hiện trạng v1.0):} Đạt mức xuất sắc về độ sạch: 24 tệp C\# phân bố mạch lạc trong 09 thư mục chức năng (1.418 dòng, trung bình $\sim 59$ dòng/tệp), nhất quán chuẩn \textit{PascalCase/camelCase}, mọi trường cấu hình dùng \texttt{[SerializeField] private}. Các khung lặp va chạm được rút gọn vào hai lớp cơ sở trừu tượng \texttt{Collectible} và \texttt{Hazard}.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Đạt mức xuất sắc về độ sạch: 28 tệp C\# phân bố mạch lạc trong 09 thư mục chức năng (1.684 dòng, trung bình $\sim 60$ dòng/tệp), nhất quán chuẩn \textit{PascalCase/camelCase}, mọi trường cấu hình dùng \texttt{[SerializeField] private}. Các khung lặp va chạm được rút gọn vào hai lớp cơ sở trừu tượng \texttt{Collectible} và \texttt{Hazard}.
   \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Mỗi tệp C\# đều có tệp \texttt{.meta} hợp lệ và được tham chiếu trực tiếp trong scene/prefab hoặc bộ test NUnit (0 lớp chết).
 \end{itemize}
 
@@ -120,9 +120,9 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
   \item \textbf{Thành phần A \& B:} Dự án đạt rất tốt \textbf{SRP} (mỗi lớp một trách nhiệm tường minh, không có ``God GameManager'') và \textbf{ISP} (hai giao diện nhỏ gọn \texttt{IDamageable}, \texttt{ICollectible}). Về \textbf{DIP/DI}, nhóm thẳng thắn ghi nhận đây là điểm cần nâng cấp ở v2.0 do một số lớp còn gọi trực tiếp \texttt{GameManager.Instance} và \texttt{LevelManager.Instance} thay vì nhận phụ thuộc qua \textit{Constructor Injection}.
 \end{itemize}
 
-\subsection{Tiêu chí 4.6 --- Ba mẫu thiết kế GoF, Live OCP và đánh đổi thiết kế}
+\subsection{Tiêu chí 4.6 --- Năm mẫu thiết kế GoF, Live OCP và đánh đổi thiết kế}
 \begin{itemize}
-  \item \textbf{Thành phần A \& B:} Hiện thực đúng vai trò \textbf{03 mẫu GoF} thuộc 02 nhóm (\textit{Behavioral}: \textbf{Observer}, \textbf{Template Method}; \textit{Creational}: \textbf{Singleton}). Đặc biệt, cặp \textbf{Observer} (\texttt{Health/GameManager} phát sự kiện, \texttt{HUD} lắng nghe) đóng vai trò cầu nối lỏng xuyên phân hệ TV1 $\leftrightarrow$ TV2.
+  \item \textbf{Thành phần A \& B:} Hiện thực đúng vai trò \textbf{05 mẫu GoF} thuộc 02 nhóm (\textit{Behavioral}: \textbf{Observer}, \textbf{Template Method}, \textbf{Strategy}; \textit{Creational}: \textbf{Singleton}, \textbf{Factory}). Đặc biệt, cặp \textbf{Observer} (\texttt{Health/GameManager} phát sự kiện, \texttt{HUD} lắng nghe) đóng vai trò cầu nối lỏng xuyên phân hệ TV1 $\leftrightarrow$ TV2.
   \item \textbf{Live OCP \& Đánh đổi (W):} Sẵn sàng minh họa mở rộng lớp con mới từ \texttt{Collectible} hoặc \texttt{Hazard} mà không sửa lớp cha (kịch bản \texttt{VP-16}, \texttt{VP-17}). Các nhược điểm của từng mẫu (rò rỉ listener nếu quên hủy đăng ký ở Observer, phụ thuộc ngầm toàn cục ở Singleton, giới hạn kế thừa đơn ở Template Method) được phân tích rõ tại Bảng~\ref{tab:gof}.
 \end{itemize}
 
@@ -130,7 +130,7 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 
 \subsection{Tiêu chí 5.1 --- Ma trận ca test (EP/BVA/State) và Unit Test tách Engine ($\ge 18$)}
 \begin{itemize}
-  \item \textbf{Thành phần A \& B:} Thiết kế đầy đủ ma trận truy vết \textbf{220 kịch bản} (Phụ lục~B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu \textbf{30/30 bài kiểm thử NUnit EditMode PASS} trên assembly thuần \texttt{HustJump.Core} (Phụ lục~C), vượt xa ngưỡng tối thiểu $\ge 18$ Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay \textit{tautology test}).
+  \item \textbf{Thành phần A \& B:} Thiết kế đầy đủ ma trận truy vết \textbf{220 kịch bản} (Phụ lục~B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu \textbf{40/40 bài kiểm thử NUnit EditMode PASS (30 Unit + 10 Integration)} trên assembly thuần \texttt{HustJump.Core} (Phụ lục~C), vượt xa ngưỡng $\ge 18$ Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay \textit{tautology test}).
 \end{itemize}
 
 \subsection{Tiêu chí 5.2 --- Integration Test, Playtest chéo ($\ge 15$) và Bug Log ($\ge 6$)}
@@ -140,5 +140,5 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 
 \subsection{Tiêu chí 5.3 --- Live Fault-Injection, Debugger và bảo vệ Code--Test ($\ge 26$)}
 \begin{itemize}
-  \item \textbf{Thành phần A \& B:} Toàn bộ \textbf{30/30 bài kiểm thử tự động PASS} (vượt định mức $\ge 26$ bài test), sẵn sàng cho kiểm tra đột biến (\textit{Mutation Check / Live Fault-Injection}) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu $[0,5]$, tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem \texttt{VP-18}, \texttt{VP-19} tại Phụ lục~E).
+  \item \textbf{Thành phần A \& B:} Toàn bộ \textbf{40/40 bài kiểm thử tự động PASS} (vượt định mức $\ge 26$ bài test), sẵn sàng cho kiểm tra đột biến (\textit{Mutation Check / Live Fault-Injection}) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu $[0,5]$, tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem \texttt{VP-18}, \texttt{VP-19} tại Phụ lục~E).
 \end{itemize}

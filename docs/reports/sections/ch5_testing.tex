@@ -14,24 +14,24 @@ Chiến lược đảm bảo chất lượng của \textbf{HUST JUMP} kết hợ
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_chart_testing.png}
-  \caption{Phân bố 30 Unit Tests NUnit theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)}
+  \caption{Phân bố 40 test (30 Unit + 10 Integration) theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)}
   \label{fig:chart_testing}
 \end{figure}
 
-\section{Kết quả kiểm thử đơn vị tự động (30/30 Unit Tests PASS)}
+\section{Kết quả kiểm thử tự động (40/40 Tests PASS: 30 Unit + 10 Integration)}
 
-Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \texttt{HustJump.Tests.asmdef}) chứa đúng \textbf{30 phương thức kiểm thử NUnit} chia làm 04 nhóm lớp, đạt tỷ lệ vượt qua \textbf{100\% (30/30 PASS)} mà không cần mở bất kỳ scene nào (Hình~\ref{fig:test_runner}).
+Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \texttt{HustJump.Tests.asmdef}) chứa \textbf{30 phương thức Unit Test} chia 04 nhóm lớp; bổ sung \texttt{GameCoreIntegrationTests.cs} với \textbf{10 Integration Test}, tổng \textbf{40 test} đạt \textbf{100\% (40/40 PASS)} mà không cần mở bất kỳ scene nào (Hình~\ref{fig:test_runner}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{fig_test_runner.png}
-  \caption{Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): \textbf{30/30 tests PASS}}
+  \caption{Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): \textbf{40/40 tests PASS}}
   \label{fig:test_runner}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Tổng hợp 04 nhóm bài kiểm thử đơn vị tự động trên \texttt{HustJump.Core}}
+\caption{Tổng hợp 06 nhóm bài kiểm thử tự động (04 Unit + 02 Integration) trên \texttt{HustJump.Core}}
 \label{tab:unit_summary}
 \footnotesize
 \renewcommand{\arraystretch}{1.24}
@@ -43,8 +43,10 @@ Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \text
 \texttt{GradeEffectTests} & \textbf{7} & Kiểm chứng bảng tác động (\textit{điểm, máu}) của đủ 05 loại \texttt{A}, \texttt{A+}, \texttt{B}, \texttt{C}, \texttt{F}; kiểm chứng bất biến \texttt{A} hồi máu dương và chỉ duy nhất \texttt{F} trừ điểm. & \passbadge\ (7/7) \\
 \texttt{ScoreModelTests} & \textbf{4} & Điểm khởi tạo $= 0$; cộng dồn nhiều vật phẩm; xử lý giảm điểm khi nhặt \texttt{F}; phát sự kiện \texttt{OnScoreChanged} với giá trị mới. & \passbadge\ (4/4) \\
 \texttt{LevelProgressTests} & \textbf{5} & Mặc định chỉ mở màn 1; chặn chỉ số âm/vượt biên; mở khóa tuần tự màn kế; không tràn ở màn cuối; không cộng đúp khi chơi lại màn đã mở. & \passbadge\ (5/5) \\
+\texttt{PickupIntegrationTests} & \textbf{6} & \textit{(Integration)} Ghép \texttt{GradeBook}+\texttt{ScoreModel}+\texttt{HealthModel}: nhặt A/F, chuỗi C$\to$F, chết do F, khớp bảng \texttt{GradeEffect}, Live-OCP \texttt{Register}. & \passbadge\ (6/6) \\
+\texttt{ScoreObserverIntegrationTests} & \textbf{4} & \textit{(Integration)} Mẫu Observer \texttt{ScoreSubject}: attach nhận giá trị đầu, detach ngừng nhận, nhiều observer, chống đăng ký trùng (Mock \texttt{SpyObserver}). & \passbadge\ (4/4) \\
 \midrule
-\textbf{Tổng cộng} & \textbf{30} & \textbf{Đạt 100\% PASS độc lập khỏi UnityEngine (vượt định mức $\ge 18$ Unit Tests \& $\ge 26$ tổng test).} & \passbadge\ (\textbf{30/30}) \\
+\textbf{Tổng cộng} & \textbf{40} & \textbf{Đạt 100\% PASS độc lập khỏi UnityEngine (30 Unit + 10 Integration; vượt $\ge 18$ Unit \& $\ge 26$ tổng test).} & \passbadge\ (\textbf{40/40}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

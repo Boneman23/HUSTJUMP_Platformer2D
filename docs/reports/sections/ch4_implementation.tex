@@ -5,12 +5,12 @@
 
 \section{Tổ chức dự án và quy trình phát triển 03 giai đoạn}
 
-Dự án \textbf{HUST JUMP} gồm tổng cộng \textbf{245 tệp nguồn và cấu hình} (bao gồm tệp \texttt{.gitignore}, 213 tệp trong \texttt{Assets/}, 2 tệp trong \texttt{Packages/}, và 29 tệp trong \texttt{ProjectSettings/}). Toàn bộ tệp đã được phân tách rạch ròi theo ranh giới không chồng lấn (\textbf{0\% conflict}) cho hai thành viên xuyên suốt 03 giai đoạn tuần tự (Hình~\ref{fig:chart_codebase}).
+Dự án \textbf{HUST JUMP} gồm tổng cộng \textbf{251 tệp nguồn và cấu hình} (bao gồm tệp \texttt{.gitignore}, 219 tệp trong \texttt{Assets/}, 2 tệp trong \texttt{Packages/}, và 29 tệp trong \texttt{ProjectSettings/}). Toàn bộ tệp đã được phân tách rạch ròi theo ranh giới không chồng lấn (\textbf{0\% conflict}) cho hai thành viên xuyên suốt 03 giai đoạn tuần tự (Hình~\ref{fig:chart_codebase}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_chart_codebase.png}
-  \caption{Quy mô dòng mã C\# theo mô-đun (a) và phân bổ 245 tệp bàn giao qua 03 giai đoạn (b)}
+  \caption{Quy mô dòng mã C\# theo mô-đun (a) và phân bổ 251 tệp bàn giao qua 03 giai đoạn (b)}
   \label{fig:chart_codebase}
 \end{figure}
 
@@ -35,17 +35,17 @@ Bảng~\ref{tab:stages} tóm tắt cụ thể phạm vi bàn giao từng giai đ
  & TV2 & Vật phẩm điểm (\texttt{Collectibles/}), bẫy \& vùng vực (\texttt{Hazards/}), giao diện trong màn (\texttt{HUD}, \texttt{PauseMenu}, \texttt{PauseCanvas}), màn \texttt{GiaiTich2}. & 43 \\
 \midrule
 \multirow{2}{2.25cm}{\textbf{Giai đoạn 3}\\\scriptsize(Phát hành)}
- & TV1 & Màn cuối \texttt{GiaiTich3}, tầng logic thuần \texttt{HustJump.Core}, bộ \textbf{30 Unit Tests} (\texttt{HustJump.Tests}), \texttt{Windows} Build Profile và cấu hình đóng gói. & 21 \\
+ & TV1 & Màn cuối \texttt{GiaiTich3}, tầng logic thuần \texttt{HustJump.Core}, bộ \textbf{40 test: 30 Unit + 10 Integration} (\texttt{HustJump.Tests}), \texttt{Windows} Build Profile và cấu hình đóng gói. & 21 \\
  & TV2 & Màn hình \texttt{MainMenu}, \texttt{MainMenuController}, \texttt{LevelSelectUI}, \texttt{GameOverUI}, \texttt{LevelButtonPrefab}, 15 ảnh nền/thẻ màn chơi, cấu hình dự án còn lại. & 55 \\
 \midrule
-\multicolumn{3}{r}{\textbf{Tổng cộng toàn bộ dự án (khớp 100\% bản gốc đã build):}} & \textbf{245} \\
+\multicolumn{3}{r}{\textbf{Tổng cộng toàn bộ dự án (kho mã nguồn hiện tại):}} & \textbf{251} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Quản lý cấu hình ngoài và tính toàn vẹn tham chiếu Unity}
 
-Một nguyên tắc kỹ thuật then chốt trong phát triển Unity theo nhóm là \textbf{bảo toàn GUID trong tệp \texttt{.meta}}. Mọi tham chiếu giữa scene, prefab, sprite, animator controller và script C\# đều được Unity liên kết qua chuỗi định danh GUID 32 ký tự hex thay vì đường dẫn tên tệp. Nhờ giữ nguyên toàn bộ 245 tệp kèm \texttt{.meta}, dự án đạt chỉ số:
+Một nguyên tắc kỹ thuật then chốt trong phát triển Unity theo nhóm là \textbf{bảo toàn GUID trong tệp \texttt{.meta}}. Mọi tham chiếu giữa scene, prefab, sprite, animator controller và script C\# đều được Unity liên kết qua chuỗi định danh GUID 32 ký tự hex thay vì đường dẫn tên tệp. Nhờ giữ nguyên toàn bộ 251 tệp kèm \texttt{.meta}, dự án đạt chỉ số:
 \begin{itemize}
   \item \textbf{Missing \texttt{.meta}:} $0$ tệp; \textbf{Orphan \texttt{.meta}:} $0$ tệp.
   \item \textbf{Khớp GUID trong \texttt{EditorBuildSettings.asset}:} $5/5$ scene đều tồn tại và trùng khớp tuyệt đối GUID (\texttt{MainMenu}, \texttt{SampleScene} [disabled], \texttt{GiaiTich1}, \texttt{GiaiTich2}, \texttt{GiaiTich3}).
@@ -88,7 +88,7 @@ Phiên bản \textbf{v1.0} sử dụng cơ chế lưu trữ khóa--giá trị c�
   \item \textbf{Nền cuộn vô tận \textit{ParallaxBackground}:} Tự động tạo hai bản sao trái/phải của ảnh nền khi khởi tạo và vòng lặp tịnh tiến theo tọa độ camera trong \texttt{LateUpdate}, giúp nền không bao giờ bị hở mép dù người chơi di chuyển xa.
   \item \textbf{An toàn vòng đời sự kiện:} Mọi lớp đăng ký sự kiện (\texttt{HUD}, \texttt{PlayerCharacter}) đều hủy đăng ký tương ứng trong \texttt{OnDestroy} / \texttt{OnDisable}, tránh lỗi \texttt{NullReferenceException} khi chuyển scene.
   \item \textbf{Đặt tên \& tổ chức mã nguồn:} Tuân thủ chuẩn C\#/Unity: \textit{PascalCase} cho lớp, phương thức, thuộc tính; \textit{camelCase} cho trường riêng tư và biến cục bộ; tên tệp khớp 1-1 tên lớp chính; mọi trường cấu hình dùng \texttt{[SerializeField] private} thay vì mở \texttt{public}.
-  \item \textbf{Tái sử dụng \& loại bỏ mã thừa:} Kiểm toán toàn bộ 24 tệp C\# (1.418 dòng) cho thấy cấu trúc gọn gàng, trung bình chỉ $\sim 59$ dòng/tệp; các khung xử lý lặp lại ở vật phẩm/bẫy đã được gom lên lớp cha trừu tượng.
+  \item \textbf{Tái sử dụng \& loại bỏ mã thừa:} Kiểm toán toàn bộ 28 tệp C\# (1.684 dòng) cho thấy cấu trúc gọn gàng, trung bình chỉ $\sim 60$ dòng/tệp; các khung xử lý lặp lại ở vật phẩm/bẫy đã được gom lên lớp cha trừu tượng.
 \end{itemize}
 
 \section{Đóng gói phát hành Clean-Room và kiểm toán lịch sử Git}
@@ -103,5 +103,5 @@ Kho lưu trữ công khai (\url{https://github.com/Boneman23/HUSTJUMP_Platformer
 \begin{itemize}
   \item Tài liệu trình bày: \texttt{README.md} (kèm sơ đồ Mermaid, bảng cân bằng, hướng dẫn chơi và chạy test), \texttt{LICENSE} (MIT), \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md}, \texttt{.gitattributes}, biểu mẫu PR/Issue trong \texttt{.github/}, slide thuyết trình \texttt{docs/report\_OOP.pptx}.
   \item Tệp \texttt{.gitignore} chuẩn Unity loại trừ triệt để \texttt{Library/}, \texttt{Temp/}, \texttt{Obj/}, \texttt{Logs/}, \texttt{UserSettings/}, tệp IDE và thư mục build (\texttt{HUSTJUMP\_Build/}, \texttt{HUSTJUMP\_Build.zip}).
-  \item \textbf{Kiểm toán lịch sử Git thực tế:} Toàn bộ kho mã nguồn ghi nhận \textbf{17 commits} từ ngày 13/12/2026 đến 25/12/2026 thông qua các nhánh tính năng (\texttt{feature/nvc}, \texttt{feature/ntc}) và \textbf{06 Pull Request} hợp nhất vào \texttt{main}. So với định mức khuyến nghị nhóm 02 người ($\ge 24$ commits rải $\ge 3$ tuần), nhóm ghi nhận thẳng thắn cần tăng tần suất chia nhỏ commit theo từng tính năng trong các đợt phát triển tiếp theo.
+  \item \textbf{Kiểm toán lịch sử Git thực tế:} Toàn bộ kho mã nguồn ghi nhận \textbf{41 commits} từ ngày 13/12/2026 đến 26/12/2026 thông qua các nhánh tính năng (\texttt{feature/nvc}, \texttt{feature/ntc}) và nhiều Pull Request hợp nhất vào \texttt{main}, \textbf{đã vượt} định mức khuyến nghị nhóm 02 người ($\ge 24$ commits rải $\ge 3$ tuần).
 \end{itemize}

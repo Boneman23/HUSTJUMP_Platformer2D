@@ -187,5 +187,5 @@ Một thách thức kinh điển khi kiểm thử dự án Unity là sự phụ 
 \begin{itemize}
   \item Lớp \texttt{PlayerCharacter} đóng vai trò lớp biên thu nhận tín hiệu bàn phím (\textit{Horizontal}, \textit{Jump}), sau đó ủy quyền hoàn toàn thao tác vật lý cho \texttt{PhysicsController2D} và quản lý sinh mệnh cho \texttt{Health}.
   \item Lớp \texttt{HUD} chỉ đăng ký sự kiện hiển thị, không đọc phím và không giữ bất kỳ luật chơi nào.
-  \item Tầng miền thuần \texttt{HustJump.Core} (\texttt{GameCore.cs}) hoàn toàn \textbf{không sử dụng} \texttt{UnityEngine}, đóng gói bốn khối logic chuẩn: \texttt{GradeEffect}, \texttt{HealthModel}, \texttt{ScoreModel} và \texttt{LevelProgress}. Đây chính là nền tảng cho phép thực thi bộ 30 Unit Tests tốc độ cao trong chế độ \textit{EditMode}.
+  \item Tầng miền thuần \texttt{HustJump.Core} (\texttt{GameCore.cs}) hoàn toàn \textbf{không sử dụng} \texttt{UnityEngine}, đóng gói các khối logic chuẩn: \texttt{GradeEffect}, \texttt{HealthModel}, \texttt{ScoreModel}, \texttt{LevelProgress}, cùng \texttt{GradeBook} (Strategy/Factory) và \texttt{ScoreSubject} (Observer). Đây chính là nền tảng cho phép thực thi bộ 40 test (30 đơn vị + 10 tích hợp) tốc độ cao trong chế độ \textit{EditMode}.
 \end{itemize}

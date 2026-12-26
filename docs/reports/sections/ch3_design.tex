@@ -5,7 +5,7 @@
 
 \section{Kiến trúc phân tầng 03 tầng (Package Diagram)}
 
-Mã nguồn trò chơi gồm 24 tệp C\# được quy hoạch thành 09 thư mục chức năng và gom nhóm thành \textbf{03 tầng kiến trúc} rõ ràng (Hình~\ref{fig:package_tiers}), tuân thủ nghiêm ngặt nguyên tắc phụ thuộc một chiều từ tầng trên xuống tầng dưới.
+Mã nguồn trò chơi gồm 28 tệp C\# được quy hoạch thành 09 thư mục chức năng và gom nhóm thành \textbf{03 tầng kiến trúc} rõ ràng (Hình~\ref{fig:package_tiers}), tuân thủ nghiêm ngặt nguyên tắc phụ thuộc một chiều từ tầng trên xuống tầng dưới.
 
 \begin{figure}[H]
   \centering
@@ -125,20 +125,20 @@ Về mặt nguyên lý \textbf{SOLID}, nhóm đánh giá khách quan mức độ
   \item \textbf{DIP (Dependency Inversion) --- điểm cần nâng cấp ở v2.0:} Tầng \texttt{Hazard} và \texttt{HUD} đã phụ thuộc vào trừu tượng/sự kiện, nhưng một số lớp vẫn gọi trực tiếp điểm truy cập tĩnh \texttt{GameManager.Instance} và \texttt{LevelManager.Instance} thay vì tiêm phụ thuộc qua \textit{Constructor Injection}. Hạn chế này được đưa thẳng vào kế hoạch tái cấu trúc phiên bản \textbf{v2.0}.
 \end{itemize}
 
-\section{Ba mẫu thiết kế GoF và phân tích đánh đổi}
+\section{Năm mẫu thiết kế GoF và phân tích đánh đổi}
 
-Hình~\ref{fig:gof} minh họa cấu trúc vai trò của 03 mẫu thiết kế GoF được cài đặt thực tế trong hệ thống (thuộc 02 nhóm: \textit{Behavioral} và \textit{Creational}).
+Hình~\ref{fig:gof} minh họa cấu trúc vai trò của các mẫu thiết kế GoF được cài đặt thực tế trong hệ thống (thuộc 02 nhóm: \textit{Behavioral} và \textit{Creational}). Ngoài ba mẫu nền tảng, phiên bản cuối bổ sung \textbf{Strategy} và \textbf{Factory} qua lớp \texttt{GradeBook} cho luật vật phẩm điểm (hỗ trợ Live-OCP) và \textbf{Observer} tường minh qua \texttt{ScoreSubject}.
 
 \begin{figure}[H]
   \centering
   \resizebox{\textwidth}{!}{\DiagramGoFPatterns}
-  \caption{Sơ đồ vai trò kiến trúc của 03 mẫu thiết kế GoF áp dụng trong HUST JUMP}
+  \caption{Sơ đồ vai trò kiến trúc của các mẫu thiết kế GoF áp dụng trong HUST JUMP}
   \label{fig:gof}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Phân tích chi tiết bài toán, vai trò GoF và đánh đổi thiết kế của 03 mẫu}
+\caption{Phân tích chi tiết bài toán, vai trò GoF và đánh đổi thiết kế của 05 mẫu}
 \label{tab:gof}
 \footnotesize
 \renewcommand{\arraystretch}{1.26}
@@ -149,6 +149,8 @@ Hình~\ref{fig:gof} minh họa cấu trúc vai trò của 03 mẫu thiết kế 
 \textbf{Observer}\newline(Behavioral) & Lõi game (\texttt{Health}, \texttt{GameManager}) phải gọi trực tiếp \texttt{UnityEngine.UI} để cập nhật HUD. & \textit{Subject:} \texttt{Health}, \texttt{GameManager}.\newline \textit{Observer:} \texttt{HUD} (cập nhật text), \texttt{PlayerCharacter} (xử lý tử vong). Đăng ký ở \texttt{Start/OnEnable}, hủy ở \texttt{OnDestroy/OnDisable}. & Dễ gây rò rỉ bộ nhớ hoặc lỗi \texttt{NullReference} nếu quên hủy đăng ký; khó lần dấu thứ tự thực thi khi có nhiều listener. \\
 \textbf{Singleton}\newline(Creational) & Nhiều đối tượng rải rác trong scene phải truyền tay tham chiếu đến bộ điều phối màn chơi. & \textit{Singleton:} \texttt{GameManager} (sống theo từng màn), \texttt{LevelManager} (\texttt{DontDestroyOnLoad} sống xuyên màn), bảo vệ chống bản sao kép tại \texttt{Awake()}. & Tạo phụ thuộc ngầm toàn cục, vi phạm DIP chặt và làm tăng khó khăn khi viết kiểm thử đơn vị cô lập (phải tách \texttt{HustJump.Core}). \\
 \textbf{Template Method}\newline(Behavioral) & Lặp lại khung kiểm tra va chạm Trigger 2D và lọc đối tượng ở từng vật phẩm/bẫy. & \textit{AbstractClass:} \texttt{Collectible}, \texttt{Hazard} cố định khung \texttt{OnTriggerEnter2D}.\newline \textit{ConcreteClass:} \texttt{GradeCollectible} ghi đè \texttt{Collect()}, \texttt{Trap} ghi đè \texttt{ApplyHazard()}. & Phụ thuộc vào cây kế thừa tĩnh; số lượng lớp con tăng khi thêm biến thể hành vi rất khác biệt. \\
+\textbf{Strategy}\newline(Behavioral) & Chuỗi \texttt{switch} cố định trong \texttt{GradeEffect} khiến thêm loại điểm mới phải sửa mã cũ (vi phạm OCP). & \textit{Strategy:} \texttt{IGradeRule}; \textit{ConcreteStrategy:} \texttt{GradeRule} cho từng loại điểm; \texttt{GradeBook.ApplyPickup} chọn luật rồi áp vào \texttt{ScoreModel}+\texttt{HealthModel}. & Tăng số lớp nhỏ; cần quản lý vòng đời bảng luật. \\
+\textbf{Factory}\newline(Creational) & Khởi tạo và tra cứu luật điểm rải rác, khó mở rộng ``nóng''. & \textit{Factory/Registry:} \texttt{GradeBook} tạo \& đăng ký \texttt{IGradeRule}; \texttt{Register()} cho phép thêm/ghi đè luật lúc chạy (Live-OCP) mà không sửa lớp cũ. & Lạm dụng Registry dễ che giấu phụ thuộc; cần khóa khi đa luồng. \\
 \bottomrule
 \end{tabularx}
 \end{table}

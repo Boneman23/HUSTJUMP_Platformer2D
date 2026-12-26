@@ -31,12 +31,12 @@ Bảng~\ref{tab:rubric_20} rà soát toàn diện \textbf{20/20 tiêu chí} (t�
 1.1 & Quy mô PCU ($\ge 7$--$10$) \& $\ge 8$ UC chia đều & 10 UC chia đều 5/5 TV1--TV2; 3 màn Giải Tích + Menu. & Đủ UC; còn thiếu 4 màn so với định mức $\ge 7$ PCU. & \warnbadge \\
 1.2 & Save/Load 2 phân hệ, JSON \& HighScore & \texttt{PlayerPrefs} lưu mở khóa + điểm/máu/vị trí chơi dở. & Chưa dùng JSON ngoài để nạp màn \& chưa có bảng HighScore. & \warnbadge \\
 1.3 & Chiều sâu ($\ge 4$ Enemy, $\ge 4$ Item) \& Balancing & 5 loại vật phẩm điểm (\texttt{C,B,A,A+,F}), bảng cân bằng rõ. & Chưa có kẻ địch AI; vật phẩm \texttt{F} chưa đặt vào scene. & \warnbadge \\
-1.4 & Clean-room $\le 3$p, Hồ sơ \& Git ($\ge 24$ commits) & Build Windows sạch, README/LICENSE/Slide/Báo cáo, \texttt{.gitignore} chuẩn. & Git hiện có 17 commits (cần tăng lên $\ge 24$ commits rải $\ge 3$ tuần). & \warnbadge \\
+1.4 & Clean-room $\le 3$p, Hồ sơ \& Git ($\ge 24$ commits) & Build Windows sạch, README/LICENSE/Slide/Báo cáo, \texttt{.gitignore} chuẩn. & Git hiện có 41 commits ($\ge 24$, rải $\ge 3$ tuần) --- đã đạt. & \passbadge \\
 \midrule
 2.1 & Vòng đời UI/HUD, Reset sạch \& Game Feel & Chuỗi Menu $\to$ Chơi $\to$ Pause $\to$ GameOver $\to$ Replay sạch lỗi. & Bổ sung màn Victory riêng và hệ thống BGM/SFX tắt--mở. & \warnbadge \\
 2.2 & Ổn định End-to-End \& \texttt{CustomException} & 0 crash vòng chơi chính, \textit{Reset} vận tốc khi hồi sinh. & Chưa xây cây \texttt{CustomException} riêng cho lưu/nạp tệp hỏng. & \warnbadge \\
 2.3 & Hiệu năng Real-time \& Config ngoài & Dùng \texttt{FixedUpdate}, \texttt{SmoothDamp}, \texttt{Parallax} mượt. & Chưa triển khai \textit{Object Pool} (cần khi có nhiều đạn/quái ở v2.0). & \warnbadge \\
-2.4 & Clean Code, DRY \& Quy ước đồng nhất & 24 tệp C\# sạch, đặt tên PascalCase/camelCase nhất quán, 0 dead code. & Duy trì chuẩn khi refactor gọi sang \texttt{HustJump.Core}. & \passbadge \\
+2.4 & Clean Code, DRY \& Quy ước đồng nhất & 28 tệp C\# sạch, đặt tên PascalCase/camelCase nhất quán, 0 dead code. & Duy trì chuẩn khi refactor gọi sang \texttt{HustJump.Core}. & \passbadge \\
 \midrule
 3.1 & Luật chơi, UC \& Game Loop $\leftrightarrow$ Code & 100\% luật chơi \& 10 UC ánh xạ rõ lớp điều phối/miền. & Chuyển phần luật trong \texttt{GameManager} sang dịch vụ thuần khi mở rộng. & \passbadge \\
 3.2 & Mô hình miền ($\ge 13$ lớp thực chất) & 22 kiểu UML + 4 lớp \texttt{HustJump.Core}, mỗi lớp đều có hành vi. & Bổ sung lớp cấu hình nạp JSON khi dữ liệu hóa màn chơi. & \passbadge \\
@@ -47,11 +47,11 @@ Bảng~\ref{tab:rubric_20} rà soát toàn diện \textbf{20/20 tiêu chí} (t�
 4.3 & Package $\ge 3$ tầng \& Tách lõi Engine & 3 tầng rõ ràng; \texttt{HustJump.Core} không dùng \texttt{UnityEngine}, 0 vòng lặp. & Gắn trực tiếp MonoBehaviour gọi xuống \texttt{HustJump.Core}. & \passbadge \\
 4.4 & Đóng gói bất biến, Đa hình \& LSP & Bất biến $0\le\text{HP}\le 5$, \texttt{private set}, 0 downcast \texttt{is/as}. & Trình diễn Cross-Module LSP khi thêm lớp con Enemy bên TV2. & \passbadge \\
 4.5 & SOLID cấu trúc (SRP, ISP, DIP/DI) & Đạt SRP và ISP gọn nhẹ (\texttt{IDamageable}, \texttt{ICollectible}). & Thay dần gọi tĩnh \texttt{Instance} bằng Constructor Injection/DI. & \warnbadge \\
-4.6 & $\ge 3$ GoF Pattern, Live OCP \& Đánh đổi & 2 mẫu thực chất (\textbf{Observer}, \textbf{Template Method}) + \textbf{Singleton} đơn giản. & Lưu ý quy tắc mục 4.6 (không tính Singleton tầm thường); v2.0 thêm Strategy/Factory cho AI quái. & \warnbadge \\
+4.6 & $\ge 3$ GoF Pattern, Live OCP \& Đánh đổi & 04 mẫu thực chất (\textbf{Observer}, \textbf{Template Method}, \textbf{Strategy}, \textbf{Factory}) + \textbf{Singleton}; Live-OCP qua \texttt{GradeBook.Register}. & Vượt yêu cầu $\ge 3$ mẫu (không tính Singleton). & \passbadge \\
 \midrule
-5.1 & Ma trận EP/BVA/State \& $\ge 18$ Unit Tests & Ma trận 220 kịch bản; \textbf{30/30 Unit Tests NUnit} tách Engine. & Bổ sung Stub/Mock tiêm qua Interface cho dịch vụ lưu trữ/input. & \passbadge \\
+5.1 & Ma trận EP/BVA/State \& $\ge 18$ Unit Tests & Ma trận 220 kịch bản; \textbf{30 Unit + 10 Integration} tách Engine, có Mock/Stub (\texttt{SpyObserver}). & Mở rộng Stub cho dịch vụ lưu trữ/input. & \passbadge \\
 5.2 & $\ge 8$ Integration, Playtest ($\ge 15$) \& Bug Log ($\ge 6$) & Có Bug Log 6 lỗi thực tế và kiểm thử thủ công qua màn. & Tự động hóa thêm \textit{Integration Test} Save/Load JSON \& PlayMode. & \warnbadge \\
-5.3 & Live Fault-Injection, Debug \& $\ge 26$ Tests & \textbf{30/30 Automated Tests PASS} (vượt ngưỡng $\ge 26$). & Thực hiện tiêm lỗi trực tiếp \& thao tác Debugger khi bảo vệ. & \passbadge \\
+5.3 & Live Fault-Injection, Debug \& $\ge 26$ Tests & \textbf{40/40 Automated Tests PASS} (vượt ngưỡng $\ge 26$). & Thực hiện tiêm lỗi trực tiếp \& thao tác Debugger khi bảo vệ. & \passbadge \\
 \end{longtable}
 \endgroup
 
@@ -60,7 +60,7 @@ Bảng~\ref{tab:rubric_20} rà soát toàn diện \textbf{20/20 tiêu chí} (t�
 Theo quy chế chấm điểm MI4090, điểm tổng kết chịu sự kiểm soát của hai cổng khách quan:
 \begin{itemize}
   \item \textbf{Cổng 1 ($G_{\text{Product}}$):} Kiểm chứng khả năng chạy sạch End-to-End (Clean-room) và tỷ lệ khối lượng thực chất. Nhờ sản phẩm \textbf{HUST JUMP v1.0} chạy mượt xuyên suốt từ Menu $\to$ 3 màn Giải Tích $\to$ Pause/Tiếp tục $\to$ Game Over $\to$ Chơi lại và đóng gói Windows hoàn chỉnh, sản phẩm vượt ngưỡng vận hành cơ bản nhưng cần bổ sung số lượng màn chơi và kẻ địch AI để đạt trọn vẹn định mức Nhóm 02 người.
-  \item \textbf{Cổng 2 ($G_{\text{Epistemic}}$):} Đánh giá trực tiếp qua Trục II (chiếm 60\% tổng điểm) gồm đối chiếu UML--Code, phân tích $O(\cdot)$, thiết kế GoF, Live OCP và bộ \textbf{30/30 Unit Tests PASS} --- đây là thế mạnh nổi trội nhất của dự án hiện tại.
+  \item \textbf{Cổng 2 ($G_{\text{Epistemic}}$):} Đánh giá trực tiếp qua Trục II (chiếm 60\% tổng điểm) gồm đối chiếu UML--Code, phân tích $O(\cdot)$, thiết kế GoF, Live OCP và bộ \textbf{40/40 Tests PASS} --- đây là thế mạnh nổi trội nhất của dự án hiện tại.
 \end{itemize}
 
 \begin{figure}[H]
@@ -75,9 +75,9 @@ Theo quy chế chấm điểm MI4090, điểm tổng kết chịu sự kiểm so
 \textbf{Những kết quả đã đạt vững chắc:}
 \begin{itemize}
   \item Trò chơi vận hành trọn vẹn vòng đời cơ bản với mỹ thuật \textit{pixel-art} đồng bộ chủ đề Đại học Bách khoa Hà Nội, mang tính nhận diện và hoàn thiện thị giác cao.
-  \item Mô hình hướng đối tượng rõ ràng, nhất quán: 22 kiểu UML + 4 lớp thuần C\#, 06 quan hệ UML đúng ngữ nghĩa, 03 mẫu GoF thực chất (Observer, Singleton, Template Method), 04 thuật toán lõi có phân tích toán học và $O(1)$/frame.
-  \item Tách riêng assembly kiểm thử thuần \texttt{HustJump.Core}, vượt qua \textbf{30/30 EditMode Unit Tests PASS} (vượt định mức $\ge 18$ Unit Tests và $\ge 26$ tổng test).
-  \item Quy trình bàn giao GitHub công khai chuẩn mực: 245/245 tệp khớp 100\% bản gốc đã build, 0 lỗi \texttt{.meta}, đầy đủ \texttt{README.md}, \texttt{LICENSE}, \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md} và bản dựng Windows.
+  \item Mô hình hướng đối tượng rõ ràng, nhất quán: 22 kiểu UML + 9 lớp thuần C\#, 06 quan hệ UML đúng ngữ nghĩa, 05 mẫu GoF (Observer, Singleton, Template Method, Strategy, Factory), 04 thuật toán lõi có phân tích toán học và $O(1)$/frame.
+  \item Tách riêng assembly kiểm thử thuần \texttt{HustJump.Core}, vượt qua \textbf{40/40 EditMode Tests PASS: 30 Unit + 10 Integration} (vượt $\ge 18$ Unit và $\ge 26$ tổng test).
+  \item Quy trình bàn giao GitHub công khai chuẩn mực: 251/251 tệp trong kho mã nguồn, 0 lỗi \texttt{.meta}, đầy đủ \texttt{README.md}, \texttt{LICENSE}, \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md} và bản dựng Windows.
 \end{itemize}
 
 \textbf{Những hạn chế cần khắc phục (được chuyển hóa trực tiếp sang v2.0):}
@@ -117,6 +117,6 @@ Theo quy chế chấm điểm MI4090, điểm tổng kết chịu sự kiểm so
 
 Đồ án \textbf{HUST JUMP} đã hoàn thành trọn vẹn mục tiêu xây dựng một sản phẩm trò chơi 2D Platformer hoàn chỉnh mang đậm dấu ấn sinh viên Đại học Bách khoa Hà Nội, đồng thời minh chứng thực chất quá trình áp dụng kỹ thuật \textbf{Lập trình hướng đối tượng} từ giai đoạn khảo sát, phân tích miền, thiết kế UML/SOLID/GoF đến kiểm thử đơn vị độc lập engine và đóng gói phát hành.
 
-Bốn kết quả cốt lõi đáng chú ý của phiên bản \textbf{v1.0} gồm: (1) sản phẩm thực chạy xuyên suốt trên Windows gồm Menu, 03 màn \textit{Giải Tích 1--3}, Chọn màn thẻ pixel-art, Pause có lưu trạng thái dở và Game Over; (2) kiến trúc 03 tầng sạch đẹp với 22 kiểu UML, 06 quan hệ chuẩn và 03 mẫu GoF thực chất; (3) bộ \textbf{30/30 Unit Tests NUnit PASS} chạy cô lập trên assembly \texttt{HustJump.Core}; và (4) quy trình tích hợp nhóm 02 thành viên đạt \textbf{0\% xung đột tệp} trên GitHub.
+Bốn kết quả cốt lõi đáng chú ý của phiên bản \textbf{v1.0} gồm: (1) sản phẩm thực chạy xuyên suốt trên Windows gồm Menu, 03 màn \textit{Giải Tích 1--3}, Chọn màn thẻ pixel-art, Pause có lưu trạng thái dở và Game Over; (2) kiến trúc 03 tầng sạch đẹp với 22 kiểu UML, 06 quan hệ chuẩn và 05 mẫu GoF; (3) bộ \textbf{40/40 Tests NUnit PASS (30 Unit + 10 Integration)} chạy cô lập trên assembly \texttt{HustJump.Core}; và (4) quy trình tích hợp nhóm 02 thành viên đạt \textbf{0\% xung đột tệp} trên GitHub.
 
 Trong giai đoạn tiếp theo, nhóm kiến nghị tập trung ưu tiên thực hiện 05 hạng mục của lộ trình \textbf{v2.0} (mở rộng màn chơi, kẻ địch AI, lưu trữ JSON kèm \texttt{CustomException}, âm thanh, và refactor Dependency Injection) để đưa dự án đáp ứng trọn vẹn mức xuất sắc trên cả hai trục đánh giá của học phần \textbf{MI4090}.

@@ -271,7 +271,7 @@
   \foreach \i/\j in {c1/c2,c2/c3,c3/c4,c4/c5,c5/c6} \draw[arr] (\i.south) -- (\j.north);
 \end{tikzpicture}}
 
-% 8. Sơ đồ vai trò 3 mẫu thiết kế GoF
+% 8. Sơ đồ vai trò 5 mẫu thiết kế GoF (3 hàng trên + 2 hàng dưới)
 \newcommand{\DiagramGoFPatterns}{%
 \begin{tikzpicture}[
   font=\sffamily\tiny,
@@ -279,30 +279,50 @@
   role/.style={rectangle, rounded corners=2pt, draw=BorderGray, fill=white, minimum width=4.18cm, minimum height=0.72cm, align=center},
   arr/.style={-{Stealth[length=2mm]}, thick, color=HustNavy}
 ]
+  % ===== HÀNG TRÊN (Y = 2.35) =====
   % Pattern 1: Observer
-  \node[card, draw=HustNavy, fill=HustLight] at (-4.95, 0) {};
-  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustNavy] at (-4.95, 1.65) {1. OBSERVER (Behavioral)};
-  \node[role] (o1) at (-4.95, 0.85) {\textbf{Subject}\\Health · GameManager};
-  \node[role] (o2) at (-4.95, -0.25) {\textbf{Event Channels}\\OnChanged · OnDied · OnScoreChanged};
-  \node[role] (o3) at (-4.95, -1.35) {\textbf{Observer}\\HUD · PlayerCharacter};
+  \node[card, draw=HustNavy, fill=HustLight] at (-4.95, 2.35) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustNavy] at (-4.95, 4.00) {1. OBSERVER (Behavioral)};
+  \node[role] (o1) at (-4.95, 3.20) {\textbf{Subject}\\Health · GameManager · ScoreSubject};
+  \node[role] (o2) at (-4.95, 2.10) {\textbf{Event Channels}\\OnChanged · OnDied · OnScoreChanged};
+  \node[role] (o3) at (-4.95, 1.00) {\textbf{Observer}\\HUD · PlayerCharacter · IScoreObserver};
   \draw[arr, dashed, HustRed] (o1) -- (o2);
   \draw[arr, dashed, HustRed] (o2) -- (o3);
 
   % Pattern 2: Singleton
-  \node[card, draw=HustGold, fill=HustTintGold] at (0, 0) {};
-  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustGold] at (0, 1.65) {2. SINGLETON (Creational)};
-  \node[role] (s1) at (0, 0.85) {\textbf{Global Access Point}\\GameManager.Instance · LevelManager.Instance};
-  \node[role] (s2) at (0, -0.25) {\textbf{Lifecycle Guard}\\Awake() chống trùng bản sao};
-  \node[role] (s3) at (0, -1.35) {\textbf{Scope}\\Theo màn / DontDestroyOnLoad};
+  \node[card, draw=HustGold, fill=HustTintGold] at (0, 2.35) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustGold] at (0, 4.00) {2. SINGLETON (Creational)};
+  \node[role] (s1) at (0, 3.20) {\textbf{Global Access Point}\\GameManager.Instance · LevelManager.Instance};
+  \node[role] (s2) at (0, 2.10) {\textbf{Lifecycle Guard}\\Awake() chống trùng bản sao};
+  \node[role] (s3) at (0, 1.00) {\textbf{Scope}\\Theo màn / DontDestroyOnLoad};
   \draw[arr, HustGold] (s1) -- (s2);
   \draw[arr, HustGold] (s2) -- (s3);
 
   % Pattern 3: Template Method
-  \node[card, draw=HustRed, fill=HustTintRed] at (4.95, 0) {};
-  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustRed] at (4.95, 1.65) {3. TEMPLATE METHOD (Behavioral)};
-  \node[role] (t1) at (4.95, 0.85) {\textbf{AbstractClass (Khung cố định)}\\Collectible · Hazard (OnTriggerEnter2D)};
-  \node[role] (t2) at (4.95, -0.25) {\textbf{Abstract Hook (Bước biến đổi)}\\Collect(player) · ApplyHazard(target)};
-  \node[role] (t3) at (4.95, -1.35) {\textbf{ConcreteClass (Ghi đè)}\\GradeCollectible · Trap};
+  \node[card, draw=HustRed, fill=HustTintRed] at (4.95, 2.35) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustRed] at (4.95, 4.00) {3. TEMPLATE METHOD (Behavioral)};
+  \node[role] (t1) at (4.95, 3.20) {\textbf{AbstractClass (Khung cố định)}\\Collectible · Hazard (OnTriggerEnter2D)};
+  \node[role] (t2) at (4.95, 2.10) {\textbf{Abstract Hook (Bước biến đổi)}\\Collect(player) · ApplyHazard(target)};
+  \node[role] (t3) at (4.95, 1.00) {\textbf{ConcreteClass (Ghi đè)}\\GradeCollectible · Trap};
   \draw[arr, HustRed] (t1) -- (t2);
   \draw[arr, HustRed] (t2) -- (t3);
+
+  % ===== HÀNG DƯỚI (Y = -2.35) =====
+  % Pattern 4: Strategy
+  \node[card, draw=HustRed, fill=HustTintRed] at (-2.5, -2.35) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustRed] at (-2.5, -0.70) {4. STRATEGY (Behavioral)};
+  \node[role] (g1) at (-2.5, -1.50) {\textbf{Strategy (Giao diện luật)}\\IGradeRule};
+  \node[role] (g2) at (-2.5, -2.60) {\textbf{ConcreteStrategy}\\GradeRule (mỗi loại điểm A/B/C/A+/F)};
+  \node[role] (g3) at (-2.5, -3.70) {\textbf{Context / Áp dụng}\\GradeBook.ApplyPickup → Score + Health};
+  \draw[arr, HustRed] (g1) -- (g2);
+  \draw[arr, HustRed] (g2) -- (g3);
+
+  % Pattern 5: Factory / Registry
+  \node[card, draw=HustGold, fill=HustTintGold] at (2.5, -2.35) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustGold] at (2.5, -0.70) {5. FACTORY / REGISTRY (Creational)};
+  \node[role] (f1) at (2.5, -1.50) {\textbf{Factory + Registry}\\GradeBook};
+  \node[role] (f2) at (2.5, -2.60) {\textbf{Tạo \& đăng ký}\\Register(IGradeRule) — Live-OCP};
+  \node[role] (f3) at (2.5, -3.70) {\textbf{Sản phẩm}\\IGradeRule theo GradeType};
+  \draw[arr, HustGold] (f1) -- (f2);
+  \draw[arr, HustGold] (f2) -- (f3);
 \end{tikzpicture}}

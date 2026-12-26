@@ -51,6 +51,26 @@
 \end{longtable}
 \endgroup
 
+\section{Danh mục 10 Integration Test (\texttt{GameCoreIntegrationTests.cs})}
+Khác với Unit Test (kiểm 1 lớp), các ca dưới đây ghép nhiều thành phần lõi để kiểm một lượt nghiệp vụ hoàn chỉnh (nhặt vật phẩm, thông báo điểm), chạy ở EditMode không cần scene.
+\begingroup\footnotesize
+\begin{longtable}{@{} C{0.7cm} L{3.9cm} L{4.6cm} C{1.0cm} @{}}
+\toprule
+\hdr{STT} & \hdr{Lớp / Phương thức} & \hdr{Nội dung kiểm chứng} & \hdr{KQ} \\
+\midrule\endhead
+1 & \texttt{Pickup..A\_AddsScoreAndHeals} & Nhặt A: +10 điểm và +1 máu (khi đang thiếu máu). & \passbadge \\
+2 & \texttt{Pickup..F\_ReducesScoreAndDamages} & Nhặt F: -10 điểm và -1 máu. & \passbadge \\
+3 & \texttt{Pickup..Sequence\_C\_then\_F} & Chuỗi C rồi F: tổng điểm -8, máu còn 4/5. & \passbadge \\
+4 & \texttt{Pickup..FatalF\_WhenLowHealth} & Nhặt F lúc 1 máu: về 0, phát \texttt{OnDied}. & \passbadge \\
+5 & \texttt{Default\_Rules\_Match\_GradeEffect} & Bảng \texttt{GradeBook} khớp 100\% \texttt{GradeEffect.Of} (không lệch cân bằng). & \passbadge \\
+6 & \texttt{Register\_NewOrOverrideRule} & Live-OCP: đổi luật A bằng \texttt{Register} không sửa lớp cũ. & \passbadge \\
+7 & \texttt{Attach\_ReceivesInitial\_ThenUpdates} & Observer nhận giá trị hiện tại khi attach, rồi nhận cập nhật. & \passbadge \\
+8 & \texttt{Detach\_StopsReceiving} & Sau detach, observer ngừng nhận thông báo. & \passbadge \\
+9 & \texttt{MultipleObservers\_AllNotified} & Nhiều observer đều nhận cùng giá trị điểm mới. & \passbadge \\
+10 & \texttt{Attach\_SameObserverTwice} & Đăng ký trùng một observer chỉ tính một lần. & \passbadge \\
+\bottomrule
+\end{longtable}\endgroup
+
 \section{Bảng 15 ca Playtest chéo giữa TV1 và TV2}
 \begin{table}[H]
 \centering
@@ -96,7 +116,7 @@
 \texttt{BUG-04} & Hồi máu bằng A/A+ có nguy cơ vượt trần 5 & Chưa kẹp biên trên khi áp delta dương & Kẹp Mathf.Min trong Health và khóa bằng HealthModelTests & Heal\_ClampsAtMax & Đã khóa \\
 \texttt{BUG-05} & Lỗi mất tham chiếu GUID khi gộp file giữa 2 nhánh & Copy thiếu tệp .meta đồng hành & Đặt quy ước bắt buộc giữ nguyên 100\% .meta trong 3 giai đoạn & Kiểm toán 0 lỗi & Đã sửa \\
 \texttt{BUG-06} & Điểm âm khi nhặt F tại 0 điểm & ScoreModel không chặn dưới 0 & Chốt đặc tả nghiệp vụ nợ tín chỉ và kiểm chứng qua test & Add\_Negative & Đã chốt \\
-\texttt{BUG-07} & Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 & Tài liệu chưa đồng bộ với mã nguồn cuối & Sửa toàn bộ Slide 9, 15, 16, 18, 20--24, 27, 28 sang C\# chuẩn \& 30/30 & Rà soát XML + PNG & Đã sửa \\
+\texttt{BUG-07} & Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 & Tài liệu chưa đồng bộ với mã nguồn cuối & Sửa toàn bộ Slide 9, 15, 16, 18, 20--24, 27, 28 sang C\# chuẩn \& 40/40 & Rà soát XML + PNG & Đã sửa \\
 \texttt{BUG-08} & Tên sản phẩm trên cửa sổ bản Build hiện 'My project' & Chưa đổi ProductName trong ProjectSettings & Ghi nhận vào hạng mục cập nhật bản Build v2.0 & Build audit & Kế hoạch v2 \\
 \bottomrule
 \end{tabularx}

@@ -15,14 +15,14 @@ Phụ lục này phục vụ công tác kiểm tra triển khai sạch (\textit{
   \item Điều khiển cơ bản: phím \texttt{A/D} hoặc mũi tên trái/phải để di chuyển; \texttt{Space} để nhảy khi chạm đất; \texttt{Esc} để tạm dừng (\textit{PauseMenu}).
 \end{enumerate}
 
-\section{Hướng dẫn mở mã nguồn và chạy 30 Unit Tests trong Unity Editor}
+\section{Hướng dẫn mở mã nguồn và chạy 40 Tests (30 Unit + 10 Integration) trong Unity Editor}
 
 \begin{enumerate}
   \item Cài đặt \textbf{Unity Hub} và đúng phiên bản \textbf{Unity 6 (\texttt{6000.6.10f1})} để bảo đảm tương thích tuyệt đối với tệp \texttt{ProjectSettings/ProjectVersion.txt}.
   \item Sao chép kho mã nguồn về máy cục bộ từ nhánh \texttt{main}.
   \item Trong Unity Hub, chọn \textit{Add} $\rightarrow$ \textit{Add project from disk} $\rightarrow$ trỏ vào thư mục gốc của kho lưu trữ. Chờ Unity tái tạo thư mục đệm \texttt{Library/} (không lưu trên Git).
   \item Mở scene \texttt{Assets/Scenes/MainMenu.unity} và nhấn nút \textit{Play} để kiểm chứng vòng đời đầy đủ.
-  \item Để chạy kiểm thử tự động: chọn thực đơn \textit{Window} $\rightarrow$ \textit{General} $\rightarrow$ \textit{Test Runner}, chuyển sang thẻ \textbf{EditMode} và nhấn \textbf{Run All}. Kết quả mong đợi: \textbf{30/30 bài kiểm thử màu xanh (PASS)}.
+  \item Để chạy kiểm thử tự động: chọn thực đơn \textit{Window} $\rightarrow$ \textit{General} $\rightarrow$ \textit{Test Runner}, chuyển sang thẻ \textbf{EditMode} và nhấn \textbf{Run All}. Kết quả mong đợi: \textbf{40/40 bài kiểm thử màu xanh (PASS)}.
   \item Để đóng gói lại bản Windows: chọn \textit{File} $\rightarrow$ \textit{Build Profiles}, chọn cấu hình \texttt{Assets/Settings/Build Profiles/Windows.asset} và nhấn \textit{Build}.
 \end{enumerate}
 
@@ -67,7 +67,7 @@ Tệp gốc \& trình bày & \texttt{.gitignore} & +10 tệp & 0 & Đã bổ sun
 
 \begin{table}[H]
 \centering
-\caption{Nhật ký các mốc lịch sử Git tiêu biểu trên nhánh \texttt{main} (tổng 17 commits)}
+\caption{Nhật ký các mốc lịch sử Git tiêu biểu trên nhánh \texttt{main} (tổng 41 commits)}
 \footnotesize
 \renewcommand{\arraystretch}{1.20}
 \begin{tabularx}{\textwidth}{@{} C{2.1cm} C{1.6cm} L{2.8cm} Y @{}}
