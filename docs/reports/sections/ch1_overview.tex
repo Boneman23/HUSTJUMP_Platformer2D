@@ -1,0 +1,182 @@
+% ==============================================================================
+% sections/ch1_overview.tex — Chương 1: Tổng quan, Khảo sát & Đặc tả yêu cầu
+% ==============================================================================
+\chapter{TỔNG QUAN ĐỀ TÀI, KHẢO SÁT HỆ THỐNG VÀ ĐẶC TẢ YÊU CẦU}
+
+\section{Bối cảnh và động lực lựa chọn đề tài}
+
+Trong chương trình đào tạo tại Đại học Bách khoa Hà Nội (HUST), các học phần toán đại cương như \textit{Giải Tích 1}, \textit{Giải Tích 2} và \textit{Giải Tích 3} luôn là những cột mốc thử thách quen thuộc đối với mỗi sinh viên năm nhất và năm hai. Việc chuyển hóa trải nghiệm ``vượt ải môn học'', tích lũy điểm chữ (\texttt{C}, \texttt{B}, \texttt{A}, \texttt{A+}) và tránh điểm liệt (\texttt{F}) thành một trò chơi \textit{2D Platformer} mang tính giải trí nhẹ nhàng tạo ra sự gần gũi về mặt bối cảnh, đồng thời cung cấp một miền bài toán phong phú để vận dụng trọn vẹn phương pháp luận \textbf{Lập trình hướng đối tượng (OOP)}.
+
+Xét trên góc độ kỹ thuật phần mềm, thể loại \textit{2D Platformer} thời gian thực đòi hỏi người phát triển phải giải quyết đồng thời nhiều bài toán kiến trúc điển hình: tách biệt vòng lặp vật lý với vòng lặp xử lý đầu vào và giao diện; quản lý bất biến trạng thái nhân vật (máu, vị trí, trạng thái mặt đất); khái quát hóa các họ đối tượng tương tác (vật phẩm thu thập, chướng ngại gây sát thương, nền di chuyển, cổng chuyển màn); và cô lập logic nghiệp vụ khỏi thư viện engine để hỗ trợ kiểm thử đơn vị tự động.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_banner_hustjump.png}
+  \caption{Hình ảnh chủ đạo (Banner) của trò chơi \textbf{HUST JUMP} lấy bối cảnh sân trường ĐHBK Hà Nội}
+  \label{fig:banner}
+\end{figure}
+
+\section{Mục tiêu và phạm vi của đồ án}
+
+Đồ án \textbf{HUST JUMP} hướng tới bốn nhóm mục tiêu cụ thể:
+\begin{enumerate}
+  \item \textbf{Mục tiêu sản phẩm:} Xây dựng một trò chơi 2D Platformer phong cách \textit{pixel-art} chạy ổn định trên hệ điều hành Windows với đầy đủ luồng trải nghiệm từ màn hình chính (\textit{MainMenu}), chọn màn (\textit{LevelSelectUI}), chơi qua 03 màn \textit{Giải Tích 1--3}, tạm dừng và lưu trạng thái chơi dở (\textit{PauseMenu}), màn hình thua cuộc (\textit{Game Over}), đến đóng gói thực thi sạch (\texttt{HUSTJUMP.exe}).
+  \item \textbf{Mục tiêu kiến trúc OOP \& Design Pattern:} Tổ chức mã nguồn theo kiến trúc 03 tầng rõ ràng; hiện thực hóa đầy đủ 04 tính chất OOP, 06 quan hệ UML chuẩn và 03 mẫu thiết kế GoF thực chất (\textbf{Observer}, \textbf{Singleton}, \textbf{Template Method}) giải quyết các \textit{code smell} cụ thể.
+  \item \textbf{Mục tiêu kiểm thử \& đảm bảo chất lượng:} Tách tầng logic miền thuần C\# (\texttt{HustJump.Core}) độc lập khỏi \texttt{UnityEngine}, xây dựng và vượt qua 100\% bộ \textbf{30 bài kiểm thử đơn vị NUnit (EditMode)}, đi kèm thiết kế ma trận 220 kịch bản kiểm thử theo phân cấp chức năng.
+  \item \textbf{Mục tiêu làm việc nhóm \& quản trị dự án:} Phân chia công việc công bằng theo ranh giới tệp tin cho nhóm 02 thành viên trong 03 giai đoạn phát triển, duy trì nguyên tắc bảo toàn GUID tệp \texttt{.meta} của Unity và bàn giao kho GitHub công khai chuẩn chỉnh.
+\end{enumerate}
+
+\section{Khảo sát hệ thống cũ và các sản phẩm tương đồng}
+
+Trước khi thiết kế, nhóm tiến hành khảo sát, chơi thử và phân tích phản hồi người chơi đối với ba trò chơi độc lập cùng thể loại \textit{student-themed platformer} trên nền tảng \textit{itch.io}. Bảng~\ref{tab:survey} tổng hợp các điểm mạnh kế thừa, hạn chế quan sát được và hướng cải tiến trực tiếp trong \textbf{HUST JUMP}.
+
+\begin{table}[H]
+\centering
+\caption{So sánh khảo sát 03 trò chơi cùng thể loại trên nền tảng itch.io}
+\label{tab:survey}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{} L{2.8cm} Y Y Y @{}}
+\toprule
+\hdr{Trò chơi tham khảo} & \hdr{Điểm mạnh giữ lại} & \hdr{Hạn chế quan sát được} & \hdr{Cải tiến của HUST JUMP} \\
+\midrule
+\textbf{Academic Adventure}\newline \scriptsize(itch.io) &
+Ý tưởng đi qua các ``môn học'', nhặt vật phẩm tích cực và né điểm \texttt{F}, môi trường thử thách nhịp độ nhanh --- tương đồng cao với cơ chế điểm chữ. &
+Bối cảnh sinh viên Mỹ (Starbucks, LinkedIn), bẫy dung nham chưa sát chủ đề; cơ chế nhặt/né chỉ ở mức nhị phân. &
+Thiết kế vật phẩm phân cấp 05 bậc (\texttt{C, B, A, A+, F}) tác động đồng thời điểm lẫn máu; bối cảnh thuần Việt ĐHBK Hà Nội. \\
+\addlinespace
+\textbf{Path of Stress}\newline \scriptsize(itch.io) &
+Nhân vật là sinh viên, cấu trúc nhiều màn đại diện cho từng chặng học; về đích tượng trưng cho hoàn thành học kỳ. &
+Chỉ có bản Windows; thiếu hệ thống điểm thưởng/hồi máu phong phú và điểm lưu hồi sinh giữa chặng. &
+Bổ sung cơ chế máu 0--5, điểm số, bẫy gai, vùng vực, nền di chuyển dọc, cờ hồi sinh \textit{Checkpoint} và mở khóa tuần tự. \\
+\addlinespace
+\textbf{Isko at Iska}\newline \scriptsize(itch.io) &
+Hành trình thu thập tài liệu học tập, né ``khối áp lực''; hỗ trợ chạy trực tiếp trên trình duyệt HTML5 giúp dễ khảo sát. &
+Thời lượng ngắn, chủ yếu chỉ có một loại vật phẩm điểm duy nhất, ít đa dạng tương tác. &
+Bốn loại vật phẩm điểm đặt sẵn trong màn (điểm \texttt{F} đã cài trong mã nguồn), tích hợp Menu, Chọn màn, Pause và 03 màn Giải Tích. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phân tích yêu cầu bằng mô hình 4W + 1H}
+
+Để chuẩn hóa phạm vi và ánh xạ nhanh sang kiến trúc hướng đối tượng, nhóm áp dụng phương pháp đặt câu hỏi 4W + 1H như trình bày tại Bảng~\ref{tab:4w1h}.
+
+\begin{table}[H]
+\centering
+\caption{Phân tích bài toán HUST JUMP theo khung 4W + 1H}
+\label{tab:4w1h}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{} L{2.4cm} L{2.4cm} Y L{3.6cm} @{}}
+\toprule
+\hdr{Câu hỏi} & \hdr{Trọng tâm} & \hdr{Nội dung đặc tả} & \hdr{Ánh xạ kỹ thuật} \\
+\midrule
+\textbf{WHAT} & Cái gì? &
+Trò chơi 2D Platformer camera bám mượt chủ đề sinh viên HUST: chạy, nhảy, nhặt điểm \texttt{C/B/A/A+/F}, né gai/hố, chạm cổng qua màn. &
+Luật chơi, thực thể miền \& bất biến trạng thái \\
+\textbf{WHO} & Ai? &
+Người chơi: sinh viên, bạn bè yêu thích game giải trí nhẹ. Nhân vật chính: sinh viên Bách khoa (\textit{Huster}). Nhóm: 02 thành viên. &
+\texttt{PlayerCharacter}, Actor \textit{Người chơi} \\
+\textbf{WHEN} & Khi nào? &
+Phản hồi điều khiển tức thì theo từng khung hình; mô phỏng vật lý ổn định theo chu kỳ cố định; sự kiện kích hoạt tức thời khi va chạm. &
+\texttt{Update()}, \texttt{FixedUpdate()}, \texttt{LateUpdate()} \\
+\textbf{WHERE} & Ở đâu? &
+Khuôn viên, giảng đường, thư viện và cổng Parabol ĐHBK Hà Nội theo phong cách \textit{pixel-art}; 03 màn \textit{Giải Tích 1--3}. &
+\texttt{MainMenu}, \texttt{GiaiTich1}--\texttt{GiaiTich3}, \texttt{Assets/Art/} \\
+\textbf{HOW} & Như thế nào? &
+Điều khiển bàn phím (\texttt{A/D}, mũi tên, \texttt{Space}, \texttt{Esc}); lưu tiến độ mở khóa và trạng thái chơi dở bền vững giữa các phiên. &
+Input Manager, \texttt{PlayerPrefs}, URP 2D \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Đặc tả luật chơi, điều kiện thắng/thua và quy mô nội dung}
+
+\subsection{Tập luật chơi cốt lõi}
+
+Bảng~\ref{tab:rules} đặc tả đầy đủ bảy nhóm luật chơi bất biến của phiên bản \textbf{v1.0}. Mọi quy tắc đều được kiểm soát tại lớp miền hoặc bộ điều phối màn chơi, không nhúng rải rác trong kịch bản đồ họa hay hoạt ảnh.
+
+\begin{table}[H]
+\centering
+\caption{Đặc tả luật chơi và điều kiện thắng/thua của HUST JUMP v1.0}
+\label{tab:rules}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{} L{3.1cm} Y L{3.5cm} @{}}
+\toprule
+\hdr{Hạng mục luật} & \hdr{Đặc tả chi tiết} & \hdr{Lớp chịu trách nhiệm} \\
+\midrule
+Máu nhân vật (HP) & Giá trị nguyên thỏa bất biến $0 \le \text{HP} \le 5$. Nạp đầy khi bắt đầu màn mới; $\text{HP} = 0$ kích hoạt thua cuộc. & \texttt{Health}, \texttt{HealthModel} \\
+Vật phẩm điểm & \texttt{C}: $+2$đ ($0$ HP); \texttt{B}: $+5$đ ($0$ HP); \texttt{A}: $+10$đ ($+1$ HP); \texttt{A+}: $+20$đ ($+2$ HP); \texttt{F}: $-10$đ ($-1$ HP). Máu hồi không vượt trần $5$. & \texttt{GradeCollectible}, \texttt{GradeEffect} \\
+Bẫy gai tĩnh & Chạm gai trừ $1$ HP (\textit{damage} $= 1$). Chưa có thời gian bất tử (\textit{i-frames}) ở v1.0. & \texttt{Hazard}, \texttt{Trap} \\
+Rơi xuống vực & Chạm vùng \texttt{KillZone} trừ $1$ HP; nếu $\text{HP} > 0$, nhân vật được dịch chuyển tức thời về \textit{Checkpoint} gần nhất. & \texttt{KillZone}, \texttt{GameManager} \\
+Điểm hồi sinh & Chạm cờ \textit{Checkpoint} ghi nhớ tọa độ mới làm vị trí hồi sinh; mặc định là vị trí xuất phát đầu màn. & \texttt{Checkpoint}, \texttt{GameManager} \\
+Thắng / Qua màn & Chạm cổng đích \texttt{LevelGoal}: đổi hình sang cổng mở, chờ trễ phản hồi $0{,}8\text{ s}$, mở khóa màn kế và nạp scene; hết màn 3 quay về \texttt{MainMenu}. & \texttt{LevelGoal}, \texttt{GameManager}, \texttt{LevelManager} \\
+Thua / Game Over & Khi $\text{HP} = 0$: xóa bản lưu chơi dở, bật bảng \textit{Game Over}, đặt $\textit{timeScale} = 0$ để đóng băng mô phỏng; cho phép \textit{Chơi lại} hoặc \textit{Về Menu}. & \texttt{PlayerCharacter}, \texttt{GameManager}, \texttt{GameOverUI} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Quy mô nội dung chơi (PCU) qua 03 màn Giải Tích}
+
+Phiên bản \textbf{v1.0} bao gồm 05 scene trong cấu hình dựng (\textit{Build Settings}), trong đó 04 scene được bật phát hành (\texttt{MainMenu}, \texttt{GiaiTich1}, \texttt{GiaiTich2}, \texttt{GiaiTich3}) và 01 scene thử nghiệm nguyên mẫu (\texttt{SampleScene}) được giữ tắt để tham khảo. Các thông số chính của 03 màn chơi được trình bày trong Bảng~\ref{tab:levels}.
+
+\begin{table}[H]
+\centering
+\caption{Quy mô nội dung và độ khó tăng dần qua 03 màn chơi Giải Tích}
+\label{tab:levels}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{} C{1.0cm} L{2.5cm} Y L{3.3cm} C{1.8cm} @{}}
+\toprule
+\hdr{Màn} & \hdr{Tên Scene} & \hdr{Cơ chế \& Chướng ngại} & \hdr{Vật phẩm đặt sẵn} & \hdr{Điểm max} \\
+\midrule
+1 & \texttt{GiaiTich1} & Nền di chuyển dọc ($\times 2$), gai tĩnh, cờ hồi sinh, cổng đích; vùng rơi cơ bản dưới chân màn. & 5 vật phẩm: 2\texttt{C}, 1\texttt{B}, 1\texttt{A}, 1\texttt{A+} & \textbf{39} \\
+2 & \texttt{GiaiTich2} & Nền di chuyển dọc, gai tĩnh, tăng mật độ vùng hố (\texttt{KillZone}), cờ hồi sinh, cổng đích. & 6 vật phẩm: 2\texttt{C}, 1\texttt{B}, 2\texttt{A}, 1\texttt{A+} & \textbf{49} \\
+3 & \texttt{GiaiTich3} & Nền di chuyển dọc, gai tĩnh, bẫy vực phức tạp hơn, nhiều vật phẩm giá trị cao (\texttt{A}, \texttt{A+}). & 7 vật phẩm: 1\texttt{C}, 1\texttt{B}, 3\texttt{A}, 2\texttt{A+} & \textbf{77} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Đặc tả Use Case và phân công trách nhiệm}
+
+Hệ thống gồm \textbf{10 Use Case cốt lõi} được phân chia cân đối (5/5) cho hai thành viên để đảm bảo trách nhiệm phát triển xuyên suốt từ lõi nghiệp vụ tới giao diện điều phối. Hình~\ref{fig:usecase} thể hiện sơ đồ Use Case tổng thể và Bảng~\ref{tab:usecases} mô tả chi tiết từng ca sử dụng.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramUseCases}
+  \caption{Sơ đồ Use Case tổng thể của hệ thống HUST JUMP (10 UC chia đều TV1 và TV2)}
+  \label{fig:usecase}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Danh mục 10 Use Case cốt lõi và ánh xạ lớp/scene xử lý}
+\label{tab:usecases}
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} C{1.05cm} L{3.35cm} C{0.9cm} Y L{3.55cm} @{}}
+\toprule
+\hdr{Mã UC} & \hdr{Tên Use Case} & \hdr{PT} & \hdr{Mô tả tóm tắt luồng chính} & \hdr{Scene / Lớp chính} \\
+\midrule
+UC01 & Điều khiển nhân vật: chạy, nhảy & TV1 & Đọc phím ngang và phím nhảy khi chạm đất; lật mặt theo hướng di chuyển. & \texttt{PlayerCharacter}, \texttt{PhysicsController2D} \\
+UC02 & Nhận sát thương và hồi máu & TV1 & Cập nhật HP trong biên $[0,5]$, phát sự kiện đổi máu hoặc tử vong. & \texttt{Health}, \texttt{IDamageable} \\
+UC03 & Nhặt vật phẩm điểm & TV1 & Phát hiện va chạm, cộng/trừ điểm, điều chỉnh máu và hủy vật phẩm. & \texttt{Collectible}, \texttt{GradeCollectible} \\
+UC04 & Né gai và tránh rơi hố & TV1 & Bẫy gai trừ 1 HP; vùng hố trừ 1 HP và dịch về checkpoint nếu còn sống. & \texttt{Hazard}, \texttt{Trap}, \texttt{KillZone} \\
+UC05 & Hết máu (nhân vật chết) & TV1 & Lắng nghe sự kiện tử vong từ \texttt{Health}, chuyển giao xử lý kết thúc màn. & \texttt{PlayerCharacter}, \texttt{GameManager} \\
+UC06 & Bắt đầu / Tiếp tục từ Menu & TV2 & Nạp màn đầu, mở khóa chọn màn hoặc khôi phục trạng thái chơi dở. & \texttt{MainMenu}, \texttt{MainMenuController} \\
+UC07 & Đi nền di chuyển \& Checkpoint & TV2 & Nền chở nhân vật qua cơ chế gắn cha--con; cờ lưu điểm hồi sinh mới. & \texttt{MovingPlatform}, \texttt{Checkpoint} \\
+UC08 & Qua cổng \& mở khóa màn kế & TV2 & Mở cổng, trễ $0{,}8\text{ s}$, lưu tiến độ mở khóa màn kế bằng \texttt{PlayerPrefs}. & \texttt{LevelGoal}, \texttt{LevelManager} \\
+UC09 & Theo dõi HUD \& Tạm dừng & TV2 & Hiển thị điểm/máu qua Observer; nhấn \texttt{Esc} đóng băng game và lưu dở khi thoát. & \texttt{HUD}, \texttt{PauseMenu} \\
+UC10 & Game Over: Chơi lại / Về Menu & TV2 & Đóng băng thời gian, khôi phục \textit{timeScale = 1} khi nạp lại màn hoặc về menu. & \texttt{GameOverUI}, \texttt{LevelManager} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Môi trường công nghệ và yêu cầu phi chức năng}
+
+Dự án được xây dựng trên nền tảng \textbf{Unity 6 (\texttt{6000.6.10f1})} sử dụng đường ống đồ họa \textbf{Universal Render Pipeline (URP) 2D}, hệ thống kiểm thử \textbf{Unity Test Framework (NUnit 1.8.0)}, gói \textbf{2D Sprite / Animation / Tilemap} và giao diện \textbf{uGUI}. Các yêu cầu phi chức năng chính bao gồm:
+\begin{itemize}
+  \item \textbf{Hiệu năng thời gian thực:} Sử dụng chu kỳ vật lý cố định (\texttt{FixedUpdate}) để đảm bảo quỹ đạo nhảy không phụ thuộc tốc độ khung hình; mục tiêu hiển thị mượt $30$--$60\text{ FPS}$ trên máy tính Windows phổ thông.
+  \item \textbf{Tính ổn định \& toàn vẹn tham chiếu:} Giữ nguyên toàn bộ tệp \texttt{.meta} (GUID) của Unity để tránh mất liên kết tài nguyên khi làm việc nhóm.
+  \item \textbf{Khả năng kiểm thử độc lập:} Tách mô hình tính toán cốt lõi sang assembly \texttt{HustJump.Core} không tham chiếu \texttt{UnityEngine}, cho phép kiểm thử nhanh ở chế độ \textit{EditMode} mà không cần mở scene đồ họa.
+  \item \textbf{Khả năng mở rộng dữ liệu:} Các chỉ số cân bằng (tốc độ, lực nhảy, máu tối đa, điểm vật phẩm, danh sách scene) đều khai báo qua Inspector (\texttt{[SerializeField]}) giúp tinh chỉnh thuận tiện không cần sửa đổi logic.
+\end{itemize}

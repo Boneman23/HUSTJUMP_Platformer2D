@@ -1,0 +1,308 @@
+% ==============================================================================
+% diagrams_tikz.tex — 8 sơ đồ vector TikZ chuẩn học thuật cho báo cáo HUST JUMP
+% ==============================================================================
+
+% 1. Sơ đồ Use Case (10 UC chia đều TV1 / TV2)
+\newcommand{\DiagramUseCases}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  uc1/.style={ellipse, draw=HustNavy, fill=HustLight, thick, minimum width=4.0cm, minimum height=0.68cm, inner xsep=2pt, align=center, font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  uc2/.style={ellipse, draw=HustRed, fill=HustTintRed, thick, minimum width=4.0cm, minimum height=0.68cm, inner xsep=2pt, align=center, font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  actor/.style={rectangle, rounded corners=3pt, draw=HustNavy, fill=white, very thick, minimum width=2.0cm, minimum height=0.95cm, align=center, font=\sffamily\bfseries\scriptsize},
+  sysbox/.style={rectangle, rounded corners=6pt, draw=HustNavy, dashed, thick, fill=white!96!HustLight}
+]
+  \node[sysbox, minimum width=12.2cm, minimum height=8.4cm] (sys) at (0,0.05) {};
+  \node[font=\sffamily\bfseries\footnotesize, color=HustNavy] at (0,3.86) {HỆ THỐNG TRÒ CHƠI HUST JUMP (UNITY 6)};
+
+  % Actors
+  \node[actor] (player) at (-7.6, 0.2) {Người chơi\\(Bàn phím)};
+  \node[actor, draw=HustGold] (unity) at (7.6, 0.2) {Hệ thống Unity\\(Physics / UI)};
+
+  % TV1 Use Cases (left column inside system)
+  \node[font=\sffamily\bfseries\tiny, color=HustNavy] at (-3.25, 3.25) {PHÂN HỆ TV1 · LÕI GAMEPLAY};
+  \node[uc1] (uc1) at (-3.25, 2.2) {\textbf{UC01:} Chạy, nhảy nhân vật};
+  \node[uc1] (uc2) at (-3.25, 1.2) {\textbf{UC02:} Nhận sát thương, hồi máu};
+  \node[uc1] (uc3) at (-3.25, 0.2) {\textbf{UC03:} Nhặt vật phẩm C/B/A/A+/F};
+  \node[uc1] (uc4) at (-3.25, -0.8) {\textbf{UC04:} Né gai \& tránh rơi hố};
+  \node[uc1] (uc5) at (-3.25, -1.8) {\textbf{UC05:} Hết máu (nhân vật chết)};
+
+  % TV2 Use Cases (right column inside system)
+  \node[font=\sffamily\bfseries\tiny, color=HustRed] at (3.25, 3.25) {PHÂN HỆ TV2 · MÀN CHƠI \& UI};
+  \node[uc2] (uc6) at (3.25, 2.2) {\textbf{UC06:} Bắt đầu / Tiếp tục Menu};
+  \node[uc2] (uc7) at (3.25, 1.2) {\textbf{UC07:} Nền di chuyển, Checkpoint};
+  \node[uc2] (uc8) at (3.25, 0.2) {\textbf{UC08:} Qua cổng, mở khóa màn};
+  \node[uc2] (uc9) at (3.25, -0.8) {\textbf{UC09:} Theo dõi HUD \& Pause};
+  \node[uc2] (uc10) at (3.25, -1.8) {\textbf{UC10:} Game Over: Chơi lại / Menu};
+
+  % Legend bar inside bottom
+  \node[font=\sffamily\tiny, color=MutedGray] at (0,-3.55) {Nét liền: tác nhân chính tương tác trực tiếp · Nét đứt/chấm: định tuyến liên phân hệ vòng ngoài (không chồng chữ).};
+
+  % Associations Player -> TV1 (direct on left, zero crossing)
+  \draw[HustNavy, thin] (player.east) -- (uc1.west);
+  \draw[HustNavy, thin] (player.east) -- (uc3.west);
+  \draw[HustNavy, thin] (player.east) -- (uc4.west);
+  % Associations Player -> TV2 (routed cleanly outside TV1 ellipses via top/bottom & open center channel x=+0.22)
+  \draw[HustRed!85!black, thin, dashed] (player.north east) -- (-5.8, 2.82) -- (0.22, 2.82) -- (0.22, 2.2) -- (uc6.west);
+  \draw[HustRed!85!black, thin, dashed] (player.south east) -- (-5.8, -2.52) -- (0.22, -2.52) -- (0.22, -1.8) -- (uc10.west);
+
+  % Associations Unity -> TV2 (direct on right, zero crossing)
+  \draw[HustGold!90!black, thin] (unity.west) -- (uc6.east);
+  \draw[HustGold!90!black, thin] (unity.west) -- (uc7.east);
+  \draw[HustGold!90!black, thin] (unity.west) -- (uc8.east);
+  \draw[HustGold!90!black, thin] (unity.west) -- (uc9.east);
+  \draw[HustGold!90!black, thin] (unity.west) -- (uc10.east);
+  % Associations Unity -> TV1 (routed cleanly through horizontal gap y=1.70 and bottom gap y=-2.90 & open center channel x=-0.22)
+  \draw[HustNavy!70, thin, densely dotted] (unity.north west) -- (5.8, 1.70) -- (-0.22, 1.70) -- (-0.22, 1.2) -- (uc2.east);
+  \draw[HustNavy!70, thin, densely dotted] (unity.south west) -- (5.8, -2.90) -- (-0.22, -2.90) -- (-0.22, -1.8) -- (uc5.east);
+\end{tikzpicture}}
+
+% 2. Cây phân rã chức năng (WBS: 5 nhóm, 22 chức năng cấp 3)
+\newcommand{\DiagramWBS}{%
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  root/.style={rectangle, rounded corners=4pt, draw=HustNavy, fill=HustNavy, text=white, font=\sffamily\bfseries\footnotesize, minimum width=6.0cm, minimum height=0.72cm, align=center},
+  grp1/.style={rectangle, rounded corners=3pt, draw=HustNavy, fill=HustLight, thick, font=\sffamily\bfseries\tiny, text=HustNavy, minimum width=2.82cm, minimum height=0.82cm, align=center},
+  grp2/.style={rectangle, rounded corners=3pt, draw=HustRed, fill=HustTintRed, thick, font=\sffamily\bfseries\tiny, text=HustRed, minimum width=2.82cm, minimum height=0.82cm, align=center},
+  leaf/.style={rectangle, rounded corners=2pt, draw=BorderGray, fill=white, minimum width=2.76cm, minimum height=0.58cm, align=left, inner xsep=4pt}
+]
+  \node[root] (r) at (0, 2.3) {F1 · HỆ THỐNG GAME HUST JUMP (22 CHỨC NĂNG CẤP 3)};
+
+  \node[grp2] (g1) at (-6.0, 0.9) {F1.1 Điều hướng\\\& Giao diện (TV2)};
+  \node[grp1] (g2) at (-3.0, 0.9) {F1.2 Điều khiển\\Nhân vật (TV1)};
+  \node[grp1] (g3) at (0.0, 0.9)  {F1.3 Máu, Vật phẩm\\\& Bẫy (TV1)};
+  \node[grp2] (g4) at (3.0, 0.9)  {F1.4 Màn chơi\\\& Địa hình (TV2)};
+  \node[grp1] (g5) at (6.0, 0.9)  {F1.5 Luật chơi\\\& Lưu trữ (TV1+2)};
+
+  \foreach \g in {g1,g2,g3,g4,g5} {
+    \draw[HustNavy, thick] (r.south) -- (0,1.62) -| (\g.north);
+  }
+
+  % F1.1 leaves (4)
+  \node[leaf] (l11) at (-6.0, -0.15) {\textbf{F1.1.1} Menu chính};
+  \node[leaf] (l12) at (-6.0, -0.82) {\textbf{F1.1.2} Mở khóa, chọn màn};
+  \node[leaf] (l13) at (-6.0, -1.49) {\textbf{F1.1.3} HUD điểm \& máu};
+  \node[leaf] (l14) at (-6.0, -2.16) {\textbf{F1.1.4} Game Over \& Pause};
+
+  % F1.2 leaves (4)
+  \node[leaf] (l21) at (-3.0, -0.15) {\textbf{F1.2.1} Chạy trái / phải};
+  \node[leaf] (l22) at (-3.0, -0.82) {\textbf{F1.2.2} Nhảy khi chạm đất};
+  \node[leaf] (l23) at (-3.0, -1.49) {\textbf{F1.2.3} Hoạt ảnh 4 trạng thái};
+  \node[leaf] (l24) at (-3.0, -2.16) {\textbf{F1.2.4} Hồi sinh Checkpoint};
+
+  % F1.3 leaves (5)
+  \node[leaf] (l31) at (0.0, -0.15) {\textbf{F1.3.1} Bất biến máu 0--5};
+  \node[leaf] (l32) at (0.0, -0.82) {\textbf{F1.3.2} Sát thương \& hồi máu};
+  \node[leaf] (l33) at (0.0, -1.49) {\textbf{F1.3.3} Vật phẩm C, B, A, A+};
+  \node[leaf] (l34) at (0.0, -2.16) {\textbf{F1.3.4} Vật phẩm F (điểm âm)};
+  \node[leaf] (l35) at (0.0, -2.83) {\textbf{F1.3.5} Bẫy gai \& vực sâu};
+
+  % F1.4 leaves (5)
+  \node[leaf] (l41) at (3.0, -0.15) {\textbf{F1.4.1} Nền di chuyển dọc};
+  \node[leaf] (l42) at (3.0, -0.82) {\textbf{F1.4.2} Cờ Checkpoint};
+  \node[leaf] (l43) at (3.0, -1.49) {\textbf{F1.4.3} Cổng đích qua màn};
+  \node[leaf] (l44) at (3.0, -2.16) {\textbf{F1.4.4} Nạp màn LevelManager};
+  \node[leaf] (l45) at (3.0, -2.83) {\textbf{F1.4.5} Camera \& Parallax};
+
+  % F1.5 leaves (4)
+  \node[leaf] (l51) at (6.0, -0.15) {\textbf{F1.5.1} Thua khi hết máu};
+  \node[leaf] (l52) at (6.0, -0.82) {\textbf{F1.5.2} Tính \& phát sự kiện điểm};
+  \node[leaf] (l53) at (6.0, -1.49) {\textbf{F1.5.3} Mở khóa màn tuần tự};
+  \node[leaf] (l54) at (6.0, -2.16) {\textbf{F1.5.4} Lưu tiến độ PlayerPrefs};
+
+  \draw[BorderGray, thick] (g1.south) -- (l11.north);
+  \draw[BorderGray, thick] (g2.south) -- (l21.north);
+  \draw[BorderGray, thick] (g3.south) -- (l31.north);
+  \draw[BorderGray, thick] (g4.south) -- (l41.north);
+  \draw[BorderGray, thick] (g5.south) -- (l51.north);
+\end{tikzpicture}}
+
+% 3. Sơ đồ vòng lặp khung hình thời gian thực (Game Loop)
+\newcommand{\DiagramGameLoop}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={rectangle, rounded corners=4pt, draw=HustNavy, fill=HustLight, thick, minimum width=3.1cm, minimum height=1.35cm, align=center},
+  redbox/.style={rectangle, rounded corners=4pt, draw=HustRed, fill=HustTintRed, thick, minimum width=3.1cm, minimum height=1.35cm, align=center},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, color=HustNavy}
+]
+  \node[box] (inp) at (0,0) {\textbf{1. Update (Input)}\\Đọc A/D, $\leftarrow$/$\rightarrow$, Space\\Cập nhật Animator \& Pause};
+  \node[box] (phy) at (4.0,0) {\textbf{2. FixedUpdate}\\Kiểm tra \textit{IsGrounded}\\Di chuyển \textit{Rigidbody2D}};
+  \node[redbox] (trg) at (8.0,0) {\textbf{3. Triggers \& Events}\\Vật phẩm, Gai, KillZone\\Checkpoint, LevelGoal};
+  \node[box] (ren) at (12.0,0) {\textbf{4. LateUpdate / UI}\\Camera \textit{SmoothDamp}\\Parallax \& Cập nhật HUD};
+
+  \draw[arr] (inp) -- (phy);
+  \draw[arr] (phy) -- (trg);
+  \draw[arr] (trg) -- (ren);
+  \draw[arr, HustRed, dashed] (ren.south) -- ++(0,-0.65) -| node[pos=0.25, below, font=\sffamily\tiny, color=HustRed]{Lặp chu kỳ khung hình kế tiếp ($\Delta t$ biến thiên / chu kỳ vật lý cố định $\Delta t_{\text{fixed}}$)} (inp.south);
+\end{tikzpicture}}
+
+% 4. Kiến trúc phân tầng 3 tầng (Package Diagram + DIP)
+\newcommand{\DiagramPackageTiers}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  tier/.style={rectangle, rounded corners=5pt, thick, minimum width=13.2cm, align=center},
+  pkg/.style={rectangle, rounded corners=3pt, draw=BorderGray, fill=white, minimum height=1.1cm, align=center, font=\sffamily\tiny}
+]
+  % Tier 1: UI
+  \node[tier, draw=HustRed, fill=HustTintRed, minimum height=1.85cm] (t1) at (0, 2.75) {};
+  \node[font=\sffamily\bfseries\footnotesize, color=HustRed] at (0, 3.38) {TẦNG 1 · GIAO DIỆN (PRESENTATION / UI) --- THƯ MỤC \texttt{UI/}};
+  \node[pkg, minimum width=2.8cm] at (-4.6, 2.52) {\textbf{HUD}\\Quan sát điểm \& máu};
+  \node[pkg, minimum width=2.8cm] at (-1.53, 2.52) {\textbf{PauseMenu}\\Tạm dừng / Về Menu};
+  \node[pkg, minimum width=2.8cm] at (1.53, 2.52) {\textbf{LevelSelectUI}\\Thẻ chọn \& khóa màn};
+  \node[pkg, minimum width=2.8cm] at (4.6, 2.52) {\textbf{GameOverUI}\\Chơi lại / Về Menu};
+
+  % Tier 2: Management
+  \node[tier, draw=HustGold, fill=HustTintGold, minimum height=1.85cm] (t2) at (0, 0.25) {};
+  \node[font=\sffamily\bfseries\footnotesize, color=HustGold] at (0, 0.88) {TẦNG 2 · ĐIỀU PHỐI (APPLICATION / MANAGEMENT) --- THƯ MỤC \texttt{Management/}};
+  \node[pkg, minimum width=3.9cm] at (-4.1, 0.02) {\textbf{GameManager} (Singleton/màn)\\Điểm, Checkpoint, Thắng/Thua};
+  \node[pkg, minimum width=3.9cm] at (0.0, 0.02) {\textbf{LevelManager} (DontDestroyOnLoad)\\Nạp màn, Mở khóa, Save dở};
+  \node[pkg, minimum width=3.9cm] at (4.1, 0.02) {\textbf{MainMenuController}\\Cầu nối UI $\rightarrow$ LevelManager};
+
+  % Tier 3: Core Gameplay & Pure Logic
+  \node[tier, draw=HustNavy, fill=HustLight, minimum height=2.65cm] (t3) at (0, -2.75) {};
+  \node[font=\sffamily\bfseries\scriptsize, color=HustNavy] at (0, -1.78) {TẦNG 3 · MIỀN \& LÕI GAMEPLAY (DOMAIN / CORE) --- 6 THƯ MỤC + \texttt{HustJump.Core}};
+  \node[pkg, minimum width=2.0cm, minimum height=1.28cm] at (-5.2, -2.92) {\textbf{Core}\\Health\\IDamageable\\ICollectible};
+  \node[pkg, minimum width=2.1cm, minimum height=1.28cm] at (-3.05, -2.92) {\textbf{Character}\\PlatformerChar\\PlayerCharacter\\PhysicsCtrl2D};
+  \node[pkg, minimum width=1.95cm, minimum height=1.28cm] at (-0.95, -2.92) {\textbf{Collectibles}\\Collectible\\GradeCollectible};
+  \node[pkg, minimum width=1.9cm, minimum height=1.28cm] at (1.05, -2.92) {\textbf{Hazards}\\Hazard\\Trap · KillZone};
+  \node[pkg, minimum width=2.0cm, minimum height=1.28cm] at (3.08, -2.92) {\textbf{Environment}\\Checkpoint\\LevelGoal\\MovingPlatform};
+  \node[pkg, draw=HustGreen, very thick, fill=HustTintGreen, minimum width=2.1cm, minimum height=1.28cm] at (5.2, -2.92) {\textbf{GameLogic}\\(\textbf{Pure C\#})\\HustJump.Core\\0 UnityEngine};
+
+  % Arrows between tiers
+  \draw[-{Stealth[length=2.6mm]}, very thick, HustRed] (-1.8, 1.82) -- node[left, font=\sffamily\tiny]{gọi điều phối} (-1.8, 1.18);
+  \draw[-{Stealth[length=2.6mm]}, very thick, HustNavy, dashed] (2.0, 1.18) -- node[right, font=\sffamily\tiny]{phát sự kiện (Observer)} (2.0, 1.82);
+  \draw[-{Stealth[length=2.6mm]}, very thick, HustGold] (-1.8, -0.68) -- node[left, font=\sffamily\tiny]{điều khiển / truy vấn} (-1.8, -1.42);
+  \draw[-{Stealth[length=2.6mm]}, very thick, HustNavy, dashed] (2.0, -1.42) -- node[right, font=\sffamily\tiny]{báo cáo sự kiện HP/Điểm} (2.0, -0.68);
+\end{tikzpicture}}
+
+% 5. Luồng màn hình (UI Flow)
+\newcommand{\DiagramUIFlow}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  menu/.style={rectangle, rounded corners=4pt, draw=HustNavy, fill=HustLight, very thick, minimum width=2.55cm, minimum height=0.95cm, align=center},
+  lvl/.style={rectangle, rounded corners=4pt, draw=HustNavy, fill=HustNavy, text=white, thick, minimum width=2.45cm, minimum height=0.95cm, align=center, font=\sffamily\bfseries\scriptsize},
+  overlay/.style={rectangle, rounded corners=4pt, draw=HustGold, fill=HustTintGold, thick, minimum width=2.85cm, minimum height=0.85cm, align=center},
+  lose/.style={rectangle, rounded corners=4pt, draw=HustRed, fill=HustTintRed, thick, minimum width=4.6cm, minimum height=0.85cm, align=center},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=HustNavy}
+]
+  \node[menu] (mm) at (-5.7, 0.7) {\textbf{MainMenu}\\Start · Tiếp tục · Chọn màn};
+  \node[overlay] (ls) at (-5.7, 2.35) {\textbf{LevelSelectUI}\\3 thẻ pixel-art + Khóa};
+  \node[lvl] (l1) at (-1.75, 0.7) {Màn 1\\Giải Tích 1};
+  \node[lvl] (l2) at (1.55, 0.7) {Màn 2\\Giải Tích 2};
+  \node[lvl] (l3) at (4.85, 0.7) {Màn 3\\Giải Tích 3};
+  \node[overlay] (pm) at (1.55, 2.35) {\textbf{PauseMenu (Esc)}\\Tiếp tục · Chơi lại · Về Menu};
+  \node[lose] (go) at (1.55, -1.05) {\textbf{Game Over Panel (HP = 0, timeScale = 0)}\\Chơi lại màn hiện tại · Quay về MainMenu};
+
+  \draw[arr, <->] (mm) -- node[left, font=\sffamily\tiny]{mở/đóng} (ls);
+  \draw[arr] (mm) -- node[above, font=\sffamily\tiny, inner sep=2pt]{Start} (l1);
+  \draw[arr] (ls.east) -| node[pos=0.25, above, font=\sffamily\tiny]{màn đã mở} (l1.north);
+  \draw[arr] (l1) -- node[above, font=\sffamily\tiny]{0,8 s} (l2);
+  \draw[arr] (l2) -- node[above, font=\sffamily\tiny]{0,8 s} (l3);
+  \draw[arr, dashed, HustGreen] (l3.south) -- (4.85, -2.1) -- (-6.15, -2.1) -- ([xshift=-0.45cm]mm.south);
+  \node[fill=white, inner sep=1.5pt, font=\sffamily\tiny, color=HustGreen] at (0.3, -2.1) {Hoàn tất màn 3 $\rightarrow$ MainMenu};
+  \draw[arr, HustGold, <->] (l1.north east) -- (pm.south west);
+  \draw[arr, HustGold, <->] (l2.north) -- (pm.south);
+  \draw[arr, HustGold, <->] (l3.north west) -- (pm.south east);
+  \draw[arr, HustRed] (l1.south) |- (go.west);
+  \draw[arr, HustRed] (l2.south) -- (go.north);
+  \draw[arr, HustRed] (l3.south) |- (go.east);
+  \draw[arr, HustRed, dashed] (go.west) -| node[pos=0.72, left, font=\sffamily\tiny]{Về Menu} ([xshift=0.35cm]mm.south);
+\end{tikzpicture}}
+
+% 6. Máy trạng thái Animator nhân vật (State Machine)
+\newcommand{\DiagramStateMachine}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  st/.style={rectangle, rounded corners=8pt, draw=HustNavy, fill=HustNavy, text=white, font=\sffamily\bfseries\footnotesize, minimum width=2.3cm, minimum height=0.95cm, align=center},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, color=HustNavy}
+]
+  \node[circle, fill=HustRed, minimum size=0.45cm] (init) at (-4.8, 1.3) {};
+  \node[st] (idle) at (-2.4, 1.3) {Idle};
+  \node[st] (run) at (-2.4, -1.6) {Run};
+  \node[st] (jump) at (2.1, -0.15) {Jump};
+  \node[st] (land) at (5.6, -0.15) {Land};
+
+  \draw[arr, HustRed] (init) -- node[above, font=\sffamily\tiny]{Entry} (idle);
+  \draw[arr] ([xshift=-0.3cm]idle.south) -- node[left, font=\sffamily\tiny]{\textit{Speed} $> 0.1$} ([xshift=-0.3cm]run.north);
+  \draw[arr] ([xshift=0.3cm]run.north) -- node[right, font=\sffamily\tiny]{\textit{Speed} $\approx 0$} ([xshift=0.3cm]idle.south);
+  \draw[arr] (idle.east) -- node[above, sloped, font=\sffamily\tiny]{\textit{!Grounded \& Vy} $> 0$} (jump.north west);
+  \draw[arr] (run.east) -- node[below, sloped, font=\sffamily\tiny]{\textit{!Grounded \& Vy} $> 0$} (jump.south west);
+  \draw[arr] (jump) -- node[above, font=\sffamily\tiny]{\textit{Grounded}} (land);
+  \draw[arr] (land.north) |- node[pos=0.75, above, font=\sffamily\tiny]{hết clip $|$ \textit{Speed} $\approx 0$} (idle.north);
+  \draw[arr] (land.south) |- node[pos=0.75, below, font=\sffamily\tiny]{\textit{Speed} $> 0.1$} (run.south);
+\end{tikzpicture}}
+
+% 7. Ba sơ đồ Sequence rút gọn (Nhặt vật phẩm · Qua màn · Game Over)
+\newcommand{\DiagramSequences}{%
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  hdr/.style={rectangle, rounded corners=3pt, draw=HustNavy, fill=HustNavy, text=white, font=\sffamily\bfseries\scriptsize, minimum width=4.3cm, minimum height=0.58cm, align=center},
+  seqstep/.style={rectangle, rounded corners=2pt, draw=BorderGray, fill=white, minimum width=4.3cm, minimum height=0.66cm, align=left, inner xsep=4pt},
+  evstep/.style={rectangle, rounded corners=2pt, draw=HustRed, fill=HustTintRed, minimum width=4.3cm, minimum height=0.66cm, align=left, inner xsep=4pt},
+  arr/.style={-{Stealth[length=1.8mm]}, thin, color=HustNavy}
+]
+  % Col 1: Nhặt vật phẩm
+  \node[hdr] (h1) at (-4.6, 2.3) {B1 · Nhặt vật phẩm điểm};
+  \node[seqstep] (a1) at (-4.6, 1.45) {\textbf{1.} Player $\rightarrow$ GradeCollectible\\{\color{MutedGray}Va chạm Trigger 2D}};
+  \node[seqstep] (a2) at (-4.6, 0.62) {\textbf{2.} Collect $\rightarrow$ GameManager\\{\color{MutedGray}AddScore(scoreValue)}};
+  \node[seqstep] (a3) at (-4.6, -0.21) {\textbf{3.} Collect $\rightarrow$ Health\\{\color{MutedGray}Heal() / TakeDamage()}};
+  \node[evstep] (a4) at (-4.6, -1.04) {\textbf{4.} Health $\dashrightarrow$ HUD (Observer)\\{\color{HustRed}Phát sự kiện OnChanged}};
+  \node[evstep] (a5) at (-4.6, -1.87) {\textbf{5.} GameManager $\dashrightarrow$ HUD\\{\color{HustRed}Phát sự kiện OnScoreChanged}};
+  \node[seqstep] (a6) at (-4.6, -2.70) {\textbf{6.} GradeCollectible $\rightarrow$ Self\\{\color{MutedGray}Hủy GameObject vật phẩm}};
+  \foreach \i/\j in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6} \draw[arr] (\i.south) -- (\j.north);
+
+  % Col 2: Qua màn
+  \node[hdr, fill=HustGold, draw=HustGold] (h2) at (0, 2.3) {B2 · Cổng đích \& Mở khóa};
+  \node[seqstep] (b1) at (0, 1.45) {\textbf{1.} Player $\rightarrow$ LevelGoal\\{\color{MutedGray}Trigger vào vùng cổng đích}};
+  \node[seqstep] (b2) at (0, 0.62) {\textbf{2.} LevelGoal $\rightarrow$ SpriteRenderer\\{\color{MutedGray}Đổi sang sprite cổng mở}};
+  \node[seqstep] (b3) at (0, -0.21) {\textbf{3.} LevelGoal $\rightarrow$ Coroutine\\{\color{MutedGray}Chờ trễ phản hồi 0,8 giây}};
+  \node[seqstep] (b4) at (0, -1.04) {\textbf{4.} Goal $\rightarrow$ GameMgr $\rightarrow$ LevelMgr\\{\color{MutedGray}CompleteLevel() liên tầng}};
+  \node[seqstep] (b5) at (0, -1.87) {\textbf{5.} LevelManager $\rightarrow$ PlayerPrefs\\{\color{MutedGray}Lưu unlocked\_levels = next + 1}};
+  \node[seqstep] (b6) at (0, -2.70) {\textbf{6.} LevelManager $\rightarrow$ SceneManager\\{\color{MutedGray}Nạp màn kế hoặc MainMenu}};
+  \foreach \i/\j in {b1/b2,b2/b3,b3/b4,b4/b5,b5/b6} \draw[arr] (\i.south) -- (\j.north);
+
+  % Col 3: Game Over
+  \node[hdr, fill=HustRed, draw=HustRed] (h3) at (4.6, 2.3) {B3 · Hết máu \& Game Over};
+  \node[seqstep] (c1) at (4.6, 1.45) {\textbf{1.} Trap / KillZone $\rightarrow$ Health\\{\color{MutedGray}TakeDamage(1) qua IDamageable}};
+  \node[seqstep] (c2) at (4.6, 0.62) {\textbf{2.} Health (kiểm tra bất biến)\\{\color{MutedGray}Cập nhật Current = 0}};
+  \node[evstep] (c3) at (4.6, -0.21) {\textbf{3.} Health $\dashrightarrow$ PlayerCharacter\\{\color{HustRed}Phát sự kiện OnDied}};
+  \node[seqstep] (c4) at (4.6, -1.04) {\textbf{4.} PlayerChar $\rightarrow$ GameManager\\{\color{MutedGray}OnPlayerDied() xóa save dở}};
+  \node[seqstep] (c5) at (4.6, -1.87) {\textbf{5.} GameManager $\rightarrow$ Time / UI\\{\color{MutedGray}timeScale = 0 · Bật GameOverPanel}};
+  \node[seqstep] (c6) at (4.6, -2.70) {\textbf{6.} GameOverUI $\rightarrow$ LevelManager\\{\color{MutedGray}Restart (timeScale=1) / Menu}};
+  \foreach \i/\j in {c1/c2,c2/c3,c3/c4,c4/c5,c5/c6} \draw[arr] (\i.south) -- (\j.north);
+\end{tikzpicture}}
+
+% 8. Sơ đồ vai trò 3 mẫu thiết kế GoF
+\newcommand{\DiagramGoFPatterns}{%
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  card/.style={rectangle, rounded corners=5pt, thick, minimum width=4.68cm, minimum height=4.15cm},
+  role/.style={rectangle, rounded corners=2pt, draw=BorderGray, fill=white, minimum width=4.18cm, minimum height=0.72cm, align=center},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=HustNavy}
+]
+  % Pattern 1: Observer
+  \node[card, draw=HustNavy, fill=HustLight] at (-4.95, 0) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustNavy] at (-4.95, 1.65) {1. OBSERVER (Behavioral)};
+  \node[role] (o1) at (-4.95, 0.85) {\textbf{Subject}\\Health · GameManager};
+  \node[role] (o2) at (-4.95, -0.25) {\textbf{Event Channels}\\OnChanged · OnDied · OnScoreChanged};
+  \node[role] (o3) at (-4.95, -1.35) {\textbf{Observer}\\HUD · PlayerCharacter};
+  \draw[arr, dashed, HustRed] (o1) -- (o2);
+  \draw[arr, dashed, HustRed] (o2) -- (o3);
+
+  % Pattern 2: Singleton
+  \node[card, draw=HustGold, fill=HustTintGold] at (0, 0) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustGold] at (0, 1.65) {2. SINGLETON (Creational)};
+  \node[role] (s1) at (0, 0.85) {\textbf{Global Access Point}\\GameManager.Instance · LevelManager.Instance};
+  \node[role] (s2) at (0, -0.25) {\textbf{Lifecycle Guard}\\Awake() chống trùng bản sao};
+  \node[role] (s3) at (0, -1.35) {\textbf{Scope}\\Theo màn / DontDestroyOnLoad};
+  \draw[arr, HustGold] (s1) -- (s2);
+  \draw[arr, HustGold] (s2) -- (s3);
+
+  % Pattern 3: Template Method
+  \node[card, draw=HustRed, fill=HustTintRed] at (4.95, 0) {};
+  \node[font=\sffamily\bfseries\fontsize{6.5}{8}\selectfont, color=HustRed] at (4.95, 1.65) {3. TEMPLATE METHOD (Behavioral)};
+  \node[role] (t1) at (4.95, 0.85) {\textbf{AbstractClass (Khung cố định)}\\Collectible · Hazard (OnTriggerEnter2D)};
+  \node[role] (t2) at (4.95, -0.25) {\textbf{Abstract Hook (Bước biến đổi)}\\Collect(player) · ApplyHazard(target)};
+  \node[role] (t3) at (4.95, -1.35) {\textbf{ConcreteClass (Ghi đè)}\\GradeCollectible · Trap};
+  \draw[arr, HustRed] (t1) -- (t2);
+  \draw[arr, HustRed] (t2) -- (t3);
+\end{tikzpicture}}

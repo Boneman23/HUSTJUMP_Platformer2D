@@ -1,0 +1,116 @@
+% ==============================================================================
+% sections/ch5_testing.tex — Chương 5: Kiểm thử, Kiểm chứng & Live Probes A ↔ B
+% ==============================================================================
+\chapter{KIỂM THỬ, KIỂM CHỨNG CHẤT LƯỢNG VÀ KIỂM ĐỊNH SỐNG A $\leftrightarrow$ B}
+
+\section{Chiến lược kiểm thử theo phân cấp chức năng}
+
+Chiến lược đảm bảo chất lượng của \textbf{HUST JUMP} kết hợp đồng thời hai lớp kiểm thử:
+\begin{enumerate}
+  \item \textbf{Kiểm thử tự động cô lập (Automated Unit Testing):} Thực thi bằng NUnit trong Unity Test Runner (\textit{EditMode}) trên assembly miền thuần \texttt{HustJump.Core}, hoàn toàn không cần mở scene đồ họa và không phụ thuộc \texttt{UnityEngine}.
+  \item \textbf{Kiểm thử hộp đen/hộp trắng thủ công \& Playtest chéo:} Xây dựng ma trận \textbf{220 kịch bản} từ cây WBS (22 chức năng cấp 3 $\times$ 10 ca/chức năng) phủ đều 04 kỹ thuật: phân hoạch lớp tương đương (\textbf{EP}: 30\%), phân tích giá trị biên (\textbf{BVA}: 30\%), chuyển trạng thái (\textbf{State}: 20\%) và xử lý ngoại lệ/an toàn (\textbf{Exception}: 20\%).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_chart_testing.png}
+  \caption{Phân bố 30 Unit Tests NUnit theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)}
+  \label{fig:chart_testing}
+\end{figure}
+
+\section{Kết quả kiểm thử đơn vị tự động (30/30 Unit Tests PASS)}
+
+Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \texttt{HustJump.Tests.asmdef}) chứa đúng \textbf{30 phương thức kiểm thử NUnit} chia làm 04 nhóm lớp, đạt tỷ lệ vượt qua \textbf{100\% (30/30 PASS)} mà không cần mở bất kỳ scene nào (Hình~\ref{fig:test_runner}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_test_runner.png}
+  \caption{Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): \textbf{30/30 tests PASS}}
+  \label{fig:test_runner}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp 04 nhóm bài kiểm thử đơn vị tự động trên \texttt{HustJump.Core}}
+\label{tab:unit_summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} L{3.6cm} C{1.3cm} Y C{1.8cm} @{}}
+\toprule
+\hdr{Lớp kiểm thử} & \hdr{Số test} & \hdr{Phạm vi kiểm chứng trọng tâm (EP / BVA / Events)} & \hdr{Kết quả} \\
+\midrule
+\texttt{HealthModelTests} & \textbf{14} & Khởi tạo đầy máu; trừ/hồi máu; kẹp biên $[0, \text{Max}]$; chặn tham số âm; \texttt{Apply} dương/âm; phát sự kiện \texttt{OnChanged} kèm đúng tham số; phát \texttt{OnDied} khi chạm $0$; không phát sự kiện khi không đổi. & \passbadge\ (14/14) \\
+\texttt{GradeEffectTests} & \textbf{7} & Kiểm chứng bảng tác động (\textit{điểm, máu}) của đủ 05 loại \texttt{A}, \texttt{A+}, \texttt{B}, \texttt{C}, \texttt{F}; kiểm chứng bất biến \texttt{A} hồi máu dương và chỉ duy nhất \texttt{F} trừ điểm. & \passbadge\ (7/7) \\
+\texttt{ScoreModelTests} & \textbf{4} & Điểm khởi tạo $= 0$; cộng dồn nhiều vật phẩm; xử lý giảm điểm khi nhặt \texttt{F}; phát sự kiện \texttt{OnScoreChanged} với giá trị mới. & \passbadge\ (4/4) \\
+\texttt{LevelProgressTests} & \textbf{5} & Mặc định chỉ mở màn 1; chặn chỉ số âm/vượt biên; mở khóa tuần tự màn kế; không tràn ở màn cuối; không cộng đúp khi chơi lại màn đã mở. & \passbadge\ (5/5) \\
+\midrule
+\textbf{Tổng cộng} & \textbf{30} & \textbf{Đạt 100\% PASS độc lập khỏi UnityEngine (vượt định mức $\ge 18$ Unit Tests \& $\ge 26$ tổng test).} & \passbadge\ (\textbf{30/30}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Trích dẫn kịch bản kiểm thử tiêu biểu (EP, BVA, State, Integration)}
+
+Bảng~\ref{tab:tc_sample} trích xuất 08 kịch bản tiêu biểu đại diện cho cả 04 nhóm kỹ thuật và luồng kiểm thử chéo giữa hai thành viên. (Toàn bộ ma trận \textbf{220 kịch bản} chi tiết được trình bày đầy đủ trong Phụ lục~B của phiên bản nâng cao.)
+
+\begin{table}[H]
+\centering
+\caption{Trích 08 kịch bản kiểm thử tiêu biểu từ ma trận 220 kịch bản}
+\label{tab:tc_sample}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} C{1.75cm} L{2.4cm} C{1.65cm} L{3.0cm} Y C{0.9cm} @{}}
+\toprule
+\hdr{Mã TC} & \hdr{Chức năng} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\texttt{F1.3.2-01} & Nhận sát thương & BVA & HP $= 1$, chạm gai ($-1$) & HP $= 0$, bật Game Over, $\textit{timeScale} = 0$. & TV2 \\
+\texttt{F1.3.2-02} & Hồi máu & BVA & HP $= 5$, nhặt \texttt{A} ($+1$) & HP vẫn $= 5$ (không vượt trần), điểm $+10$. & TV2 \\
+\texttt{F1.2.2-03} & Nhảy khi chạm đất & State & Đang trên không, nhấn \texttt{Space} & Không nhảy kép (\textit{IsGrounded = false}). & TV2 \\
+\texttt{F1.3.4-01} & Vật phẩm \texttt{F} & BVA & Điểm $= 0$, nhặt \texttt{F} ($-10$) & Điểm giảm xuống $-10$ (ghi nhận chốt luật điểm âm). & TV2 \\
+\texttt{F1.3.5-02} & Hố (\texttt{KillZone}) & State & HP $= 3$, rơi xuống hố & HP $= 2$, dịch về \textit{Checkpoint} gần nhất. & TV2 \\
+\texttt{F1.4.3-03} & Cổng qua màn & State & Chạm cổng cuối màn 1 & Đổi sprite cổng mở, trễ $0{,}8\text{ s}$ sang màn 2, mở khóa $= 2$. & TV1 \\
+\texttt{F1.1.2-02} & Chọn màn & EP & \textit{unlocked = 1}, chọn màn 3 & Bị khóa, không nạp scene \texttt{GiaiTich3}. & TV1 \\
+\texttt{F1.1.4-02} & Game Over & Integration & Hết máu, bấm \textit{Chơi lại} & $\textit{timeScale} = 1$, nạp lại màn, điểm $0$, HP $5/5$. & TV1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Nhật ký lỗi (Bug Log) và kiểm thử hồi quy}
+
+Trong quá trình chơi thử chéo và tích hợp 03 giai đoạn, nhóm đã phát hiện, ghi nhận và xử lý các lỗi kỹ thuật thực tế ảnh hưởng trực tiếp tới trải nghiệm chơi và tính nhất quán của báo cáo. Bảng~\ref{tab:buglog_summary} tóm tắt 06 lỗi trọng yếu tiêu biểu.
+
+\begin{table}[H]
+\centering
+\caption{Tóm tắt 06 lỗi thực tế (Bug Log) và hướng khắc phục trong quá trình phát triển}
+\label{tab:buglog_summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} C{1.5cm} L{2.7cm} Y Y C{1.5cm} @{}}
+\toprule
+\hdr{Bug-ID} & \hdr{Mô tả lỗi} & \hdr{Nguyên nhân gốc (Root Cause)} & \hdr{Biện pháp xử lý / Regression} & \hdr{Trạng thái} \\
+\midrule
+BUG-01 & Quay về Menu sau Pause/Game Over bị đứng hình & Quên khôi phục \textit{Time.timeScale = 1} trước khi gọi \textit{LoadScene}. & Ép trả \textit{timeScale = 1} trong \texttt{PauseMenu} và \texttt{GameOverUI}. & Đã sửa \\
+BUG-02 & Hồi sinh về \textit{Checkpoint} vẫn còn vận tốc rơi nhanh & Chỉ gán \textit{transform.position} mà không xóa vận tốc \textit{Rigidbody2D}. & Đặt \textit{linearVelocity = Vector2.zero} trong \texttt{Teleport()}. & Đã sửa \\
+BUG-03 & Nhân vật bị lệch khi đứng trên nền di chuyển & Nền thay đổi tọa độ độc lập với hệ tọa độ nhân vật. & Gắn \textit{SetParent} khi vào trigger nền và tách khi rời đi. & Đã sửa \\
+BUG-04 & Hồi máu làm HP vượt quá mức tối đa 5 & Thiếu bước kẹp biên trên khi cộng trực tiếp lượng máu vật phẩm. & Kẹp \textit{Mathf.Min/Clamp} tại \texttt{Health} và khóa bằng \texttt{HealthModelTests}. & Đã khóa \\
+BUG-05 & Mở màn 3 không hiển thị đúng khi thiếu GUID \texttt{.meta} & Khi gộp file thủ công dễ sinh lại \texttt{.meta} mới khác GUID gốc. & Khóa quy trình copy giữ nguyên 100\% tệp \texttt{.meta} khi chia 3 giai đoạn. & Đã sửa \\
+BUG-06 & Chưa chặn điểm âm khi nhặt vật phẩm \texttt{F} ở 0 điểm & Thiết kế \texttt{ScoreModel} hiện cho phép điểm giảm âm để phản ánh nợ tín chỉ. & Ghi nhận quy tắc nghiệp vụ rõ trong báo cáo và khóa bằng \texttt{ScoreModelTests}. & Đã chốt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Kiểm chứng chất lượng bộ test và kịch bản kiểm định sống (Live Probes)}
+
+Để chứng minh bộ kiểm thử thực sự có khả năng bắt lỗi chứ không phải kiểm thử hình thức (\textit{vanity/tautology tests}), nhóm thực hiện thiết kế 04 phép kiểm định sống sẵn sàng trình diễn trực tiếp trước giảng viên:
+
+\noindent\begin{minipage}{\textwidth}
+\begin{probebox}[Bốn phép kiểm định sống A $\leftrightarrow$ B trước hội đồng chấm]
+\begin{enumerate}
+  \item \textbf{Live Fault-Injection (Mutation Check):} Cố ý thay đổi điều kiện kẹp biên trong \texttt{HealthModel} (ví dụ đổi kiểm tra \texttt{clamped = 0} hoặc bỏ kiểm tra \texttt{amount < 0}) và chạy lại Test Runner $\rightarrow$ ít nhất 02 bài test trong \texttt{HealthModelTests} lập tức chuyển \textbf{FAIL đỏ}.
+  \item \textbf{Kiểm chứng Debugger (Call Stack \& Watch):} Đặt \textit{Breakpoint} tại \texttt{GradeCollectible.Collect()}, \texttt{LevelGoal.OpenThenComplete()} và \texttt{PlayerCharacter.HandleDied()} để đối chiếu trực tiếp \textit{Call Stack} và \textit{Watch} với 03 sơ đồ tuần tự ở Hình~\ref{fig:sequences}.
+  \item \textbf{Phản biện Đánh đổi \& DIP ($\Delta$/W):} Giải thích rõ vì sao \texttt{HustJump.Core} chạy được \textit{EditMode} không cần mở scene, đồng thời nêu rõ điểm nào của \texttt{GameManager.Instance} không thể mock trực tiếp nếu chưa tiêm phụ thuộc qua giao diện.
+  \item \textbf{Live OCP Extension (tắt AI):} Tạo mới một lớp con kế thừa \texttt{Collectible} (ví dụ vật phẩm hồi đầy máu \textit{Học bổng}) hoặc kế thừa \texttt{Hazard} (bẫy gai sát thương kép) trong $3$--$5$ phút mà \textbf{không sửa bất kỳ dòng nào} trong lớp cha trừu tượng.
+\end{enumerate}
+\end{probebox}
+\end{minipage}

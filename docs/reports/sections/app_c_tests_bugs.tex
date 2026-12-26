@@ -1,0 +1,103 @@
+% ==============================================================================
+% sections/app_c_tests_bugs.tex — Phụ lục C: 30 Unit Tests, 15 Playtest & Bug Log
+% ==============================================================================
+\chapter{DANH MỤC 30 UNIT TESTS, 15 CA PLAYTEST CHÉO VÀ BUG LOG}
+\section{Danh mục đầy đủ 30 bài kiểm thử đơn vị NUnit (\texttt{GameCoreTests.cs})}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{} C{0.72cm} L{2.55cm} L{5.20cm} C{1.15cm} L{2.75cm} C{0.90cm} @{}}
+\caption{Danh sách chi tiết 30/30 bài kiểm thử NUnit chạy trên assembly \texttt{HustJump.Core}} \\
+\toprule
+\hdr{STT} & \hdr{Lớp Test} & \hdr{Tên phương thức kiểm thử} & \hdr{Kỹ thuật} & \hdr{Mục tiêu khẳng định} & \hdr{KQ} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{STT} & \hdr{Lớp Test} & \hdr{Tên phương thức kiểm thử} & \hdr{Kỹ thuật} & \hdr{Mục tiêu khẳng định} & \hdr{KQ} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & \texttt{HealthModelTests} & \texttt{NewHealth\_IsFull} & Khởi tạo & HP mới tạo bằng Max (5), IsDead = false. & \passbadge \\
+2 & \texttt{HealthModelTests} & \texttt{TakeDamage\_Reduces} & EP & Trừ 2 HP từ 5 xuống đúng 3. & \passbadge \\
+3 & \texttt{HealthModelTests} & \texttt{TakeDamage\_ClampsAtZero} & BVA & Trừ 10 HP từ 5 kẹp ở 0, IsDead = true. & \passbadge \\
+4 & \texttt{HealthModelTests} & \texttt{TakeDamage\_NegativeTreatedAsZero} & Exception & Sát thương âm (-3) coi như 0, giữ nguyên 5. & \passbadge \\
+5 & \texttt{HealthModelTests} & \texttt{TakeDamage\_WhenZero\_StaysZero} & BVA & Đang 0 HP trừ thêm vẫn giữ nguyên 0. & \passbadge \\
+6 & \texttt{HealthModelTests} & \texttt{Heal\_Increases} & EP & Từ 2 HP hồi 1 tăng đúng lên 3 HP. & \passbadge \\
+7 & \texttt{HealthModelTests} & \texttt{Heal\_ClampsAtMax} & BVA & Từ 4 HP hồi 10 kẹp đúng ở trần 5 HP. & \passbadge \\
+8 & \texttt{HealthModelTests} & \texttt{Heal\_WhenFull\_NoChange} & BVA & Đang đầy 5 HP hồi thêm vẫn giữ 5 HP. & \passbadge \\
+9 & \texttt{HealthModelTests} & \texttt{Apply\_Positive\_Heals} & EP & Apply(+2) từ 2 HP tăng lên 4 HP. & \passbadge \\
+10 & \texttt{HealthModelTests} & \texttt{Apply\_Negative\_Damages} & EP & Apply(-1) từ 5 HP giảm còn 4 HP. & \passbadge \\
+11 & \texttt{HealthModelTests} & \texttt{TakeDamage\_ToZero\_RaisesOnDied} & Event & Trừ HP về đúng 0 phát sự kiện OnDied. & \passbadge \\
+12 & \texttt{HealthModelTests} & \texttt{TakeDamage\_RaisesOnChanged\_WithValues} & Event & Trừ 2 HP phát OnChanged(3, 5). & \passbadge \\
+13 & \texttt{HealthModelTests} & \texttt{Heal\_RaisesOnChanged} & Event & Hồi 1 HP phát OnChanged với current = 4. & \passbadge \\
+14 & \texttt{HealthModelTests} & \texttt{NoChange\_DoesNotRaiseOnChanged} & BVA & Hồi 0 HP khi đầy không phát sự kiện thừa. & \passbadge \\
+15 & \texttt{GradeEffectTests} & \texttt{A\_Gives\_10\_And\_1} & EP & Vật phẩm A trả đúng (+10 điểm, +1 HP). & \passbadge \\
+16 & \texttt{GradeEffectTests} & \texttt{APlus\_Gives\_20\_And\_2} & EP & Vật phẩm A+ trả đúng (+20 điểm, +2 HP). & \passbadge \\
+17 & \texttt{GradeEffectTests} & \texttt{B\_Gives\_5\_And\_0} & EP & Vật phẩm B trả đúng (+5 điểm, 0 HP). & \passbadge \\
+18 & \texttt{GradeEffectTests} & \texttt{C\_Gives\_2\_And\_0} & EP & Vật phẩm C trả đúng (+2 điểm, 0 HP). & \passbadge \\
+19 & \texttt{GradeEffectTests} & \texttt{F\_Gives\_Minus10\_And\_Minus1} & EP & Vật phẩm F trả đúng (-10 điểm, -1 HP). & \passbadge \\
+20 & \texttt{GradeEffectTests} & \texttt{A\_PlusHealth\_IsPositive} & Invariant & Kiểm chứng máu hồi của A luôn dương. & \passbadge \\
+21 & \texttt{GradeEffectTests} & \texttt{F\_IsOnlyNegativeScore} & Invariant & F điểm âm, các điểm C/B/A/A+ đều >= 0. & \passbadge \\
+22 & \texttt{ScoreModelTests} & \texttt{NewScore\_IsZero} & Khởi tạo & Điểm mới khởi tạo bằng 0. & \passbadge \\
+23 & \texttt{ScoreModelTests} & \texttt{Add\_Accumulates} & EP & Cộng 10 rồi 5 cho tổng 15. & \passbadge \\
+24 & \texttt{ScoreModelTests} & \texttt{Add\_Negative\_CanReduce} & BVA & Cộng 10 rồi -10 (nhặt F) về 0. & \passbadge \\
+25 & \texttt{ScoreModelTests} & \texttt{Add\_RaisesEvent} & Event & Cộng 7 phát sự kiện OnScoreChanged(7). & \passbadge \\
+26 & \texttt{LevelProgressTests} & \texttt{Default\_OnlyFirstUnlocked} & Khởi tạo & Chỉ màn index 0 mở; màn index 1 bị khóa. & \passbadge \\
+27 & \texttt{LevelProgressTests} & \texttt{IsUnlocked\_False\_ForOutOfRange} & BVA & Chỉ số -1 và 5 đều trả false khi Count = 3. & \passbadge \\
+28 & \texttt{LevelProgressTests} & \texttt{Complete\_UnlocksNext} & EP & Hoàn thành màn 0 mở khóa màn 1 (Unlocked = 2). & \passbadge \\
+29 & \texttt{LevelProgressTests} & \texttt{Complete\_LastLevel\_DoesNotOverflow} & BVA & Hoàn thành màn cuối (2) không vượt 3. & \passbadge \\
+30 & \texttt{LevelProgressTests} & \texttt{Complete\_AlreadyUnlocked\_NoDoubleCount} & State & Chơi lại màn đã mở không cộng đúp Unlocked. & \passbadge \\
+\end{longtable}
+\endgroup
+
+\section{Bảng 15 ca Playtest chéo giữa TV1 và TV2}
+\begin{table}[H]
+\centering
+\caption{Kết quả 15 ca kiểm thử chơi chéo (Cross-Playtest) giữa hai thành viên}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{} C{1.2cm} C{1.9cm} L{2.0cm} Y Y C{1.0cm} @{}}
+\toprule
+\hdr{Mã} & \hdr{Chéo} & \hdr{Scene} & \hdr{Thao tác thử nghiệm} & \hdr{Quan sát thực tế} & \hdr{KQ} \\
+\midrule
+\texttt{PT-01} & TV2 -> TV1 & \texttt{GiaiTich1} & Chạy phải, trái, dừng và nhảy liên hoàn qua 3 nền đầu & Điều khiển nhạy, lật mặt đúng, không kẹt cạnh nền & \passbadge \\
+\texttt{PT-02} & TV2 -> TV1 & \texttt{GiaiTich1} & Nhấn Space liên tiếp trên không trung & Nhân vật không nhảy kép khi chưa chạm đất & \passbadge \\
+\texttt{PT-03} & TV2 -> TV1 & \texttt{GiaiTich1} & Nhặt đủ 5 vật phẩm điểm trong màn 1 & HUD cộng đúng 39 điểm tối đa, máu giữ 5/5 & \passbadge \\
+\texttt{PT-04} & TV2 -> TV1 & \texttt{GiaiTich1} & Cố tình chạm gai liên tục 5 lần & Máu giảm 5->4->3->2->1->0, hiện Game Over & \passbadge \\
+\texttt{PT-05} & TV1 -> TV2 & \texttt{MainMenu} & Mở game mới -> kiểm tra nút Tiếp tục & Nút Tiếp tục khóa mờ khi chưa có tiến độ & \passbadge \\
+\texttt{PT-06} & TV1 -> TV2 & \texttt{LevelSelect} & Mở bảng Chọn màn khi mới hoàn thành màn 1 & Màn 1, 2 mở; màn 3 hiện icon ổ khóa & \passbadge \\
+\texttt{PT-07} & TV1 -> TV2 & \texttt{GiaiTich2} & Đi lên nền di chuyển dọc tới tầng cao & Nhân vật đứng vững, di chuyển đồng bộ theo nền & \passbadge \\
+\texttt{PT-08} & TV1 -> TV2 & \texttt{GiaiTich2} & Chạm cờ Checkpoint rồi cố tình rơi xuống hố & Trừ 1 HP, dịch về đúng cờ với vận tốc 0 & \passbadge \\
+\texttt{PT-09} & TV1 -> TV2 & \texttt{GiaiTich2} & Nhặt A+ khi máu đang ở 4/5 & Máu kẹp ở 5/5, điểm cộng đủ +20 & \passbadge \\
+\texttt{PT-10} & TV1 -> TV2 & \texttt{GiaiTich2} & Chạm cổng mở cuối màn 2 & Đổi sprite cổng mở, trễ 0,8 s rồi mở màn 3 & \passbadge \\
+\texttt{PT-11} & TV2 -> TV1 & \texttt{GiaiTich3} & Nhặt đủ 7 vật phẩm trong màn cuối & Đạt chính xác 77 điểm tối đa & \passbadge \\
+\texttt{PT-12} & TV1 -> TV2 & \texttt{GiaiTich3} & Đang chơi nhấn Esc -> Về Menu -> nhấn Tiếp tục & Khôi phục đúng màn 3, điểm, máu và vị trí dở & \passbadge \\
+\texttt{PT-13} & TV1 -> TV2 & \texttt{GiaiTich3} & Chết trong màn -> Về Menu -> nhấn Tiếp tục & Bản lưu dở đã xóa, nạp lại đầu màn mở mới nhất & \passbadge \\
+\texttt{PT-14} & TV2 -> TV1 & \texttt{GiaiTich3} & Qua cổng đích màn 3 & Quay về MainMenu mượt, không lỗi timeScale & \passbadge \\
+\texttt{PT-15} & Cả nhóm & \texttt{Build .exe} & Giải nén HUSTJUMP\_Build.zip trên thư mục sạch và chơi & Khởi chạy dưới 1 phút, không thiếu tài nguyên & \passbadge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Nhật ký lỗi chi tiết (Bug Log --- 08 lỗi, đủ 6 cột chuẩn MI4090)}
+\begin{table}[H]
+\centering
+\caption{Bug Log chi tiết ghi nhận 08 lỗi thực tế trong mã nguồn, tích hợp và hồ sơ báo cáo}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{} C{1.45cm} L{2.85cm} L{2.55cm} Y L{2.45cm} C{1.5cm} @{}}
+\toprule
+\hdr{Bug-ID} & \hdr{Bước tái hiện / Mô tả} & \hdr{Nguyên nhân gốc} & \hdr{Biện pháp khắc phục} & \hdr{Test / Kiểm chứng} & \hdr{Trạng thái} \\
+\midrule
+\texttt{BUG-01} & Quay về Menu sau Pause/Game Over bị treo cứng chuyển động & Time.timeScale giữ bằng 0 khi LoadScene & Ghi nhận ở GĐ2; ép timeScale = 1 trong PauseMenu \& GameOverUI & PT-12, PT-13 & Đã sửa \\
+\texttt{BUG-02} & Hồi sinh tại Checkpoint vẫn mang vận tốc rơi cũ & Teleport chỉ gán transform.position & Xóa rb.linearVelocity = Vector2.zero trước khi đặt vị trí & PT-08 & Đã sửa \\
+\texttt{BUG-03} & Nhân vật trượt lệch khi đứng trên nền di chuyển & Thiếu đồng bộ tọa độ theo nền & Dùng SetParent(transform) khi TriggerEnter và null khi Exit & PT-07 & Đã sửa \\
+\texttt{BUG-04} & Hồi máu bằng A/A+ có nguy cơ vượt trần 5 & Chưa kẹp biên trên khi áp delta dương & Kẹp Mathf.Min trong Health và khóa bằng HealthModelTests & Heal\_ClampsAtMax & Đã khóa \\
+\texttt{BUG-05} & Lỗi mất tham chiếu GUID khi gộp file giữa 2 nhánh & Copy thiếu tệp .meta đồng hành & Đặt quy ước bắt buộc giữ nguyên 100\% .meta trong 3 giai đoạn & Kiểm toán 0 lỗi & Đã sửa \\
+\texttt{BUG-06} & Điểm âm khi nhặt F tại 0 điểm & ScoreModel không chặn dưới 0 & Chốt đặc tả nghiệp vụ nợ tín chỉ và kiểm chứng qua test & Add\_Negative & Đã chốt \\
+\texttt{BUG-07} & Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 & Tài liệu chưa đồng bộ với mã nguồn cuối & Sửa toàn bộ Slide 9, 15, 16, 18, 20--24, 27, 28 sang C\# chuẩn \& 30/30 & Rà soát XML + PNG & Đã sửa \\
+\texttt{BUG-08} & Tên sản phẩm trên cửa sổ bản Build hiện 'My project' & Chưa đổi ProductName trong ProjectSettings & Ghi nhận vào hạng mục cập nhật bản Build v2.0 & Build audit & Kế hoạch v2 \\
+\bottomrule
+\end{tabularx}
+\end{table}

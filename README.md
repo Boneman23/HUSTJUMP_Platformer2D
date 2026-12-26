@@ -218,8 +218,6 @@ Tổng cộng **30 Unit Tests NUnit** (EditMode):
 | `ScoreModelTests` | **4** | Điểm khởi tạo, cộng dồn, trừ điểm khi nhặt `F`, sự kiện `OnScoreChanged` |
 | `LevelProgressTests` | **5** | Khóa mặc định, kiểm tra ngoài biên, mở khóa màn kế, không tràn màn cuối / không cộng đúp |
 
-> *Ghi chú*: Slide báo cáo đợt 1 ghi nhận 28 test; phiên bản mã nguồn hiện tại trong `GameCoreTests.cs` có đầy đủ **30** phương thức `[Test]`.
-
 **Cách chạy Unit Tests trong Unity:**
 1. Mở project bằng Unity `6000.6.10f1`.
 2. Chọn menu `Window` → `General` → `Test Runner`.

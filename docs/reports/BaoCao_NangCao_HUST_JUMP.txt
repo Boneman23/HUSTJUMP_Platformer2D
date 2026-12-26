@@ -1,0 +1,2199 @@
+================================================================================
+                        ĐẠI HỌC BÁCH KHOA HÀ NỘI
+                            KHOA TOÁN - TIN
+——————————————————————————–
+                       BÁO CÁO BÀI TẬP LỚN CUỐI KỲ
+          HỌC PHẦN: LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG (MÃ HP: MI4090 - K69)
+
+                            ĐỀ TÀI: HUST JUMP
+        THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER CHỦ ĐỀ SINH VIÊN
+                   BÁCH KHOA BẰNG UNITY VÀ C#
+    (PHIÊN BẢN NÂNG CAO - CHUẨN LUẬN VĂN | ĐỐI CHIẾU TOÀN DIỆN MI4090)
+
+  Giảng viên hướng dẫn : TS. Trần Ngọc Thăng
+  Mã học phần / Nhóm   : MI4090 (K69) - Nhóm 02 sinh viên
+  Sinh viên thực hiện  : 1) Nguyễn Thanh Cương  (MSSV: 202418857)
+                         2) Nguyễn Việt Cường   (MSSV: 202418861)
+  Nền tảng công nghệ   : Unity 6 (6000.6.10f1), C#, URP 2D, NUnit
+  Kho mã nguồn GitHub  : https://github.com/Boneman23/HUSTJUMP_Platformer2D
+                          HÀ NỘI, NĂM 2026
+================================================================================
+
+================================================================================
+PHIẾU TỰ KÊ KHAI KHỐI LƯỢNG DỰ ÁN
+================================================================================
+
+ Căn cứ theo Phiếu đánh giá Bài tập lớn cuối kỳ học phần Lập trình hướng đối tượng (MI4090 – K69) dành cho loại đề tài Lập trình Game — Nhóm 02 người, nhóm sinh viên thực hiện tự kê khai trung thực quy mô, khối lượng hiện trạng phiên bản phát hành v1.0 như trình bày tại Bảng dưới đây.
+
+[BẢNG: Tự kê khai khối lượng sản phẩm và kiểm thử của nhóm (phiên bản v1.0)]
+
+ L4.25cm Y C2.6cm @
+
+Hạng mục kê khai | Số liệu thực tế trong kho mã nguồn v1.0 | Phụ trách
+
+Thể loại / Nhánh đề tài | Game 2D Platformer Real-time (chủ đề sinh viên ĐHBK Hà Nội) | Cả nhóm
+
+Quy mô nội dung chơi (PCU) | 03 màn chính thức (GiaiTich1, GiaiTich2, GiaiTich3) + MainMenu + SampleScene | TV1: Màn 1, 3; TV2: Màn 2, Menu
+
+Số lượng Use Case cốt lõi | 10 Use Case (UC01–UC10), chia đều 5/5 giữa hai thành viên | TV1 (5) / TV2 (5)
+
+Kiểu thực thể / Lớp UML | 22 kiểu trong UML chính + 4 lớp/mô hình thuần C# (HustJump.Core) + 4 lớp kiểm thử | TV1 / TV2
+
+Quy mô mã nguồn & tài nguyên | 245 tệp dự án (gồm .meta), 24 tệp C# (1.418 dòng), 3 Prefab, 5 Scene | TV1: 101 / TV2: 144 tệp
+
+Thuật toán lõi đã phân tích | 4 thuật toán: OverlapCircle, PingPong+Lerp, SmoothDamp, Clamp | TV1 (2) / TV2 (2)
+
+Mẫu thiết kế GoF áp dụng | 03 mẫu thuộc 02 nhóm: Observer, Singleton, Template Method | TV1 + TV2
+
+Kiểm thử tự động (Unit Test) | 30/30 EditMode Unit Tests PASS (NUnit, assembly tách Unity HustJump.Core) | TV1 + TV2
+
+Kế hoạch kịch bản kiểm thử | 220 kịch bản (22 chức năng cấp 3 × 10 ca EP/BVA/State/Exception) | TV1 + TV2
+
+Đóng gói & Bàn giao Clean-room | Bản dựng Windows (HUSTJUMP.exe), README.md, LICENSE, CHANGELOG.md, Slide báo cáo, .gitignore chuẩn Unity | Cả nhóm
+
+Lịch sử Git thực tế | 17 commits (bao gồm PR/Merge nhánh feature/nvc, feature/ntc vào main) | TV1 + TV2
+
+Mọi thông số về lớp, phương thức, thuật toán, số lượng màn chơi, cơ chế lưu trữ (PlayerPrefs) và kiểm thử trong báo cáo này đều phản ánh chính xác mã nguồn phiên bản v1.0 tại kho GitHub. Các tiêu chí nâng cao trong phiếu đánh giá chưa hoàn thiện ở v1.0 (ví dụ: mở rộng lên  7 màn, bổ sung  4 loại kẻ địch AI, chuyển lưu trữ sang JSON, áp dụng Constructor Injection/DI triệt để, Object Pool và cây CustomException) được phân tích thẳng thắn ở cột Hạn chế / Kế hoạch v2.0 trong Chương 6.
+
+[ ][baseline=-0.3pt][line width=0.55pt,HustNavy](0,0)rectangle(0.21,0.21);
+[X][baseline=-0.3pt][line width=0.6pt,HustNavy,fill=HustLight](0,0)rectangle(0.21,0.21);[line width=0.8pt,HustNavy](0.03,0.10)–(0.09,0.04)–(0.18,0.17);
+
+================================================================================
+PHIẾU CHECKLIST TỰ ĐÁNH GIÁ BÀI TẬP LỚN (MI4090)
+================================================================================
+
+tikzpicture
+  [rectangle, rounded corners=2pt, draw=HustNavy, fill=HustLight, line width=0.6pt,
+        inner xsep=6pt, inner ysep=4pt, text width=-13pt,
+        font=, align=left]
+    Loại đề tài: Lập trình Game — Nhóm 02 người  Học phần: Lập trình hướng đối tượng (MI4090 – K69)
+
+    Tên đề tài: HUST JUMP (2D Platformer Real-time)  GVHD: TS. Trần Ngọc Thăng
+
+    TV1: Nguyễn Thanh Cương (MSSV: 202418857)  TV2: Nguyễn Việt Cường (MSSV: 202418861)
+
+    GitHub: https://github.com/Boneman23/HUSTJUMP_Platformer2D  Phiên bản tự đánh giá: v1.0 (25/12/2026)
+[2pt]
+    HustNavy________
+[2pt]
+    Tự kê khai: PCU: 3 màn + Menu | UC: 10 (5/5) | UML: 22 kiểu + 4 Core | Thuật toán: 4 (2/2) | GoF: 2 thực chất + 1 Singleton | Tests: 30/30 Unit PASS | Playtest: 15 ca | Bug Log: 8 lỗi | Git: 17 commits (TV1: 101 / TV2: 144 tệp).
+  ;
+tikzpicture
+
+HustNavy PHẦN A — TRỤC I: HOÀN THIỆN SẢN PHẨM (4,00 ĐIỂM — 40%)
+
+ C0.62cm L5.75cm C1.55cm C1.35cm Y @
+
+Mã | Tiêu chí đánh giá MI4090 (Nhóm 02 người) | SV tự chấm | GV chấm | Minh chứng (Mục / Bảng / Tệp / Chỉ số)
+
+5@l1) Khối lượng Công việc & Hoàn thiện Chức năng (2,00 điểm)
+
+1.1 | Quy mô PCU ( 7–10) &  8 UC chia đều: Đủ màn khác biệt,  8 UC chia đều TV1–TV2 có luồng liên phân hệ. | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | Đủ 10 UC (5/5, Hình , Bảng ); hiện có 3/7 màn (GiaiTich1–GiaiTich3) + Menu (Bảng ).
+
+1.2 | Save/Load đồng bộ, dữ liệu hóa & HighScore: Nạp cấu hình JSON/XML ngoài, lưu đủ trạng thái 2 phân hệ + bảng điểm cao. | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | PlayerPrefs 7 khóa lưu mở khóa + chơi dở (Mục 4.3, Bảng ). Chưa nạp JSON ngoài/HighScore (v2.0).
+
+1.3 | Chiều sâu ( 4 Enemy,  4 Item) & Balancing: Đa dạng AI/vật phẩm, bảng cân bằng thống nhất, khả thắng 100%. | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | 5 loại vật phẩm (C,B,A,A+,F), bảng cân bằng (Bảng , Hình ). Chưa Enemy AI; F chưa đặt scene.
+
+1.4 | Clean-room  3p, hồ sơ & Git ( 24 commits): Build sạch, README, Slide, .gitignore chuẩn, blame 40–60%. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | HUSTJUMP.exe, README/LICENSE/Slide, .gitignore chuẩn (Mục 4.5). Git thực tế 17/24 commits.
+
+5@l2) Chất lượng Sản phẩm, Trải nghiệm & Độ tin cậy (2,00 điểm)
+
+2.1 | Gameplay Loop, UI/HUD & Game Feel: Menu→Chơi→Pause→Thắng/Thua→Replay sạch, BGM/SFX lưu âm lượng. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | Chuỗi màn hình khép kín, UI đồng bộ (Hình , ). Thiếu BGM/SFX & màn Victory riêng (v2.0).
+
+2.2 | Ổn định liên phân hệ & CustomException: 0 crash/tunneling/softlock; cây ngoại lệ chung, 0 catch\\ rỗng. | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | 0 crash vòng chơi chính, xóa vận tốc khi hồi sinh (Teleport). Chưa cây CustomException (v2.0).
+
+2.3 | Hiệu năng thời gian thực & Config ngoài: FixedUpdate, 30–60 FPS ổn định, Object Pool, tham số ngoài. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | FixedUpdate, SmoothDamp, Parallax 2 bản sao, Inspector config (Mục 4.2, 4.4). Chưa Object Pool.
+
+2.4 | Clean Code, DRY & quy ước đồng nhất: Đặt tên/cấu trúc như 1 người viết, 0 dead code/tệp rác ở cả 2 phân hệ. | [X]\ A /  0,500 | [ ]\ ________ /  /\ 0,50 | 24 tệp C# (1.418 dòng, TB 59 dòng/tệp), chuẩn PascalCase/camelCase, 0 lỗi .meta (Mục 4.4).
+
+ Cộng Trục I (tối đa 4,00 điểm): | 2,625 / 4,00 | ________/4,00 | Trạng thái: 1 A, 3 B, 4 C (tự đánh giá trung thực).
+
+Phiếu này được thiết kế bám sát mẫu chính thức Checklist_BTL_Game_v2026.xlsx (Sheet Nhóm 02 người). Cột SV tự chấm do nhóm tự kê khai trung thực theo hiện trạng mã nguồn v1.0 trước buổi kiểm tra (không khai khống các hạng mục thuộc lộ trình v2.0). Cột GV chấm, hai cổng kiểm định, tách điểm cá nhân và ô chữ ký ở trang sau được để trống để Giảng viên tích/ghi trực tiếp bằng bút trên bản in.
+
+*-18pt
+HustNavy PHẦN B — TRỤC II: ĐỘ HIỂU SÂU PT – TK – KT ↔ CODE (6,00 ĐIỂM — 60%)
+
+6.57.7
+
+ C0.58cm L5.75cm C1.52cm C1.38cm Y @
+
+Mã | Tiêu chí đánh giá MI4090 (Nhóm 02 người) | SV tự chấm | GV chấm | Minh chứng (Mục / Bảng / Tệp / Chỉ số)
+
+5@l3) Độ hiểu sâu Phân tích gắn với Cài đặt Code (1,50 điểm)
+
+3.1 | Luật chơi,  8 UC & Game Loop ↔ Code: Ánh xạ tường minh, 0 luật ẩn trong đồ họa, rõ vùng tác động (Δ). | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | Bảng luật (Bảng ), 10 UC (Bảng ), Game Loop (Hình ). 1 phần luật còn ở GameManager.
+
+3.2 | Mô hình miền ( 13 lớp thực chất) & JSON: Lớp có hành vi thực, bảo vệ bất biến; không chỉ getter/setter rỗng. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | 22 kiểu UML + 4 lớp HustJump.Core (Bảng 2.1). Chưa JSON schema nạp màn ngoài.
+
+3.3 | Thuật toán chơi ( 4,  2/TV) & biên Input/UI: Có công thức, O(), ca biên rõ; tách lớp đầu vào khỏi logic. | [X]\ A /  0,500 | [ ]\ ________ /  /\ 0,50 | 4 thuật toán (TV1: 2, TV2: 2), O(1)/frame, tách GameCore.cs (Mục 2.5–2.6, Bảng 2.2).
+
+5@l4) Độ hiểu sâu Thiết kế, UML, OOP/SOLID & Design Pattern ↔ Code (3,00 điểm)
+
+4.1 | UML tổng ( 20 lớp) & 6 quan hệ UML: Đồng bộ 1–1 với mã nguồn, phân biệt Composition vs Aggregation. | [X]\ A /  0,500 | [ ]\ ________ /  /\ 0,50 | UML tổng 22 kiểu + 2 UML chi tiết (Hình –), đủ 6 quan hệ (Bảng 3.1).
+
+4.2 | Sơ đồ động ( 4) ↔ Debugger: State Machine + Sequence xuyên phân hệ TV1↔TV2 khớp Call Stack. | [X]\ A /  0,500 | [ ]\ ________ /  /\ 0,50 | 1 State Machine (Hình ) + 3 Sequence (Hình ), sẵn sàng Breakpoint.
+
+4.3 | Kiến trúc  3 tầng & tách lõi Engine: 0 UnityEngine trong lõi, 0 phụ thuộc vòng, chạy Headless Test. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | 3 tầng (Hình ), HustJump.Core.asmdef cờ noEngineReferences. Chưa nối thẳng từ MonoBehaviour.
+
+4.4 | Đóng gói bất biến, Đa hình & Cross-Module LSP: 0 is/as downcast, 0 override rỗng, bảo vệ 0 5. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | private set, [SerializeField], 0 downcast (Bảng 3.2). Chưa demo lớp con Enemy LSP (v2.0).
+
+4.5 | SOLID cấu trúc (SRP, ISP, DIP/DI): Hợp đồng TV1↔TV2 qua Interface/Event tiêm phụ thuộc (Constructor DI). | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | Đạt SRP & ISP (IDamageable, ICollectible); còn gọi tĩnh Instance (chưa DI, Mục 3.4).
+
+4.6 | GoF ( 3 mẫu, không tính Singleton tầm thường), Live OCP & W: Nêu rõ nhược điểm, thêm biến thể không sửa cũ. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | 2 mẫu thực chất (Observer, Template Method) + Singleton đơn giản (Hình , Bảng 3.3; v2.0 thêm Strategy).
+
+5@l5) Độ hiểu sâu Kiểm thử & Kiểm chứng gắn với Code (1,50 điểm)
+
+5.1 | Ma trận EP/BVA/State &  18 Unit Tests tách Engine: Kiểm thử độc lập AAA, có Mock/Stub chéo TV1–TV2. | [X]\ B /  0,375 | [ ]\ ________ /  /\ 0,50 | 220 kịch bản + 30/30 Unit Tests PASS (Hình , Bảng 5.1). Chưa Mock/Stub chéo.
+
+5.2 | Integration ( 8), Playtest ( 15) & Bug Log ( 6): Tự động hóa Save/Load, hồi quy từ lỗi thực tế. | [X]\ C /  0,250 | [ ]\ ________ /  /\ 0,50 | Playtest 15 ca + Bug Log 8 lỗi (Bảng ). Chưa Integration/PlayMode JSON tự động.
+
+5.3 | Live Fault-Injection, Debug &  26 Tests: Tổng test  26 PASS, tiêm lỗi bắt FAIL đỏ, hỏi chéo. | [X]\ A /  0,500 | [ ]\ ________ /  /\ 0,50 | 30/30 Automated Tests PASS ( 26), 4 Live Probes (Mục 5.5) & 20 kịch bản vấn đáp (bản nâng cao).
+
+ Cộng Trục II (tối đa 6,00 điểm): | 4,750 / 6,00 | ________/6,00 | Trạng thái: 4 A, 6 B, 2 C (tự đánh giá trung thực).
+
+6.67.9
+
+ L9.65cm C2.35cm Y @
+
+Tổng hợp điểm, hai cổng kiểm định & quy đổi cá nhân | SV tự ước tính | GV xác nhận / Ghi chú
+
+Tổng điểm thực tính (chưa áp cổng) / 10,00 | 7,375 / 10,00 | ________\ /\ 10,00
+
+Cổng 1 (G_Product): [ ]\ PASS (10)\ [ ]\ WARN_SCOPE (6,0)\ [ ]\ FAIL_RUN (3,5) | GV đánh dấu | Trần: ________
+
+Cổng 2 (G_Epistemic): [ ]\ PASS (10)\ [ ]\ WARN_DEEP (6,5)\ [ ]\ FAIL_DEEP (3,5) | GV đánh dấu | Trần: ________
+
+Điểm chốt nhóm làm tròn (Thang 10 — bước 0,5 ĐHBK) | 7,5 / 10 (B/Khá) | ________/10\ (Loại:________)
+
+Cá nhân TV1 (Nguyễn Thanh Cương – 202418857): Hệ số ________ | — | Điểm TV1: ________
+
+Cá nhân TV2 (Nguyễn Việt Cường – 202418861): Hệ số ________ | — | Điểm TV2: ________
+
+MutedGrayThang quy đổi điểm chữ mỗi tiêu chí (/0,50đ): A = 0,500 (100%, Xuất sắc)  B = 0,375 (75%, Khá/Tốt)  C = 0,250 (50%, Trung bình)  D = 0,125 (25%, Yếu)  F = 0,000 (0%, Kém/gian lận). Ghi chú: Điểm tự ước tính chỉ mang tính tham khảo; điểm chính thức do Giảng viên chấm sau vấn đáp.
+
+ C0.31 C0.31 C0.31 @
+   Thành viên 1 |  Thành viên 2 |  Giảng viên chấm
+
+  (Ký và ghi rõ họ tên) | (Ký và ghi rõ họ tên) | (Ký và ghi rõ họ tên)
+[1.15cm]
+  Nguyễn Thanh Cương | Nguyễn Việt Cường | TS. Trần Ngọc Thăng
+
+================================================================================
+LỜI CAM ĐOAN
+================================================================================
+
+Chúng tôi là Nguyễn Thanh Cương (MSSV: 202418857) và Nguyễn Việt Cường (MSSV: 202418861), sinh viên khóa K69, Đại học Bách khoa Hà Nội, xin cam đoan rằng báo cáo và sản phẩm phần mềm HUST JUMP là kết quả nghiên cứu, thiết kế và triển khai thực tế của cả hai thành viên trong nhóm dưới sự hướng dẫn của TS. Trần Ngọc Thăng.
+
+Tất cả các số liệu phân tích, sơ đồ kiến trúc, mô hình hướng đối tượng, số lượng tệp mã nguồn, kết quả kiểm thử tự động (30/30 Unit Tests PASS) và hình ảnh minh họa trong báo cáo đều được trích xuất trực tiếp từ sản phẩm thực chạy phiên bản v1.0 tại kho lưu trữ GitHub công khai của nhóm. Các tài liệu, thư viện mã nguồn mở và trò chơi tham khảo trên nền tảng itch.io đều được trích dẫn nguồn gốc rõ ràng trong phần Tài liệu tham khảo.
+
+Chúng tôi hoàn toàn chịu trách nhiệm về tính chính xác và trung thực của toàn bộ nội dung được trình bày trong báo cáo này.
+
+ C0.47 C0.47 @
+  Thành viên 1 | Thành viên 2
+[1.6cm]
+  Nguyễn Thanh Cương | Nguyễn Việt Cường
+
+  MSSV: 202418857 | MSSV: 202418861
+
+================================================================================
+LỜI CẢM ƠN
+================================================================================
+
+Trước hết, nhóm chúng tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất tới TS. Trần Ngọc Thăng, giảng viên phụ trách học phần MI4090 – Lập trình hướng đối tượng tại Đại học Bách khoa Hà Nội. Trong suốt quá trình học tập và thực hiện bài tập lớn, thầy đã tận tình truyền đạt những kiến thức nền tảng vững chắc về tư duy hướng đối tượng, nguyên lý thiết kế SOLID, mẫu thiết kế GoF, quy chuẩn kiểm thử phần mềm và trực tiếp định hướng, phản biện giúp nhóm nhận diện rõ các điểm mạnh cũng như những hạn chế cần cải thiện trong kiến trúc mã nguồn của dự án HUST JUMP.
+
+Nhóm cũng xin trân trọng cảm ơn các bạn sinh viên cùng lớp học phần đã tham gia chơi thử, đóng góp những nhận xét thiết thực về cảm giác điều khiển, độ khó của các màn chơi và tính trực quan của giao diện. Những góp ý này là cơ sở quan trọng để nhóm hoàn thiện bản phát hành đầu tiên và hoạch định lộ trình phát triển phiên bản tiếp theo.
+
+Do thời gian và kinh nghiệm thực tế còn nhất định, báo cáo không tránh khỏi những thiếu sót. Nhóm rất mong tiếp tục nhận được sự chỉ dẫn và góp ý quý báu từ thầy để ngày càng nâng cao chất lượng sản phẩm cũng như năng lực kỹ thuật phần mềm.
+
+================================================================================
+TÓM TẮT BÁO CÁO
+================================================================================
+
+Tiếng Việt. Báo cáo này trình bày quá trình khảo sát, phân tích, thiết kế, cài đặt và kiểm thử trò chơi 2D Platformer HUST JUMP — đồ án học phần Lập trình hướng đối tượng (MI4090, K69) tại Đại học Bách khoa Hà Nội. Lấy cảm hứng từ hành trình vượt qua các học phần đại cương của sinh viên Bách khoa, trò chơi đặt người chơi vào vai nhân vật Huster di chuyển, nhảy qua các nền tảng tĩnh và di chuyển dọc, thu thập vật phẩm điểm số (C, B, A, A+, và F đã cài đặt trong mã nguồn), né bẫy gai và vùng vực sâu, kích hoạt cờ điểm hồi sinh (Checkpoint) và đi qua cổng đích để mở khóa tuần tự 03 màn chơi Giải Tích 1, Giải Tích 2 và Giải Tích 3.
+
+Về mặt kỹ thuật phần mềm, dự án được phát triển trên Unity 6 (6000.6.10f1) với đường ống đồ họa URP 2D và ngôn ngữ C#, tổ chức theo kiến trúc phân tầng gồm 03 tầng (Giao diện, Điều phối, Miền & Lõi Gameplay) và quản trị theo quy trình nhóm 02 thành viên trong 03 giai đoạn độc lập không xung đột tệp tin (245 tệp dự án, 24 tệp mã nguồn C# với 1.418 dòng). Hệ thống vận dụng đầy đủ 04 tính chất cốt lõi của OOP, 06 loại quan hệ UML chuẩn và 03 mẫu thiết kế GoF (Observer, Singleton, Template Method). Đặc biệt, tầng logic miền thuần C# (HustJump.Core) được tách biệt hoàn toàn khỏi UnityEngine, cho phép thực thi thành công 30/30 bài kiểm thử đơn vị NUnit (EditMode).
+
+Abstract (English). This report documents the survey, object-oriented analysis, architectural design, implementation, and verification of HUST JUMP, a pixel-art 2D platformer developed in Unity 6 (6000.6.10f1) and C# for the Object-Oriented Programming (MI4090, K69) course at Hanoi University of Science and Technology (HUST). Following a student-themed progression across three Calculus stages (GiaiTich1–GiaiTich3), the game integrates core platforming mechanics including grounded jumping, vertically oscillating platforms, grade collectibles (C/B/A/A+/F), static traps, respawn checkpoints, kill zones, level-unlocking gates, in-game pause/resume state persistence, and a complete menu and selection flow.
+
+Structurally, the 245-file project (24 C# scripts, 1,418 lines) follows a three-tier architecture (Presentation/UI, Application/Management, and Domain/Core Gameplay) and applies the four pillars of OOP, six UML relationships, and three Gang of Four design patterns (Observer, Singleton, and Template Method). To ensure deterministic, engine-independent verification, pure domain logic is isolated inside the HustJump.Core assembly with zero UnityEngine dependencies, achieving 30/30 passing NUnit EditMode unit tests. An honest self-assessment against the 20-item MI4090 evaluation rubric is presented alongside a structured roadmap toward version 2.0.
+
+Từ khóa: Lập trình hướng đối tượng (OOP), Unity 6, Game 2D Platformer, Thiết kế UML, Design Patterns (GoF), Kiểm thử đơn vị NUnit, HUST JUMP, MI4090.
+
+================================================================================
+DANH MỤC KÝ HIỆU VÀ THUẬT NGỮ VIẾT TẮT
+================================================================================
+
+ L2.85cm L4.6cm Y @
+
+Ký hiệu / Viết tắt | Thuật ngữ đầy đủ | Giải nghĩa trong phạm vi đồ án
+
+API | Application Programming Interface | Giao diện lập trình ứng dụng do Unity hoặc mô-đun nội bộ cung cấp.
+
+BVA | Boundary Value Analysis | Kỹ thuật kiểm thử giá trị biên (ví dụ: HP = 0, HP = 5, chỉ số màn biên).
+
+DI / DIP | Dependency Injection / Dependency Inversion Principle | Tiêm phụ thuộc và nguyên lý đảo ngược phụ thuộc giữa tầng cao và tầng thấp.
+
+DRY | Don't Repeat Yourself | Nguyên lý tránh lặp lại mã nguồn/quy tắc nghiệp vụ tại nhiều vị trí.
+
+EP | Equivalence Partitioning | Kỹ thuật phân hoạch lớp tương đương trong thiết kế ca kiểm thử hộp đen.
+
+FPS | Frames Per Second | Số khung hình được hiển thị trong một giây.
+
+GoF | Gang of Four | Nhóm 4 tác giả định nghĩa 23 mẫu thiết kế hướng đối tượng kinh điển.
+
+GUID | Globally Unique Identifier | Mã định danh duy nhất 32 ký tự hex lưu trong tệp .meta của Unity.
+
+HP | Health Points | Điểm máu của nhân vật chính, luôn thỏa bất biến 0  HP  5.
+
+HUD | Heads-Up Display | Giao diện thông tin trực quan hiển thị điểm và máu khi đang chơi.
+
+HUST | Hanoi University of Science and Technology | Đại học Bách khoa Hà Nội.
+
+ISP | Interface Segregation Principle | Nguyên lý phân tách giao diện thành các hợp đồng nhỏ theo vai trò.
+
+LSP | Liskov Substitution Principle | Nguyên lý thay thế lớp con vào vị trí lớp cha mà không làm sai hành vi.
+
+OCP | Open/Closed Principle | Nguyên lý mở để mở rộng tính năng mới, đóng đối với sửa đổi lớp cũ.
+
+OOP | Object-Oriented Programming | Lập trình hướng đối tượng với 4 tính chất: đóng gói, kế thừa, đa hình, trừu tượng.
+
+PCU | Playable Content Unit | Đơn vị nội dung chơi được dùng trong chuẩn định mức đánh giá MI4090.
+
+PR | Pull Request | Yêu cầu gộp nhánh kiểm duyệt mã nguồn trên nền tảng GitHub.
+
+SRP | Single Responsibility Principle | Nguyên lý đơn trách nhiệm: mỗi lớp chỉ đảm nhận một lý do thay đổi.
+
+UC | Use Case | Trường hợp sử dụng mô tả tương tác giữa tác nhân và hệ thống.
+
+UI / UX | User Interface / User Experience | Giao diện người dùng và trải nghiệm tương tác khi chơi.
+
+UML | Unified Modeling Language | Ngôn ngữ mô hình hóa thống nhất (Class, State Machine, Sequence, Package).
+
+URP 2D | Universal Render Pipeline 2D | Đường ống kết xuất đồ họa đa năng tối ưu cho trò chơi 2D của Unity 6.
+
+VO | Value Object | Đối tượng giá trị bất biến biểu diễn khái niệm miền không mang định danh riêng.
+
+WBS | Work Breakdown Structure | Sơ đồ phân rã chức năng theo cấu trúc phân cấp hình cây.
+
+================================================================================
+CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI, KHẢO SÁT HỆ THỐNG VÀ ĐẶC TẢ YÊU CẦU
+================================================================================
+
+— 1. Bối cảnh và động lực lựa chọn đề tài —
+
+Trong chương trình đào tạo tại Đại học Bách khoa Hà Nội (HUST), các học phần toán đại cương như Giải Tích 1, Giải Tích 2 và Giải Tích 3 luôn là những cột mốc thử thách quen thuộc đối với mỗi sinh viên năm nhất và năm hai. Việc chuyển hóa trải nghiệm "vượt ải môn học", tích lũy điểm chữ (C, B, A, A+) và tránh điểm liệt (F) thành một trò chơi 2D Platformer mang tính giải trí nhẹ nhàng tạo ra sự gần gũi về mặt bối cảnh, đồng thời cung cấp một miền bài toán phong phú để vận dụng trọn vẹn phương pháp luận Lập trình hướng đối tượng (OOP).
+
+Xét trên góc độ kỹ thuật phần mềm, thể loại 2D Platformer thời gian thực đòi hỏi người phát triển phải giải quyết đồng thời nhiều bài toán kiến trúc điển hình: tách biệt vòng lặp vật lý với vòng lặp xử lý đầu vào và giao diện; quản lý bất biến trạng thái nhân vật (máu, vị trí, trạng thái mặt đất); khái quát hóa các họ đối tượng tương tác (vật phẩm thu thập, chướng ngại gây sát thương, nền di chuyển, cổng chuyển màn); và cô lập logic nghiệp vụ khỏi thư viện engine để hỗ trợ kiểm thử đơn vị tự động.
+
+[HÌNH / SƠ ĐỒ: Hình ảnh chủ đạo (Banner) của trò chơi HUST JUMP]
+
+— 2. Mục tiêu và phạm vi của đồ án —
+
+Đồ án HUST JUMP hướng tới bốn nhóm mục tiêu cụ thể:
+
+    • Mục tiêu sản phẩm: Xây dựng một trò chơi 2D Platformer phong cách pixel-art chạy ổn định trên hệ điều hành Windows với đầy đủ luồng trải nghiệm từ màn hình chính (MainMenu), chọn màn (LevelSelectUI), chơi qua 03 màn Giải Tích 1–3, tạm dừng và lưu trạng thái chơi dở (PauseMenu), màn hình thua cuộc (Game Over), đến đóng gói thực thi sạch (HUSTJUMP.exe).
+    • Mục tiêu kiến trúc OOP & Design Pattern: Tổ chức mã nguồn theo kiến trúc 03 tầng rõ ràng; hiện thực hóa đầy đủ 04 tính chất OOP, 06 quan hệ UML chuẩn và 03 mẫu thiết kế GoF thực chất (Observer, Singleton, Template Method) giải quyết các code smell cụ thể.
+    • Mục tiêu kiểm thử & đảm bảo chất lượng: Tách tầng logic miền thuần C# (HustJump.Core) độc lập khỏi UnityEngine, xây dựng và vượt qua 100% bộ 30 bài kiểm thử đơn vị NUnit (EditMode), đi kèm thiết kế ma trận 220 kịch bản kiểm thử theo phân cấp chức năng.
+    • Mục tiêu làm việc nhóm & quản trị dự án: Phân chia công việc công bằng theo ranh giới tệp tin cho nhóm 02 thành viên trong 03 giai đoạn phát triển, duy trì nguyên tắc bảo toàn GUID tệp .meta của Unity và bàn giao kho GitHub công khai chuẩn chỉnh.
+
+— 3. Khảo sát hệ thống cũ và các sản phẩm tương đồng —
+
+Trước khi thiết kế, nhóm tiến hành khảo sát, chơi thử và phân tích phản hồi người chơi đối với ba trò chơi độc lập cùng thể loại student-themed platformer trên nền tảng itch.io. Bảng  tổng hợp các điểm mạnh kế thừa, hạn chế quan sát được và hướng cải tiến trực tiếp trong HUST JUMP.
+
+[BẢNG: So sánh khảo sát 03 trò chơi cùng thể loại trên nền tảng itch.io]
+
+ L2.8cm Y Y Y @
+
+Trò chơi tham khảo | Điểm mạnh giữ lại | Hạn chế quan sát được | Cải tiến của HUST JUMP
+
+Academic Adventure /  (itch.io) &
+Ý tưởng đi qua các "môn học", nhặt vật phẩm tích cực và né điểm F, môi trường thử thách nhịp độ nhanh — tương đồng cao với cơ chế điểm chữ. &
+Bối cảnh sinh viên Mỹ (Starbucks, LinkedIn), bẫy dung nham chưa sát chủ đề; cơ chế nhặt/né chỉ ở mức nhị phân. &
+Thiết kế vật phẩm phân cấp 05 bậc (C, B, A, A+, F) tác động đồng thời điểm lẫn máu; bối cảnh thuần Việt ĐHBK Hà Nội.
+
+Path of Stress /  (itch.io) &
+Nhân vật là sinh viên, cấu trúc nhiều màn đại diện cho từng chặng học; về đích tượng trưng cho hoàn thành học kỳ. &
+Chỉ có bản Windows; thiếu hệ thống điểm thưởng/hồi máu phong phú và điểm lưu hồi sinh giữa chặng. &
+Bổ sung cơ chế máu 0–5, điểm số, bẫy gai, vùng vực, nền di chuyển dọc, cờ hồi sinh Checkpoint và mở khóa tuần tự.
+
+Isko at Iska /  (itch.io) &
+Hành trình thu thập tài liệu học tập, né "khối áp lực"; hỗ trợ chạy trực tiếp trên trình duyệt HTML5 giúp dễ khảo sát. &
+Thời lượng ngắn, chủ yếu chỉ có một loại vật phẩm điểm duy nhất, ít đa dạng tương tác. &
+Bốn loại vật phẩm điểm đặt sẵn trong màn (điểm F đã cài trong mã nguồn), tích hợp Menu, Chọn màn, Pause và 03 màn Giải Tích.
+
+— 4. Phân tích yêu cầu bằng mô hình 4W + 1H —
+
+Để chuẩn hóa phạm vi và ánh xạ nhanh sang kiến trúc hướng đối tượng, nhóm áp dụng phương pháp đặt câu hỏi 4W + 1H như trình bày tại Bảng .
+
+[BẢNG: Phân tích bài toán HUST JUMP theo khung 4W + 1H]
+
+ L2.4cm L2.4cm Y L3.6cm @
+
+Câu hỏi | Trọng tâm | Nội dung đặc tả | Ánh xạ kỹ thuật
+
+WHAT | Cái gì? &
+Trò chơi 2D Platformer camera bám mượt chủ đề sinh viên HUST: chạy, nhảy, nhặt điểm C/B/A/A+/F, né gai/hố, chạm cổng qua màn. &
+Luật chơi, thực thể miền & bất biến trạng thái
+
+WHO | Ai? &
+Người chơi: sinh viên, bạn bè yêu thích game giải trí nhẹ. Nhân vật chính: sinh viên Bách khoa (Huster). Nhóm: 02 thành viên. &
+PlayerCharacter, Actor Người chơi
+
+WHEN | Khi nào? &
+Phản hồi điều khiển tức thì theo từng khung hình; mô phỏng vật lý ổn định theo chu kỳ cố định; sự kiện kích hoạt tức thời khi va chạm. &
+Update(), FixedUpdate(), LateUpdate()
+
+WHERE | Ở đâu? &
+Khuôn viên, giảng đường, thư viện và cổng Parabol ĐHBK Hà Nội theo phong cách pixel-art; 03 màn Giải Tích 1–3. &
+MainMenu, GiaiTich1–GiaiTich3, Assets/Art/
+
+HOW | Như thế nào? &
+Điều khiển bàn phím (A/D, mũi tên, Space, Esc); lưu tiến độ mở khóa và trạng thái chơi dở bền vững giữa các phiên. &
+Input Manager, PlayerPrefs, URP 2D
+
+— 5. Đặc tả luật chơi, điều kiện thắng/thua và quy mô nội dung —
+
+  [5.1] Tập luật chơi cốt lõi
+
+Bảng  đặc tả đầy đủ bảy nhóm luật chơi bất biến của phiên bản v1.0. Mọi quy tắc đều được kiểm soát tại lớp miền hoặc bộ điều phối màn chơi, không nhúng rải rác trong kịch bản đồ họa hay hoạt ảnh.
+
+[BẢNG: Đặc tả luật chơi và điều kiện thắng/thua của HUST JUMP v1.0]
+
+ L3.1cm Y L3.5cm @
+
+Hạng mục luật | Đặc tả chi tiết | Lớp chịu trách nhiệm
+
+Máu nhân vật (HP) | Giá trị nguyên thỏa bất biến 0  HP  5. Nạp đầy khi bắt đầu màn mới; HP = 0 kích hoạt thua cuộc. | Health, HealthModel
+
+Vật phẩm điểm | C: +2đ (0 HP); B: +5đ (0 HP); A: +10đ (+1 HP); A+: +20đ (+2 HP); F: -10đ (-1 HP). Máu hồi không vượt trần 5. | GradeCollectible, GradeEffect
+
+Bẫy gai tĩnh | Chạm gai trừ 1 HP (damage = 1). Chưa có thời gian bất tử (i-frames) ở v1.0. | Hazard, Trap
+
+Rơi xuống vực | Chạm vùng KillZone trừ 1 HP; nếu HP > 0, nhân vật được dịch chuyển tức thời về Checkpoint gần nhất. | KillZone, GameManager
+
+Điểm hồi sinh | Chạm cờ Checkpoint ghi nhớ tọa độ mới làm vị trí hồi sinh; mặc định là vị trí xuất phát đầu màn. | Checkpoint, GameManager
+
+Thắng / Qua màn | Chạm cổng đích LevelGoal: đổi hình sang cổng mở, chờ trễ phản hồi 0,8 s, mở khóa màn kế và nạp scene; hết màn 3 quay về MainMenu. | LevelGoal, GameManager, LevelManager
+
+Thua / Game Over | Khi HP = 0: xóa bản lưu chơi dở, bật bảng Game Over, đặt timeScale = 0 để đóng băng mô phỏng; cho phép Chơi lại hoặc Về Menu. | PlayerCharacter, GameManager, GameOverUI
+
+  [5.2] Quy mô nội dung chơi (PCU) qua 03 màn Giải Tích
+
+Phiên bản v1.0 bao gồm 05 scene trong cấu hình dựng (Build Settings), trong đó 04 scene được bật phát hành (MainMenu, GiaiTich1, GiaiTich2, GiaiTich3) và 01 scene thử nghiệm nguyên mẫu (SampleScene) được giữ tắt để tham khảo. Các thông số chính của 03 màn chơi được trình bày trong Bảng .
+
+[BẢNG: Quy mô nội dung và độ khó tăng dần qua 03 màn chơi Giải Tích]
+
+ C1.0cm L2.5cm Y L3.3cm C1.8cm @
+
+Màn | Tên Scene | Cơ chế & Chướng ngại | Vật phẩm đặt sẵn | Điểm max
+
+1 | GiaiTich1 | Nền di chuyển dọc ( 2), gai tĩnh, cờ hồi sinh, cổng đích; vùng rơi cơ bản dưới chân màn. | 5 vật phẩm: 2C, 1B, 1A, 1A+ | 39
+
+2 | GiaiTich2 | Nền di chuyển dọc, gai tĩnh, tăng mật độ vùng hố (KillZone), cờ hồi sinh, cổng đích. | 6 vật phẩm: 2C, 1B, 2A, 1A+ | 49
+
+3 | GiaiTich3 | Nền di chuyển dọc, gai tĩnh, bẫy vực phức tạp hơn, nhiều vật phẩm giá trị cao (A, A+). | 7 vật phẩm: 1C, 1B, 3A, 2A+ | 77
+
+— 6. Đặc tả Use Case và phân công trách nhiệm —
+
+Hệ thống gồm 10 Use Case cốt lõi được phân chia cân đối (5/5) cho hai thành viên để đảm bảo trách nhiệm phát triển xuyên suốt từ lõi nghiệp vụ tới giao diện điều phối. Hình  thể hiện sơ đồ Use Case tổng thể và Bảng  mô tả chi tiết từng ca sử dụng.
+
+[HÌNH / SƠ ĐỒ: Sơ đồ Use Case tổng thể của hệ thống HUST JUMP (10 UC chia đều TV1 và TV2)]
+
+[BẢNG: Danh mục 10 Use Case cốt lõi và ánh xạ lớp/scene xử lý]
+
+ C1.05cm L3.35cm C0.9cm Y L3.55cm @
+
+Mã UC | Tên Use Case | PT | Mô tả tóm tắt luồng chính | Scene / Lớp chính
+
+UC01 | Điều khiển nhân vật: chạy, nhảy | TV1 | Đọc phím ngang và phím nhảy khi chạm đất; lật mặt theo hướng di chuyển. | PlayerCharacter, PhysicsController2D
+
+UC02 | Nhận sát thương và hồi máu | TV1 | Cập nhật HP trong biên [0,5], phát sự kiện đổi máu hoặc tử vong. | Health, IDamageable
+
+UC03 | Nhặt vật phẩm điểm | TV1 | Phát hiện va chạm, cộng/trừ điểm, điều chỉnh máu và hủy vật phẩm. | Collectible, GradeCollectible
+
+UC04 | Né gai và tránh rơi hố | TV1 | Bẫy gai trừ 1 HP; vùng hố trừ 1 HP và dịch về checkpoint nếu còn sống. | Hazard, Trap, KillZone
+
+UC05 | Hết máu (nhân vật chết) | TV1 | Lắng nghe sự kiện tử vong từ Health, chuyển giao xử lý kết thúc màn. | PlayerCharacter, GameManager
+
+UC06 | Bắt đầu / Tiếp tục từ Menu | TV2 | Nạp màn đầu, mở khóa chọn màn hoặc khôi phục trạng thái chơi dở. | MainMenu, MainMenuController
+
+UC07 | Đi nền di chuyển & Checkpoint | TV2 | Nền chở nhân vật qua cơ chế gắn cha–con; cờ lưu điểm hồi sinh mới. | MovingPlatform, Checkpoint
+
+UC08 | Qua cổng & mở khóa màn kế | TV2 | Mở cổng, trễ 0,8 s, lưu tiến độ mở khóa màn kế bằng PlayerPrefs. | LevelGoal, LevelManager
+
+UC09 | Theo dõi HUD & Tạm dừng | TV2 | Hiển thị điểm/máu qua Observer; nhấn Esc đóng băng game và lưu dở khi thoát. | HUD, PauseMenu
+
+UC10 | Game Over: Chơi lại / Về Menu | TV2 | Đóng băng thời gian, khôi phục timeScale = 1 khi nạp lại màn hoặc về menu. | GameOverUI, LevelManager
+
+— 7. Môi trường công nghệ và yêu cầu phi chức năng —
+
+Dự án được xây dựng trên nền tảng Unity 6 (6000.6.10f1) sử dụng đường ống đồ họa Universal Render Pipeline (URP) 2D, hệ thống kiểm thử Unity Test Framework (NUnit 1.8.0), gói 2D Sprite / Animation / Tilemap và giao diện uGUI. Các yêu cầu phi chức năng chính bao gồm:
+
+    • Hiệu năng thời gian thực: Sử dụng chu kỳ vật lý cố định (FixedUpdate) để đảm bảo quỹ đạo nhảy không phụ thuộc tốc độ khung hình; mục tiêu hiển thị mượt 30–60 FPS trên máy tính Windows phổ thông.
+    • Tính ổn định & toàn vẹn tham chiếu: Giữ nguyên toàn bộ tệp .meta (GUID) của Unity để tránh mất liên kết tài nguyên khi làm việc nhóm.
+    • Khả năng kiểm thử độc lập: Tách mô hình tính toán cốt lõi sang assembly HustJump.Core không tham chiếu UnityEngine, cho phép kiểm thử nhanh ở chế độ EditMode mà không cần mở scene đồ họa.
+    • Khả năng mở rộng dữ liệu: Các chỉ số cân bằng (tốc độ, lực nhảy, máu tối đa, điểm vật phẩm, danh sách scene) đều khai báo qua Inspector ([SerializeField]) giúp tinh chỉnh thuận tiện không cần sửa đổi logic.
+
+================================================================================
+CHƯƠNG 2: PHÂN TÍCH HƯỚNG ĐỐI TƯỢNG, MÔ HÌNH MIỀN VÀ THUẬT TOÁN LÕI
+================================================================================
+
+— 1. Sơ đồ phân rã chức năng (WBS) —
+
+Từ tập 10 Use Case và yêu cầu chức năng của hệ thống, nhóm phân rã bài toán thành 05 nhóm chức năng cấp 2 và 22 chức năng cấp 3 (Hình ). Cấu trúc phân rã này là cơ sở trực tiếp để định danh 220 kịch bản kiểm thử ở Chương 5 và Phụ lục B (F1.1.1-01 đến F1.5.4-10).
+
+[HÌNH / SƠ ĐỒ: Cây phân rã chức năng (WBS) của trò chơi HUST JUMP gồm 05 nhóm và 22 chức năng cấp 3]
+
+Sự phân bổ khối lượng giữa hai thành viên được cân đối rõ rệt trên cây WBS:
+
+    • TV1 (Nguyễn Thanh Cương) — 11 chức năng cấp 3: Toàn bộ nhóm F1.2 (Điều khiển nhân vật, 4 chức năng), nhóm F1.3 (Máu, vật phẩm & bẫy, 5 chức năng), cùng F1.5.1–F1.5.2 (Thua khi hết máu, tính và phát sự kiện điểm).
+    • TV2 (Nguyễn Việt Cường) — 11 chức năng cấp 3: Toàn bộ nhóm F1.1 (Điều hướng & giao diện, 4 chức năng), nhóm F1.4 (Màn chơi & địa hình, 5 chức năng), cùng F1.5.3–F1.5.4 (Mở khóa màn tuần tự và lưu tiến độ PlayerPrefs).
+
+— 2. Mô hình miền và danh mục thực thể —
+
+Trong giai đoạn phân tích miền, các danh từ nghiệp vụ chủ chốt được ánh xạ thành các lớp thực thể (Entity), giao diện (Interface), kiểu liệt kê (Enum) và mô hình miền thuần (Domain Model). Khác với thiết kế "mô hình thiếu máu" (anemic model) chỉ gồm getter/setter rỗng, mỗi lớp trong HUST JUMP đều đóng gói cả trạng thái lẫn hành vi bảo vệ bất biến tương ứng.
+
+[BẢNG: Danh mục các thực thể cốt lõi và chỉ số cân bằng trong HUST JUMP v1.0]
+
+ L3.6cm L2.0cm L3.7cm Y @
+
+Thực thể / Lớp | Loại | Chỉ số cân bằng chính | Hành vi miền đặc trưng
+
+Huster (PlayerCharacter) | Nhân vật | HP = 5, tốc độ = 7, lực nhảy = 17 (Prefab mặc định 14), trọng lực  3 | Chạy ngang, nhảy khi chạm nền, lật hướng sprite, phản ứng khi hết máu.
+
+Vật phẩm C (Xu) | Vật phẩm | Điểm: +2, Máu: 0 | Kích hoạt cộng điểm khi chạm người chơi rồi tự hủy.
+
+Vật phẩm B (4 Xu) | Vật phẩm | Điểm: +5, Máu: 0 | Kích hoạt cộng điểm khi chạm người chơi rồi tự hủy.
+
+Vật phẩm A (Ký hiệu Σ) | Vật phẩm | Điểm: +10, Máu: +1 | Cộng điểm và hồi 1 HP (giữ nguyên trần HP  5).
+
+Vật phẩm A+ (Sách) | Vật phẩm | Điểm: +20, Máu: +2 | Vật phẩm giá trị cao nhất; cộng điểm và hồi tối đa 2 HP.
+
+Vật phẩm F | Vật phẩm | Điểm: -10, Máu: -1 | Đã cài đặt trong GradeCollectible và GradeEffect; dự kiến bố trí trong màn ở v2.0.
+
+Bẫy gai (Trap) | Bẫy tĩnh | Sát thương: -1 HP | Kế thừa Hazard, gây sát thương qua hợp đồng IDamageable.
+
+Vùng vực (KillZone) | Bẫy địa hình | Sát thương: -1 HP | Đặt dọc đáy màn; trừ 1 HP và đưa nhân vật về Checkpoint nếu còn sống.
+
+Nền di chuyển (MovingPlatform) | Địa hình động | Độ dịch cấu hình (0,12), tốc độ 0,5 | Dao động tuần hoàn bằng PingPong + Lerp, gắn con SetParent để chở nhân vật.
+
+Cờ Checkpoint | Địa hình | 1 cờ trung gian / màn | Cập nhật tọa độ hồi sinh hiện hành trong GameManager.
+
+Cổng đích (LevelGoal) | Địa hình | Thời gian trễ 0,8 s | Đổi sprite sang cổng mở, chạy coroutine trễ rồi chuyển màn.
+
+— 3. Bảng cân bằng độ khó (Balancing Table) và phân tích đường cong —
+
+Để đảm bảo mọi màn chơi đều khả thắng 100% và có độ khó leo thang hợp lý, nhóm thiết lập bảng thông số cân bằng vật phẩm và chướng ngại qua ba màn chơi. Lưu ý rằng các thông số nhảy (jumpForce, gravityScale) của Player.prefab được căn chỉnh sao cho độ cao nhảy cực đại đạt khoảng:
+
+  h_ = v_0^22g_eff = 17^22  (9,81  3)  4,91  (đơn vị thế giới Unity)
+
+Trong khi đó, giá trị mặc định trong PhysicsController2D là v_0 = 14 (tương ứng h_  3,33 đơn vị) và được ghi đè thành 17 trên đối tượng nhân vật để bảo đảm vượt qua mọi khoảng cách nền tầng cao.
+
+[HÌNH / SƠ ĐỒ: Phân bố vật phẩm điểm (a) và đường cong điểm tối đa tăng dần qua 03 màn Giải Tích (b)]
+
+Nhận xét từ Hình :
+
+    • Tổng số lượng vật phẩm tăng đều từ 5  6  7 qua ba màn chơi (Giải Tích 1 → 2 → 3).
+    • Tỷ trọng vật phẩm giá trị cao (A và A+) tăng mạnh ở màn cuối (5/7 vật phẩm, chiếm 71,4%), đẩy tổng điểm tối đa từ 39  49 (+25,6%) và lên 77 điểm (+57,1% so với màn 2).
+    • Sự gia tăng lượng vật phẩm hồi máu ở màn 3 đóng vai trò "phần thưởng mạo hiểm" cân bằng lại áp lực từ mật độ gai và vùng vực sâu dày hơn.
+
+— 4. Vòng lặp khung hình thời gian thực (Game Loop) —
+
+Kiến trúc thực thi của trò chơi tuân theo mô hình vòng lặp khung hình chuẩn của Unity (Hình ), phân tách rạch ròi giữa tần suất lấy mẫu đầu vào (Update), chu kỳ tính toán vật lý xác định (FixedUpdate), phản ứng va chạm/sự kiện (Trigger) và đồng bộ hình ảnh/camera (LateUpdate).
+
+[HÌNH / SƠ ĐỒ: Sơ đồ vòng lặp khung hình thời gian thực (Game Loop) trong HUST JUMP]
+
+Sự phân tách này mang lại hai lợi ích kỹ thuật quan trọng:
+
+    • Tính ổn định vật lý: Vận tốc ngang và kiểm tra chạm đất đặt trong FixedUpdate giúp hành vi di chuyển không bị sai lệch giữa máy 30 FPS và máy 144 FPS.
+    • Loại bỏ rung hình camera: Phép nội suy mượt SmoothDamp đặt trong LateUpdate bảo đảm camera luôn đọc vị trí nhân vật sau khi bộ giải vật lý đã hoàn tất cập nhật khung hình hiện tại.
+
+— 5. Phân tích bốn thuật toán lõi và độ phức tạp —
+
+Thay vì trình bày mã nguồn, mục này mô hình hóa bốn thuật toán cốt lõi bằng công thức toán học, quy trình từng bước, phân tích độ phức tạp O() và đánh giá các trường hợp biên.
+
+  [5.1] Thuật toán 1: Kiểm tra trạng thái chạm đất (OverlapCircle
+) — TV1
+
+Mục đích: Xác định nhân vật có đang đứng trên bề mặt nền hay không để cho phép thực hiện cú nhảy (ngăn chặn hành vi nhảy vô hạn trên không trung).
+
+Mô hình toán học: Gọi c = (c_x, c_y) là tọa độ điểm cảm biến đặt dưới chân nhân vật (groundCheck), r = 0,15 là bán kính quét (groundRadius) và L là mặt nạ lớp địa hình (groundLayer). Tập hình tròn quét được định nghĩa là:
+
+  B(c, r) = \\, p  R^2 \;|\; \|p - c\|_2  r \,\
+
+Trạng thái chạm đất nhận giá trị chân lý:
+
+  IsGrounded = cases
+    true, | nếu  \, collider  K  L  sao cho  K  B(c, r)  ,
+
+    false, | ngược lại.
+  cases
+
+Phân tích ca biên & độ phức tạp:
+
+    • Ca biên 1 (Chưa gán điểm cảm biến): Phép kiểm tra an toàn trả về false khi groundCheck rỗng, tránh phát sinh lỗi NullReferenceException.
+    • Ca biên 2 (Đứng sát mép nền): Bán kính r = 0,15 tạo độ "bao dung" nhỏ giúp người chơi vẫn nhảy được khi nửa bàn chân còn chạm mép.
+    • Độ phức tạp: O(1) trên mỗi chu kỳ FixedUpdate (chi phí quét chỉ xét số ít collider giao nhau cục bộ trong cây BVH của Box2D, không phụ thuộc tổng số nền tảng của toàn màn).
+
+  [5.2] Thuật toán 2: Nền di chuyển tuần hoàn (PingPong + Lerp
+) — TV2
+
+Mục đích: Điều khiển nền tảng di chuyển qua lại mượt mà và tuần hoàn vô hạn giữa điểm đầu A và điểm cuối B = A + d, trong đó d là vectơ độ dịch (offset).
+
+Mô hình toán học: Với thời gian tích lũy t_sys  0 và tốc độ s > 0, tham số chuẩn hóa u(t_sys)  [0,1] được tính qua hàm sóng tam giác PingPong:
+
+  u(t_sys) = 1 - |\, (s  t_sys  2) - 1 \,|
+
+Tọa độ tức thời của nền tảng được xác định bằng phép nội suy tuyến tính (Lerp):
+
+  P(t_sys) = (1 - u)\,A + u\,B = A + u\,(B - A)
+
+Phân tích ca biên & độ phức tạp:
+
+    • Khi u = 0, nền tại A; khi u = 1, nền tại B; đạo hàm đổi dấu liên tục tại các đầu mút tạo chuyển động đi–về không nhảy cóc.
+    • Khi nhân vật đứng trên nền, hệ thống thiết lập quan hệ cha–con tạm thời trên cây biến đổi tọa độ (transform hierarchy) để nhân vật di chuyển đồng bộ theo nền; khi rời khỏi vùng kích hoạt, liên kết được gỡ bỏ ngay.
+    • Độ phức tạp: O(1) thời gian và O(1) bộ nhớ trên mỗi khung hình cho từng nền di chuyển.
+
+  [5.3] Thuật toán 3: Bám mượt camera (SmoothDamp
+) — TV2
+
+Mục đích: Dịch chuyển vị trí camera theo tọa độ nhân vật sao cho chuyển động êm dịu, không giật cục khi nhân vật đổi hướng đột ngột hoặc tiếp đất mạnh.
+
+Mô hình toán học: Giả sử vị trí mục tiêu của camera là g = (x_player + _x,\; y_player + _y,\; z_cam) (nếu bật giới hạn biên thì áp dụng kẹp trên [x_, x_]  [y_, y_]). SmoothDamp mô phỏng hệ lò xo–giảm chấn tới hạn bậc hai với hằng số thời gian T_s (smoothTime):
+
+  x + 2\,x + ^2\,(x - g) = 0,   = 2T_s
+
+Lời giải giải tích rời rạc hóa theo bước  t sử dụng vận tốc lưu trạng thái velocity giúp camera tiệm cận mượt về g mà không dao động vọt lố (zero overshoot).
+
+Phân tích ca biên & độ phức tạp:
+
+    • Khi tùy chọn useBounds được bật, camera luôn nằm gọn trong khung hình chữ nhật màn chơi, tránh lộ vùng trống ngoài biên đồ họa nền.
+    • Khi tham số T_s = 0, camera bám cứng theo mục tiêu (hữu ích khi kiểm tra tức thời).
+    • Độ phức tạp: O(1) trên mỗi chu kỳ LateUpdate, hoàn toàn độc lập kích thước bản đồ.
+
+  [5.4] Thuật toán 4: Áp dụng vật phẩm và kẹp bất biến máu (Clamp
+) — TV1
+
+Mục đích: Bảo đảm mọi phép cộng điểm và biến đổi máu khi thu thập vật phẩm hoặc nhận sát thương luôn duy trì bất biến miền 0  HP  H_ (với H_ = 5) và chỉ phát sự kiện giao diện khi giá trị thực sự thay đổi.
+
+Mô hình toán học: Khi nhân vật nhặt vật phẩm có cặp giá trị ( s,  h):
+
+  S' &= S +  s,
+
+  H' &= Clamp(H +  h,\, 0,\, H_) = ((H +  h,\, 0),\, H_).
+
+Điều kiện phát thông báo: nếu H'  H thì kích hoạt sự kiện OnChanged(H', H_); nếu H' = 0 sau khi giảm máu thì kích hoạt thêm OnDied. Trong tầng logic thuần HustJump.Core, mô hình HealthModel còn chặn trực tiếp mọi đầu vào sát thương hoặc hồi máu âm để bảo toàn tính đơn điệu của thao tác.
+
+[BẢNG: Tổng hợp 04 thuật toán lõi, phân công sở hữu và độ phức tạp]
+
+ C0.9cm L4.1cm C1.1cm L2.2cm Y @
+
+STT | Thuật toán | PT | Độ phức tạp | Ca biên trọng yếu đã xử lý
+
+1 | Kiểm tra chạm đất (OverlapCircle) | TV1 | O(1)/frame | Thiếu tham chiếu groundCheck; đứng sát mép nền.
+
+2 | Nền di chuyển (PingPong + Lerp) | TV2 | O(1)/frame | Đảo chiều mượt tại hai biên; gắn/tách quan hệ cha–con.
+
+3 | Camera bám mượt (SmoothDamp) | TV2 | O(1)/frame | Kẹp biên bản đồ (useBounds); giữ nguyên trục Z camera.
+
+4 | Áp dụng vật phẩm & kẹp máu (Clamp) | TV1 | O(1)/lần | Hồi vượt trần H_ = 5; trừ âm quá 0; không phát sự kiện khi không đổi.
+
+— 6. Ranh giới tác nhân đầu vào và thiết kế mô hình miền thuần —
+
+Một thách thức kinh điển khi kiểm thử dự án Unity là sự phụ thuộc chặt chẽ vào vòng đời MonoBehaviour và lớp tĩnh Input. Trong HUST JUMP v1.0:
+
+    • Lớp PlayerCharacter đóng vai trò lớp biên thu nhận tín hiệu bàn phím (Horizontal, Jump), sau đó ủy quyền hoàn toàn thao tác vật lý cho PhysicsController2D và quản lý sinh mệnh cho Health.
+    • Lớp HUD chỉ đăng ký sự kiện hiển thị, không đọc phím và không giữ bất kỳ luật chơi nào.
+    • Tầng miền thuần HustJump.Core (GameCore.cs) hoàn toàn không sử dụng UnityEngine, đóng gói bốn khối logic chuẩn: GradeEffect, HealthModel, ScoreModel và LevelProgress. Đây chính là nền tảng cho phép thực thi bộ 30 Unit Tests tốc độ cao trong chế độ EditMode.
+
+================================================================================
+CHƯƠNG 3: THIẾT KẾ KIẾN TRÚC, UML, NGUYÊN LÝ OOP/SOLID VÀ MẪU THIẾT KẾ GOF
+================================================================================
+
+— 1. Kiến trúc phân tầng 03 tầng (Package Diagram) —
+
+Mã nguồn trò chơi gồm 24 tệp C# được quy hoạch thành 09 thư mục chức năng và gom nhóm thành 03 tầng kiến trúc rõ ràng (Hình ), tuân thủ nghiêm ngặt nguyên tắc phụ thuộc một chiều từ tầng trên xuống tầng dưới.
+
+[HÌNH / SƠ ĐỒ: Sơ đồ kiến trúc 03 tầng (Package Diagram) và ranh giới assembly thuần HustJump.Core]
+
+Kiểm toán phụ thuộc giữa các tầng cho thấy:
+
+    • Tầng Giao diện (UI): Chỉ đọc trạng thái từ sự kiện của tầng dưới và chuyển tiếp thao tác nút bấm tới LevelManager hoặc GameOverUI; tuyệt đối không chứa công thức cộng điểm hay trừ máu.
+    • Tầng Điều phối (Management): Đóng vai trò điều hướng chuyển màn, giữ điểm và tọa độ hồi sinh hiện hành, xử lý lưu/khôi phục trạng thái chơi dở.
+    • Tầng Miền & Lõi Gameplay: Chứa các hợp đồng trừu tượng (IDamageable, ICollectible), thực thể nhân vật, vật phẩm, bẫy, môi trường tương tác và đặc biệt là assembly HustJump.Core có cờ noEngineReferences = true (0 phụ thuộc UnityEngine, 0 phụ thuộc vòng).
+
+— 2. Biểu đồ lớp UML và 06 quan hệ hướng đối tượng —
+
+Toàn bộ dự án sở hữu biểu đồ lớp UML tổng hợp thống nhất gồm 22 kiểu (19 lớp, 2 giao diện, 1 kiểu liệt kê) thể hiện tại Hình , cùng hai sơ đồ phóng to chi tiết cho phân hệ TV1 (Hình ) và phân hệ TV2 (Hình ).
+
+[HÌNH / SƠ ĐỒ: Biểu đồ lớp UML tổng thể của hệ thống HUST JUMP (22 kiểu, 3 vùng kiến trúc)]
+
+[HÌNH / SƠ ĐỒ: Chi tiết biểu đồ lớp UML phân hệ TV1 (Nhân vật, Máu, Vật phẩm, Bẫy)]
+
+[HÌNH / SƠ ĐỒ: Chi tiết biểu đồ lớp UML phân hệ TV2 (Điều phối, Màn chơi, Giao diện)]
+
+Điểm nổi bật về mặt mô hình hóa là dự án hiện thực hóa đầy đủ cả 06 loại quan hệ UML chuẩn đúng theo ngữ nghĩa vòng đời đối tượng (Bảng ).
+
+[BẢNG: Ánh xạ 06 quan hệ UML chuẩn vào cấu trúc mã nguồn HUST JUMP]
+
+ L2.3cm L4.6cm Y @
+
+Quan hệ UML | Ví dụ thực tế trong dự án | Cơ chế hiện thực & Ngữ nghĩa vòng đời
+
+Kế thừa / (Inheritance) | PlayerCharacter → PlatformerCharacter; /  GradeCollectible → Collectible; /  Trap → Hazard | Quan hệ "is-a": lớp con mở rộng và ghi đè (override) hành vi trừu tượng từ lớp cha.
+
+Thực thi / (Realization) | Health ⇢ IDamageable; /  Collectible ⇢ ICollectible | Cam kết cài đặt đầy đủ hợp đồng hành vi mà giao diện định nghĩa.
+
+Hợp thành / (Composition) | PlatformerCharacter ◆ PhysicsController2D, Health | Ràng buộc [RequireComponent]: cùng chung GameObject, hủy nhân vật sẽ hủy theo hai thành phần này.
+
+Tụ hợp / (Aggregation) | GameManager ◇ gameOverPanel | Tham chiếu [SerializeField] truyền từ ngoài Inspector; panel UI tồn tại độc lập trong scene.
+
+Liên kết / (Association) | HUD → PlayerCharacter | Lưu trường tham chiếu cục bộ player (tìm qua FindFirstObjectByType) để theo dõi và hủy đăng ký sự kiện.
+
+Phụ thuộc / (Dependency) | GradeCollectible ⇢ GameManager | Chỉ sử dụng tạm thời qua GameManager.Instance trong lúc thực thi phương thức, không lưu thành trường.
+
+— 3. Các sơ đồ hành vi động (State Machine & Sequence Diagrams) —
+
+  [3.1] Máy trạng thái hoạt ảnh nhân vật (Animator State Machine)
+
+Nhân vật chính sử dụng 04 trạng thái hoạt ảnh (Idle, Run, Jump, Land) điều khiển bởi 03 tham số đầu vào (Speed, Grounded, VerticalVelocity). Hình  mô tả chính xác các điều kiện bảo vệ (Guard) ngăn chuyển trạng thái sai.
+
+[HÌNH / SƠ ĐỒ: Sơ đồ máy trạng thái (State Machine) của Animator nhân vật Huster]
+
+Điều kiện bảo vệ !Grounded & Vy > 0 đảm bảo nhân vật chỉ chuyển sang hoạt ảnh Jump khi thực sự rời mặt đất và có vận tốc hướng lên. Khi cảm biến chạm đất trả về Grounded = true, nhân vật chuyển sang trạng thái tiếp đất Land trước khi tự động hồi về Idle (nếu Speed  0) hoặc Run (nếu Speed > 0,1).
+
+  [3.2] Ba sơ đồ tuần tự cốt lõi (Sequence Diagrams)
+
+Hình  trình bày ba luồng tương tác tuần tự quan trọng nhất của hệ thống, bao gồm cả luồng liên phân hệ giữa TV1 (máu, vật phẩm, bẫy) và TV2 (điều phối màn chơi, cổng đích, HUD).
+
+[HÌNH / SƠ ĐỒ: Ba sơ đồ tuần tự rút gọn: (B1) Nhặt vật phẩm, (B2) Cổng đích & mở khóa màn, (B3) Hết máu & Game Over]
+
+— 4. Bốn tính chất OOP, bất biến miền và nguyên lý SOLID —
+
+Bảng  tóm tắt cách hệ thống cụ thể hóa bốn tính chất kinh điển của OOP cùng các bất biến miền bắt buộc phải bảo vệ.
+
+[BẢNG: Hiện thực hóa 04 tính chất OOP và bảo vệ bất biến miền]
+
+ L2.8cm Y Y @
+
+Tính chất OOP | Vận dụng cụ thể trong HUST JUMP | Bất biến / Lợi ích đạt được
+
+Đóng gói / (Encapsulation) | Các thuộc tính nhạy cảm (Current, Score, UnlockedCount) chỉ cho phép đọc công khai (private set); trường cấu hình dùng [SerializeField] private. | Bảo vệ chặt bất biến 0  HP  5, điểm và tiến độ mở khóa màn không bị ghi đè trái phép từ bên ngoài.
+
+Kế thừa / (Inheritance) | Ba cây kế thừa chính: PlatformerCharacter  PlayerCharacter; Collectible  GradeCollectible; Hazard  Trap. | Tái sử dụng logic vật lý, va chạm Trigger 2D và đăng ký sự kiện dùng chung.
+
+Đa hình / (Polymorphism) | Các phương thức trừu tượng HandleDied(), Collect(), ApplyHazard() được ghi đè ở lớp con; gọi động qua tham chiếu lớp cha hoặc giao diện. | Dễ dàng mở rộng loại kẻ địch, vật phẩm mới hoặc bẫy đặc biệt mà không dùng chuỗi if/switch kiểm tra kiểu (is/as).
+
+Trừu tượng / (Abstraction) | Tách hai hợp đồng IDamageable, ICollectible và ba lớp cơ sở trừu tượng PlatformerCharacter, Collectible, Hazard. | Giảm sự phụ thuộc trực tiếp giữa bẫy, giao diện và lớp nhân vật cụ thể.
+
+Về mặt nguyên lý SOLID, nhóm đánh giá khách quan mức độ đạt được và hạn chế còn tồn tại ở v1.0:
+
+    • SRP (Single Responsibility): Tách bạch tốt giữa vật lý (PhysicsController2D), máu (Health), điều khiển đầu vào (PlayerCharacter), hiển thị (HUD), và điều hướng chuyển màn (LevelManager).
+    • OCP (Open/Closed): Thêm loại vật phẩm hoặc bẫy mới chỉ cần tạo lớp con kế thừa Collectible hoặc Hazard mà không phải sửa lớp cha.
+    • LSP (Liskov Substitution): Mọi lớp con cài đặt đầy đủ phương thức ghi đè, không có hàm rỗng giả hay ném ngoại lệ ngoài hợp đồng; sẵn sàng cho kịch bản mở rộng Cross-Module LSP khi thêm lớp kẻ địch của TV2 gọi vào khung xử lý Hazard/IDamageable của TV1.
+    • ISP (Interface Segregation): Hai giao diện IDamageable (2 phương thức) và ICollectible (1 phương thức) rất gọn, không ép lớp nào phải cài đặt hàm dư thừa.
+    • DIP (Dependency Inversion) — điểm cần nâng cấp ở v2.0: Tầng Hazard và HUD đã phụ thuộc vào trừu tượng/sự kiện, nhưng một số lớp vẫn gọi trực tiếp điểm truy cập tĩnh GameManager.Instance và LevelManager.Instance thay vì tiêm phụ thuộc qua Constructor Injection. Hạn chế này được đưa thẳng vào kế hoạch tái cấu trúc phiên bản v2.0.
+
+— 5. Ba mẫu thiết kế GoF và phân tích đánh đổi —
+
+Hình  minh họa cấu trúc vai trò của 03 mẫu thiết kế GoF được cài đặt thực tế trong hệ thống (thuộc 02 nhóm: Behavioral và Creational).
+
+[HÌNH / SƠ ĐỒ: Sơ đồ vai trò kiến trúc của 03 mẫu thiết kế GoF áp dụng trong HUST JUMP]
+
+[BẢNG: Phân tích chi tiết bài toán, vai trò GoF và đánh đổi thiết kế của 03 mẫu]
+
+ L2.4cm L2.8cm Y Y @
+
+Mẫu GoF | Code smell giải quyết | Ánh xạ vai trò GoF trong dự án | Đánh đổi / Nhược điểm (W)
+
+Observer / (Behavioral) | Lõi game (Health, GameManager) phải gọi trực tiếp UnityEngine.UI để cập nhật HUD. | Subject: Health, GameManager. /  Observer: HUD (cập nhật text), PlayerCharacter (xử lý tử vong). Đăng ký ở Start/OnEnable, hủy ở OnDestroy/OnDisable. | Dễ gây rò rỉ bộ nhớ hoặc lỗi NullReference nếu quên hủy đăng ký; khó lần dấu thứ tự thực thi khi có nhiều listener.
+
+Singleton / (Creational) | Nhiều đối tượng rải rác trong scene phải truyền tay tham chiếu đến bộ điều phối màn chơi. | Singleton: GameManager (sống theo từng màn), LevelManager (DontDestroyOnLoad sống xuyên màn), bảo vệ chống bản sao kép tại Awake(). | Tạo phụ thuộc ngầm toàn cục, vi phạm DIP chặt và làm tăng khó khăn khi viết kiểm thử đơn vị cô lập (phải tách HustJump.Core).
+
+Template Method / (Behavioral) | Lặp lại khung kiểm tra va chạm Trigger 2D và lọc đối tượng ở từng vật phẩm/bẫy. | AbstractClass: Collectible, Hazard cố định khung OnTriggerEnter2D. /  ConcreteClass: GradeCollectible ghi đè Collect(), Trap ghi đè ApplyHazard(). | Phụ thuộc vào cây kế thừa tĩnh; số lượng lớp con tăng khi thêm biến thể hành vi rất khác biệt.
+
+— 6. Thiết kế giao diện người dùng (UI/UX) và tài nguyên đồ họa —
+
+  [6.1] Luồng chuyển đổi màn hình
+
+Toàn bộ trải nghiệm người chơi được tổ chức thành một chu trình khép kín không cần khởi động lại ứng dụng (Hình ), bao gồm hỗ trợ mở/đóng bảng chọn màn, tạm dừng bằng phím Esc và khôi phục trạng thái chơi dở thông qua nút Tiếp tục.
+
+[HÌNH / SƠ ĐỒ: Sơ đồ luồng chuyển đổi giữa các màn hình và trạng thái giao diện]
+
+  [6.2] Hình ảnh thực tế giao diện và bộ tài nguyên đồ họa pixel-art
+
+Các Hình – minh họa đầy đủ diện mạo sản phẩm thực chạy cũng như hệ thống tài nguyên mỹ thuật đồng bộ chủ đề Đại học Bách khoa Hà Nội.
+
+[HÌNH / SƠ ĐỒ: Màn hình chính (MainMenu]
+
+[HÌNH / SƠ ĐỒ: Giao diện Tạm dừng (PauseMenu]
+
+[HÌNH / SƠ ĐỒ: Bộ 03 thẻ chọn màn chơi phong cách pixel-art]
+
+[HÌNH / SƠ ĐỒ: Danh mục sprite nhân vật Huster]
+
+[HÌNH / SƠ ĐỒ: Bộ 04 ảnh nền pixel-art]
+
+================================================================================
+CHƯƠNG 4: TRIỂN KHAI HỆ THỐNG, TÍCH HỢP NHÓM VÀ QUẢN TRỊ CẤU HÌNH
+================================================================================
+
+— 1. Tổ chức dự án và quy trình phát triển 03 giai đoạn —
+
+Dự án HUST JUMP gồm tổng cộng 245 tệp nguồn và cấu hình (bao gồm tệp .gitignore, 213 tệp trong Assets/, 2 tệp trong Packages/, và 29 tệp trong ProjectSettings/). Toàn bộ tệp đã được phân tách rạch ròi theo ranh giới không chồng lấn (0% conflict) cho hai thành viên xuyên suốt 03 giai đoạn tuần tự (Hình ).
+
+[HÌNH / SƠ ĐỒ: Quy mô dòng mã C# theo mô-đun (a) và phân bổ 245 tệp bàn giao qua 03 giai đoạn (b)]
+
+Bảng  tóm tắt cụ thể phạm vi bàn giao từng giai đoạn, đảm bảo nhịp độ phát triển đúng quy trình thực tế từ khung nhân vật → vòng lặp gameplay & màn đầu → màn cuối, giao diện tổng thể, kiểm thử và đóng gói.
+
+[BẢNG: Phân chia khối lượng bàn giao 03 giai đoạn giữa TV1 và TV2 (0% xung đột tệp)]
+
+ L2.25cm C0.9cm Y C1.25cm @
+
+Giai đoạn | TV | Hạng mục bàn giao trọng tâm | Số tệp
+
+Giai đoạn 1
+(Nền tảng)
+ | TV1 | Khởi tạo repo (.gitignore, Packages/, ProjectSettings/ lõi), hợp đồng Core/, nhân vật Character/, animation & Player.prefab. | 61
+
+ | TV2 | Cấu hình URP 2D & Input System (Assets/Settings/), CameraFollow, ParallaxBackground, 11 sprite nền tảng, SampleScene. | 46
+
+Giai đoạn 2
+(Gameplay)
+ | TV1 | Điều phối GameManager, LevelManager, môi trường Checkpoint, LevelGoal, MovingPlatform, sprite cổng đóng/mở, màn GiaiTich1. | 19
+
+ | TV2 | Vật phẩm điểm (Collectibles/), bẫy & vùng vực (Hazards/), giao diện trong màn (HUD, PauseMenu, PauseCanvas), màn GiaiTich2. | 43
+
+Giai đoạn 3
+(Phát hành)
+ | TV1 | Màn cuối GiaiTich3, tầng logic thuần HustJump.Core, bộ 30 Unit Tests (HustJump.Tests), Windows Build Profile và cấu hình đóng gói. | 21
+
+ | TV2 | Màn hình MainMenu, MainMenuController, LevelSelectUI, GameOverUI, LevelButtonPrefab, 15 ảnh nền/thẻ màn chơi, cấu hình dự án còn lại. | 55
+
+Tổng cộng toàn bộ dự án (khớp 100% bản gốc đã build): | 245
+
+— 2. Quản lý cấu hình ngoài và tính toàn vẹn tham chiếu Unity —
+
+Một nguyên tắc kỹ thuật then chốt trong phát triển Unity theo nhóm là bảo toàn GUID trong tệp .meta. Mọi tham chiếu giữa scene, prefab, sprite, animator controller và script C# đều được Unity liên kết qua chuỗi định danh GUID 32 ký tự hex thay vì đường dẫn tên tệp. Nhờ giữ nguyên toàn bộ 245 tệp kèm .meta, dự án đạt chỉ số:
+
+    • Missing .meta: 0 tệp; Orphan .meta: 0 tệp.
+    • Khớp GUID trong EditorBuildSettings.asset: 5/5 scene đều tồn tại và trùng khớp tuyệt đối GUID (MainMenu, SampleScene [disabled], GiaiTich1, GiaiTich2, GiaiTich3).
+    • Cấu hình ngoài qua Inspector: Toàn bộ thông số vật lý, máu, điểm vật phẩm, danh sách màn chơi (levelScenes) và tên hiển thị môn học (displayNames) được tham số hóa để cân bằng nhanh trên Unity Editor mà không cần sửa mã nguồn.
+
+— 3. Cơ chế lưu trữ bền vững và khôi phục trạng thái chơi dở —
+
+Phiên bản v1.0 sử dụng cơ chế lưu trữ khóa–giá trị cục bộ PlayerPrefs thông qua lớp điều phối LevelManager. Bảng  liệt kê đầy đủ 07 khóa lưu trữ đảm bảo khả năng vừa mở khóa màn tuần tự, vừa lưu và khôi phục màn đang chơi dở khi người chơi tạm dừng và quay về Menu.
+
+[BẢNG: Lược đồ 07 khóa lưu trữ bền vững trong PlayerPrefs]
+ (v1.0)
+
+ L3.4cm C1.6cm Y L3.2cm @
+
+Tên khóa | Kiểu dữ liệu | Ý nghĩa trạng thái | Thời điểm cập nhật
+
+unlocked_levels | int | Số lượng màn tối đa đã mở khóa (mặc định = 1). | Khi chạm cổng qua màn mới.
+
+has_saved_run | int (0/1) | Cờ đánh dấu có bản lưu màn chơi dở hay không. | Khi về Menu lúc còn sống / xóa khi chết hoặc qua màn.
+
+saved_level | int | Chỉ số màn đang chơi dở (0–2). | Khi gọi GoToMenu() lúc còn sống.
+
+saved_score | int | Điểm tích lũy tại thời điểm tạm dừng về Menu. | Khi gọi GoToMenu() lúc còn sống.
+
+saved_hp | int | Lượng máu hiện tại (1–5) cần khôi phục. | Khi gọi GoToMenu() lúc còn sống.
+
+saved_pos_x | float | Tọa độ hoành độ x của nhân vật khi lưu dở. | Khi gọi GoToMenu() lúc còn sống.
+
+saved_pos_y | float | Tọa độ tung độ y của nhân vật khi lưu dở. | Khi gọi GoToMenu() lúc còn sống.
+
+Ở v1.0, hệ thống đã lưu/khôi phục trọn vẹn vị trí, máu, điểm, chỉ số màn dở và tiến độ mở khóa màn giữa các phiên chạy bằng PlayerPrefs. Tuy nhiên, theo yêu cầu nâng cao của Rubric MI4090 (mục 1.2), dự án chưa nạp bố cục màn chơi từ tệp JSON ngoài và chưa lưu bảng điểm cao (HighScore). Nội dung này được quy hoạch rõ ràng trong lộ trình nâng cấp v2.0 (sử dụng SaveManager đọc–ghi JSON kèm cơ chế kiểm tra tệp hỏng).
+
+— 4. Hiệu năng thời gian thực, độ ổn định và quy ước Clean Code —
+
+    • Vòng lặp vật lý xác định: Mọi tính toán di chuyển ngang và kiểm tra chạm đất đều thực thi trong FixedUpdate của Rigidbody2D, kết hợp kẹp vận tốc tức thời khi dịch chuyển hồi sinh (Teleport) để nhân vật không giữ quán tính rơi cũ khi quay về Checkpoint.
+    • Nền cuộn vô tận ParallaxBackground: Tự động tạo hai bản sao trái/phải của ảnh nền khi khởi tạo và vòng lặp tịnh tiến theo tọa độ camera trong LateUpdate, giúp nền không bao giờ bị hở mép dù người chơi di chuyển xa.
+    • An toàn vòng đời sự kiện: Mọi lớp đăng ký sự kiện (HUD, PlayerCharacter) đều hủy đăng ký tương ứng trong OnDestroy / OnDisable, tránh lỗi NullReferenceException khi chuyển scene.
+    • Đặt tên & tổ chức mã nguồn: Tuân thủ chuẩn C#/Unity: PascalCase cho lớp, phương thức, thuộc tính; camelCase cho trường riêng tư và biến cục bộ; tên tệp khớp 1-1 tên lớp chính; mọi trường cấu hình dùng [SerializeField] private thay vì mở public.
+    • Tái sử dụng & loại bỏ mã thừa: Kiểm toán toàn bộ 24 tệp C# (1.418 dòng) cho thấy cấu trúc gọn gàng, trung bình chỉ  59 dòng/tệp; các khung xử lý lặp lại ở vật phẩm/bẫy đã được gom lên lớp cha trừu tượng.
+
+— 5. Đóng gói phát hành Clean-Room và kiểm toán lịch sử Git —
+
+  [5.1] Quy trình đóng gói Windows Build
+
+Sản phẩm phát hành sử dụng cấu hình dựng Assets/Settings/Build Profiles/Windows.asset (kiến trúc x86_64, nén chuẩn Unity) tạo gói thực thi độc lập HUSTJUMP_Build.zip ( 60,4 MB), gồm tệp chạy chính HUSTJUMP.exe, thư viện UnityPlayer.dll, MonoBleedingEdge/ và HUSTJUMP_Data/. Người dùng cuối chỉ cần giải nén và khởi chạy trực tiếp (thời gian triển khai < 1 phút, không yêu cầu cài Unity Editor). Bản build được phân phối qua mục GitHub Releases thay vì đưa thẳng vào kho Git.
+
+  [5.2] Hồ sơ bàn giao và kiểm toán Git
+
+Kho lưu trữ công khai (https://github.com/Boneman23/HUSTJUMP_Platformer2D) được chuẩn hóa với đầy đủ:
+
+    • Tài liệu trình bày: README.md (kèm sơ đồ Mermaid, bảng cân bằng, hướng dẫn chơi và chạy test), LICENSE (MIT), CHANGELOG.md, CONTRIBUTING.md, .gitattributes, biểu mẫu PR/Issue trong .github/, slide thuyết trình docs/report_OOP.pptx.
+    • Tệp .gitignore chuẩn Unity loại trừ triệt để Library/, Temp/, Obj/, Logs/, UserSettings/, tệp IDE và thư mục build (HUSTJUMP_Build/, HUSTJUMP_Build.zip).
+    • Kiểm toán lịch sử Git thực tế: Toàn bộ kho mã nguồn ghi nhận 17 commits từ ngày 13/12/2026 đến 25/12/2026 thông qua các nhánh tính năng (feature/nvc, feature/ntc) và 06 Pull Request hợp nhất vào main. So với định mức khuyến nghị nhóm 02 người ( 24 commits rải  3 tuần), nhóm ghi nhận thẳng thắn cần tăng tần suất chia nhỏ commit theo từng tính năng trong các đợt phát triển tiếp theo.
+
+================================================================================
+CHƯƠNG 5: KIỂM THỬ, KIỂM CHỨNG CHẤT LƯỢNG VÀ KIỂM ĐỊNH SỐNG A  B
+================================================================================
+
+— 1. Chiến lược kiểm thử theo phân cấp chức năng —
+
+Chiến lược đảm bảo chất lượng của HUST JUMP kết hợp đồng thời hai lớp kiểm thử:
+
+    • Kiểm thử tự động cô lập (Automated Unit Testing): Thực thi bằng NUnit trong Unity Test Runner (EditMode) trên assembly miền thuần HustJump.Core, hoàn toàn không cần mở scene đồ họa và không phụ thuộc UnityEngine.
+    • Kiểm thử hộp đen/hộp trắng thủ công & Playtest chéo: Xây dựng ma trận 220 kịch bản từ cây WBS (22 chức năng cấp 3 × 10 ca/chức năng) phủ đều 04 kỹ thuật: phân hoạch lớp tương đương (EP: 30%), phân tích giá trị biên (BVA: 30%), chuyển trạng thái (State: 20%) và xử lý ngoại lệ/an toàn (Exception: 20%).
+
+[HÌNH / SƠ ĐỒ: Phân bố 30 Unit Tests NUnit theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)]
+
+— 2. Kết quả kiểm thử đơn vị tự động (30/30 Unit Tests PASS) —
+
+Tệp kiểm thử Assets/Scripts/Test/GameCoreTests.cs (assembly HustJump.Tests.asmdef) chứa đúng 30 phương thức kiểm thử NUnit chia làm 04 nhóm lớp, đạt tỷ lệ vượt qua 100% (30/30 PASS) mà không cần mở bất kỳ scene nào (Hình ).
+
+[HÌNH / SƠ ĐỒ: Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): 30/30 tests PASS]
+
+[BẢNG: Tổng hợp 04 nhóm bài kiểm thử đơn vị tự động trên HustJump.Core]
+
+ L3.6cm C1.3cm Y C1.8cm @
+
+Lớp kiểm thử | Số test | Phạm vi kiểm chứng trọng tâm (EP / BVA / Events) | Kết quả
+
+HealthModelTests | 14 | Khởi tạo đầy máu; trừ/hồi máu; kẹp biên [0, Max]; chặn tham số âm; Apply dương/âm; phát sự kiện OnChanged kèm đúng tham số; phát OnDied khi chạm 0; không phát sự kiện khi không đổi. | ĐẠT\ (14/14)
+
+GradeEffectTests | 7 | Kiểm chứng bảng tác động (điểm, máu) của đủ 05 loại A, A+, B, C, F; kiểm chứng bất biến A hồi máu dương và chỉ duy nhất F trừ điểm. | ĐẠT\ (7/7)
+
+ScoreModelTests | 4 | Điểm khởi tạo = 0; cộng dồn nhiều vật phẩm; xử lý giảm điểm khi nhặt F; phát sự kiện OnScoreChanged với giá trị mới. | ĐẠT\ (4/4)
+
+LevelProgressTests | 5 | Mặc định chỉ mở màn 1; chặn chỉ số âm/vượt biên; mở khóa tuần tự màn kế; không tràn ở màn cuối; không cộng đúp khi chơi lại màn đã mở. | ĐẠT\ (5/5)
+
+Tổng cộng | 30 | Đạt 100% PASS độc lập khỏi UnityEngine (vượt định mức  18 Unit Tests &  26 tổng test). | ĐẠT\ (30/30)
+
+— 3. Trích dẫn kịch bản kiểm thử tiêu biểu (EP, BVA, State, Integration) —
+
+Bảng  trích xuất 08 kịch bản tiêu biểu đại diện cho cả 04 nhóm kỹ thuật và luồng kiểm thử chéo giữa hai thành viên. (Toàn bộ ma trận 220 kịch bản chi tiết được trình bày đầy đủ trong Phụ lục B của phiên bản nâng cao.)
+
+[BẢNG: Trích 08 kịch bản kiểm thử tiêu biểu từ ma trận 220 kịch bản]
+
+ C1.75cm L2.4cm C1.65cm L3.0cm Y C0.9cm @
+
+Mã TC | Chức năng | Kỹ thuật | Dữ liệu / Thao tác | Kết quả mong đợi | Test
+
+F1.3.2-01 | Nhận sát thương | BVA | HP = 1, chạm gai (-1) | HP = 0, bật Game Over, timeScale = 0. | TV2
+
+F1.3.2-02 | Hồi máu | BVA | HP = 5, nhặt A (+1) | HP vẫn = 5 (không vượt trần), điểm +10. | TV2
+
+F1.2.2-03 | Nhảy khi chạm đất | State | Đang trên không, nhấn Space | Không nhảy kép (IsGrounded = false). | TV2
+
+F1.3.4-01 | Vật phẩm F | BVA | Điểm = 0, nhặt F (-10) | Điểm giảm xuống -10 (ghi nhận chốt luật điểm âm). | TV2
+
+F1.3.5-02 | Hố (KillZone) | State | HP = 3, rơi xuống hố | HP = 2, dịch về Checkpoint gần nhất. | TV2
+
+F1.4.3-03 | Cổng qua màn | State | Chạm cổng cuối màn 1 | Đổi sprite cổng mở, trễ 0,8 s sang màn 2, mở khóa = 2. | TV1
+
+F1.1.2-02 | Chọn màn | EP | unlocked = 1, chọn màn 3 | Bị khóa, không nạp scene GiaiTich3. | TV1
+
+F1.1.4-02 | Game Over | Integration | Hết máu, bấm Chơi lại | timeScale = 1, nạp lại màn, điểm 0, HP 5/5. | TV1
+
+— 4. Nhật ký lỗi (Bug Log) và kiểm thử hồi quy —
+
+Trong quá trình chơi thử chéo và tích hợp 03 giai đoạn, nhóm đã phát hiện, ghi nhận và xử lý các lỗi kỹ thuật thực tế ảnh hưởng trực tiếp tới trải nghiệm chơi và tính nhất quán của báo cáo. Bảng  tóm tắt 06 lỗi trọng yếu tiêu biểu.
+
+[BẢNG: Tóm tắt 06 lỗi thực tế (Bug Log) và hướng khắc phục trong quá trình phát triển]
+
+ C1.5cm L2.7cm Y Y C1.5cm @
+
+Bug-ID | Mô tả lỗi | Nguyên nhân gốc (Root Cause) | Biện pháp xử lý / Regression | Trạng thái
+
+BUG-01 | Quay về Menu sau Pause/Game Over bị đứng hình | Quên khôi phục Time.timeScale = 1 trước khi gọi LoadScene. | Ép trả timeScale = 1 trong PauseMenu và GameOverUI. | Đã sửa
+
+BUG-02 | Hồi sinh về Checkpoint vẫn còn vận tốc rơi nhanh | Chỉ gán transform.position mà không xóa vận tốc Rigidbody2D. | Đặt linearVelocity = Vector2.zero trong Teleport(). | Đã sửa
+
+BUG-03 | Nhân vật bị lệch khi đứng trên nền di chuyển | Nền thay đổi tọa độ độc lập với hệ tọa độ nhân vật. | Gắn SetParent khi vào trigger nền và tách khi rời đi. | Đã sửa
+
+BUG-04 | Hồi máu làm HP vượt quá mức tối đa 5 | Thiếu bước kẹp biên trên khi cộng trực tiếp lượng máu vật phẩm. | Kẹp Mathf.Min/Clamp tại Health và khóa bằng HealthModelTests. | Đã khóa
+
+BUG-05 | Mở màn 3 không hiển thị đúng khi thiếu GUID .meta | Khi gộp file thủ công dễ sinh lại .meta mới khác GUID gốc. | Khóa quy trình copy giữ nguyên 100% tệp .meta khi chia 3 giai đoạn. | Đã sửa
+
+BUG-06 | Chưa chặn điểm âm khi nhặt vật phẩm F ở 0 điểm | Thiết kế ScoreModel hiện cho phép điểm giảm âm để phản ánh nợ tín chỉ. | Ghi nhận quy tắc nghiệp vụ rõ trong báo cáo và khóa bằng ScoreModelTests. | Đã chốt
+
+— 5. Kiểm chứng chất lượng bộ test và kịch bản kiểm định sống (Live Probes) —
+
+Để chứng minh bộ kiểm thử thực sự có khả năng bắt lỗi chứ không phải kiểm thử hình thức (vanity/tautology tests), nhóm thực hiện thiết kế 04 phép kiểm định sống sẵn sàng trình diễn trực tiếp trước giảng viên:
+
+    • Live Fault-Injection (Mutation Check): Cố ý thay đổi điều kiện kẹp biên trong HealthModel (ví dụ đổi kiểm tra clamped = 0 hoặc bỏ kiểm tra amount < 0) và chạy lại Test Runner → ít nhất 02 bài test trong HealthModelTests lập tức chuyển FAIL đỏ.
+    • Kiểm chứng Debugger (Call Stack & Watch): Đặt Breakpoint tại GradeCollectible.Collect(), LevelGoal.OpenThenComplete() và PlayerCharacter.HandleDied() để đối chiếu trực tiếp Call Stack và Watch với 03 sơ đồ tuần tự ở Hình .
+    • Phản biện Đánh đổi & DIP (Δ/W): Giải thích rõ vì sao HustJump.Core chạy được EditMode không cần mở scene, đồng thời nêu rõ điểm nào của GameManager.Instance không thể mock trực tiếp nếu chưa tiêm phụ thuộc qua giao diện.
+    • Live OCP Extension (tắt AI): Tạo mới một lớp con kế thừa Collectible (ví dụ vật phẩm hồi đầy máu Học bổng) hoặc kế thừa Hazard (bẫy gai sát thương kép) trong 3–5 phút mà không sửa bất kỳ dòng nào trong lớp cha trừu tượng.
+
+================================================================================
+CHƯƠNG 6: ĐỐI CHIẾU PHIẾU ĐÁNH GIÁ MI4090, TỰ ĐÁNH GIÁ VÀ ĐỊNH HƯỚNG PHÁT TRIỂN
+================================================================================
+
+— 1. Bảng đối chiếu hai chiều A ↔ B theo đủ 20 tiêu chí MI4090 —
+
+Bảng  rà soát toàn diện 20/20 tiêu chí (từ mã 1.1 đến 5.3) trong Phiếu đánh giá Bài tập lớn cuối kỳ học phần MI4090 – Nhóm 02 người với tinh thần trung thực học thuật tuyệt đối, phân biệt rõ phần đã hoàn thành ở v1.0, phần đạt một phần, và phần cần nâng cấp ở v2.0.
+
+ C0.75cm L2.85cm L4.15cm L3.85cm C1.65cm @
+
+[BẢNG: Đối chiếu hai chiều A ↔ B giữa yêu cầu MI4090 (Nhóm 02 người) và hiện trạng HUST JUMP v1.0]
+
+Mã | Tiêu chí MI4090 | Thành phần A & Minh chứng v1.0 | Thành phần B & Điểm cần bù (v2.0) | Mức đạt
+
+1.1 | Quy mô PCU ( 7–10) &  8 UC chia đều | 10 UC chia đều 5/5 TV1–TV2; 3 màn Giải Tích + Menu. | Đủ UC; còn thiếu 4 màn so với định mức  7 PCU. | MỘT PHẦN
+
+1.2 | Save/Load 2 phân hệ, JSON & HighScore | PlayerPrefs lưu mở khóa + điểm/máu/vị trí chơi dở. | Chưa dùng JSON ngoài để nạp màn & chưa có bảng HighScore. | MỘT PHẦN
+
+1.3 | Chiều sâu ( 4 Enemy,  4 Item) & Balancing | 5 loại vật phẩm điểm (C,B,A,A+,F), bảng cân bằng rõ. | Chưa có kẻ địch AI; vật phẩm F chưa đặt vào scene. | MỘT PHẦN
+
+1.4 | Clean-room  3p, Hồ sơ & Git ( 24 commits) | Build Windows sạch, README/LICENSE/Slide/Báo cáo, .gitignore chuẩn. | Git hiện có 17 commits (cần tăng lên  24 commits rải  3 tuần). | MỘT PHẦN
+
+2.1 | Vòng đời UI/HUD, Reset sạch & Game Feel | Chuỗi Menu → Chơi → Pause → GameOver → Replay sạch lỗi. | Bổ sung màn Victory riêng và hệ thống BGM/SFX tắt–mở. | MỘT PHẦN
+
+2.2 | Ổn định End-to-End & CustomException | 0 crash vòng chơi chính, Reset vận tốc khi hồi sinh. | Chưa xây cây CustomException riêng cho lưu/nạp tệp hỏng. | MỘT PHẦN
+
+2.3 | Hiệu năng Real-time & Config ngoài | Dùng FixedUpdate, SmoothDamp, Parallax mượt. | Chưa triển khai Object Pool (cần khi có nhiều đạn/quái ở v2.0). | MỘT PHẦN
+
+2.4 | Clean Code, DRY & Quy ước đồng nhất | 24 tệp C# sạch, đặt tên PascalCase/camelCase nhất quán, 0 dead code. | Duy trì chuẩn khi refactor gọi sang HustJump.Core. | ĐẠT
+
+3.1 | Luật chơi, UC & Game Loop ↔ Code | 100% luật chơi & 10 UC ánh xạ rõ lớp điều phối/miền. | Chuyển phần luật trong GameManager sang dịch vụ thuần khi mở rộng. | ĐẠT
+
+3.2 | Mô hình miền ( 13 lớp thực chất) | 22 kiểu UML + 4 lớp HustJump.Core, mỗi lớp đều có hành vi. | Bổ sung lớp cấu hình nạp JSON khi dữ liệu hóa màn chơi. | ĐẠT
+
+3.3 |  4 Thuật toán ( 2/TV) & Biên Input/UI | 4 thuật toán rõ phân công (TV1: 2, TV2: 2), công thức & O(1)/frame. | Thêm thuật toán AI tuần tra/truy đuổi khi bổ sung kẻ địch. | ĐẠT
+
+4.1 | UML tổng ( 20 lớp) & 6 quan hệ UML | 01 biểu đồ tổng 22 kiểu + 2 ảnh chi tiết, đủ 6 quan hệ chuẩn. | Đồng bộ thêm các lớp mới của v2.0 ngay khi mở rộng. | ĐẠT
+
+4.2 |  4 Sơ đồ động ↔ Debugger | 1 State Machine + 3 Sequence (gồm luồng liên phân hệ TV1–TV2). | Sẵn sàng đặt Breakpoint đối chiếu Call Stack trực tiếp. | ĐẠT
+
+4.3 | Package  3 tầng & Tách lõi Engine | 3 tầng rõ ràng; HustJump.Core không dùng UnityEngine, 0 vòng lặp. | Gắn trực tiếp MonoBehaviour gọi xuống HustJump.Core. | ĐẠT
+
+4.4 | Đóng gói bất biến, Đa hình & LSP | Bất biến 0 5, private set, 0 downcast is/as. | Trình diễn Cross-Module LSP khi thêm lớp con Enemy bên TV2. | ĐẠT
+
+4.5 | SOLID cấu trúc (SRP, ISP, DIP/DI) | Đạt SRP và ISP gọn nhẹ (IDamageable, ICollectible). | Thay dần gọi tĩnh Instance bằng Constructor Injection/DI. | MỘT PHẦN
+
+4.6 |  3 GoF Pattern, Live OCP & Đánh đổi | 2 mẫu thực chất (Observer, Template Method) + Singleton đơn giản. | Lưu ý quy tắc mục 4.6 (không tính Singleton tầm thường); v2.0 thêm Strategy/Factory cho AI quái. | MỘT PHẦN
+
+5.1 | Ma trận EP/BVA/State &  18 Unit Tests | Ma trận 220 kịch bản; 30/30 Unit Tests NUnit tách Engine. | Bổ sung Stub/Mock tiêm qua Interface cho dịch vụ lưu trữ/input. | ĐẠT
+
+5.2 |  8 Integration, Playtest ( 15) & Bug Log ( 6) | Có Bug Log 6 lỗi thực tế và kiểm thử thủ công qua màn. | Tự động hóa thêm Integration Test Save/Load JSON & PlayMode. | MỘT PHẦN
+
+5.3 | Live Fault-Injection, Debug &  26 Tests | 30/30 Automated Tests PASS (vượt ngưỡng  26). | Thực hiện tiêm lỗi trực tiếp & thao tác Debugger khi bảo vệ. | ĐẠT
+
+— 2. Phân tích hai cổng kiểm định và hồ sơ năng lực v1.0 vs v2.0 —
+
+Theo quy chế chấm điểm MI4090, điểm tổng kết chịu sự kiểm soát của hai cổng khách quan:
+
+    • Cổng 1 (G_Product): Kiểm chứng khả năng chạy sạch End-to-End (Clean-room) và tỷ lệ khối lượng thực chất. Nhờ sản phẩm HUST JUMP v1.0 chạy mượt xuyên suốt từ Menu → 3 màn Giải Tích → Pause/Tiếp tục → Game Over → Chơi lại và đóng gói Windows hoàn chỉnh, sản phẩm vượt ngưỡng vận hành cơ bản nhưng cần bổ sung số lượng màn chơi và kẻ địch AI để đạt trọn vẹn định mức Nhóm 02 người.
+    • Cổng 2 (G_Epistemic): Đánh giá trực tiếp qua Trục II (chiếm 60% tổng điểm) gồm đối chiếu UML–Code, phân tích O(), thiết kế GoF, Live OCP và bộ 30/30 Unit Tests PASS — đây là thế mạnh nổi trội nhất của dự án hiện tại.
+
+[HÌNH / SƠ ĐỒ: Hồ sơ tự đánh giá mức độ đáp ứng 05 nhóm tiêu chí MI4090 giữa hiện trạng v1.0 và mục tiêu v2.0]
+
+— 3. Tự đánh giá khách quan hiện trạng v1.0 —
+
+Những kết quả đã đạt vững chắc:
+
+    • Trò chơi vận hành trọn vẹn vòng đời cơ bản với mỹ thuật pixel-art đồng bộ chủ đề Đại học Bách khoa Hà Nội, mang tính nhận diện và hoàn thiện thị giác cao.
+    • Mô hình hướng đối tượng rõ ràng, nhất quán: 22 kiểu UML + 4 lớp thuần C#, 06 quan hệ UML đúng ngữ nghĩa, 03 mẫu GoF thực chất (Observer, Singleton, Template Method), 04 thuật toán lõi có phân tích toán học và O(1)/frame.
+    • Tách riêng assembly kiểm thử thuần HustJump.Core, vượt qua 30/30 EditMode Unit Tests PASS (vượt định mức  18 Unit Tests và  26 tổng test).
+    • Quy trình bàn giao GitHub công khai chuẩn mực: 245/245 tệp khớp 100% bản gốc đã build, 0 lỗi .meta, đầy đủ README.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md và bản dựng Windows.
+
+Những hạn chế cần khắc phục (được chuyển hóa trực tiếp sang v2.0):
+
+    • Số lượng màn chơi mới đạt 03/07 màn theo định mức nhóm 02 người; chưa có kẻ địch AI và chưa đặt vật phẩm F vào màn chơi.
+    • Chưa bổ sung âm thanh nền (BGM) và hiệu ứng âm thanh (SFX) kèm màn hình chiến thắng (Victory) riêng sau màn cuối.
+    • Lưu trữ đang dựa vào PlayerPrefs thay vì tệp JSON ngoài và chưa có bảng xếp hạng điểm cao (HighScore).
+    • Tầng điều phối vẫn dùng Singleton tĩnh nên chưa đạt mức tối đa về DIP/DI; chưa có cây CustomException và Object Pool.
+
+— 4. Lộ trình nâng cấp chi tiết lên phiên bản v2.0 —
+
+[BẢNG: Kế hoạch hành động nâng cấp HUST JUMP từ v1.0 lên v2.0]
+
+ C1.0cm L3.2cm Y C1.6cm C1.8cm @
+
+Đợt | Hạng mục nâng cấp | Mục tiêu kỹ thuật cụ thể | Phụ trách | Tiêu chí
+
+1 | Nội dung & Kẻ địch AI | Mở rộng từ 3 lên  7 màn (thêm Đại số, XSTK, Vật lý); tạo  4 kẻ địch AI kế thừa PlatformerCharacter; đặt vật phẩm F. | TV1 + TV2 | 1.1, 1.3
+
+2 | Dữ liệu hóa JSON | Thiết kế LevelLoader & SaveManager đọc–ghi JSON chuẩn, thêm HighScore, kèm cây CustomException chặn tệp hỏng. | TV2 | 1.2, 2.2
+
+3 | Âm thanh & Màn Victory | Tích hợp AudioManager (BGM +  3 SFX tắt/mở), lưu âm lượng bền vững và thêm màn hình Hoàn thành học kỳ. | TV2 | 2.1
+
+4 | Refactor DIP/DI & Pool | Kết nối trực tiếp MonoBehaviour gọi xuống HustJump.Core, thay dần Instance bằng DI tại Composition Root, thêm Object Pool. | TV1 | 2.3, 4.3, 4.5
+
+5 | Kiểm thử tự động hóa | Bổ sung Integration Test (Save/Load JSON Round-Trip, tệp hỏng, PlayMode) và duy trì Git  24 commits đều 40–60%. | TV1 + TV2 | 1.4, 5.1, 5.2
+
+================================================================================
+KẾT LUẬN VÀ KIẾN NGHỊ
+================================================================================
+
+Đồ án HUST JUMP đã hoàn thành trọn vẹn mục tiêu xây dựng một sản phẩm trò chơi 2D Platformer hoàn chỉnh mang đậm dấu ấn sinh viên Đại học Bách khoa Hà Nội, đồng thời minh chứng thực chất quá trình áp dụng kỹ thuật Lập trình hướng đối tượng từ giai đoạn khảo sát, phân tích miền, thiết kế UML/SOLID/GoF đến kiểm thử đơn vị độc lập engine và đóng gói phát hành.
+
+Bốn kết quả cốt lõi đáng chú ý của phiên bản v1.0 gồm: (1) sản phẩm thực chạy xuyên suốt trên Windows gồm Menu, 03 màn Giải Tích 1–3, Chọn màn thẻ pixel-art, Pause có lưu trạng thái dở và Game Over; (2) kiến trúc 03 tầng sạch đẹp với 22 kiểu UML, 06 quan hệ chuẩn và 03 mẫu GoF thực chất; (3) bộ 30/30 Unit Tests NUnit PASS chạy cô lập trên assembly HustJump.Core; và (4) quy trình tích hợp nhóm 02 thành viên đạt 0% xung đột tệp trên GitHub.
+
+Trong giai đoạn tiếp theo, nhóm kiến nghị tập trung ưu tiên thực hiện 05 hạng mục của lộ trình v2.0 (mở rộng màn chơi, kẻ địch AI, lưu trữ JSON kèm CustomException, âm thanh, và refactor Dependency Injection) để đưa dự án đáp ứng trọn vẹn mức xuất sắc trên cả hai trục đánh giá của học phần MI4090.
+
+================================================================================
+CHƯƠNG 7: PHÂN TÍCH CHUYÊN SÂU 20 TIÊU CHÍ CHECKLIST MI4090 (ĐỐI CHIẾU A  B)
+================================================================================
+
+Chương này mở rộng Bảng tổng hợp ở Chương 6 thành phần phân tích chi tiết theo cấu trúc chuẩn của Phiếu đánh giá Bài tập lớn cuối kỳ học phần Lập trình hướng đối tượng (MI4090 – K69) dành cho Nhóm 02 sinh viên. Mỗi tiêu chí được trình bày theo đúng bốn khía cạnh: Thành phần A (đặc tả / chỉ tiêu), Thành phần B (cài đặt thực tế v1.0), kiểm chứng hai chiều A ↔ B, và kịch bản nhiễu loạn (Δ) / đánh đổi (W) / định hướng nâng cấp v2.0.
+
+— 1. Trục I — Nhóm 1: Khối lượng công việc và hoàn thiện chức năng (2,00 điểm) —
+
+  [1.1] Tiêu chí 1.1 — Quy mô nội dung chơi (PCU) và Use Case chia đều TV1–TV2
+
+    • Thành phần A (Chỉ tiêu): Nhóm 02 người cần  7–10 đơn vị nội dung chơi (PCU) có khác biệt cơ chế thực chất và  8 Use Case chia đều hai phân hệ TV1–TV2, không sao chép màn hoặc ghép hai trò chơi rời rạc.
+    • Thành phần B (Hiện trạng v1.0): Đã triển khai 10 Use Case (UC01–UC10, chia đều 5/5) liên thông hai phân hệ qua GameManager, LevelManager và sự kiện Observer. Về quy mô màn chơi, dự án hiện có 03 màn chơi chính thức (GiaiTich1, GiaiTich2, GiaiTich3), kèm MainMenu và scene nguyên mẫu SampleScene.
+    • Kiểm chứng hai chiều (A ↔ B): Mỗi màn trong bộ ba Giải Tích có mật độ chướng ngại, bố cục nền và phân bố vật phẩm khác biệt (5  6  7 vật phẩm, điểm tối đa 39  49  77). Tuy nhiên, số lượng màn mới đạt 3/7 so với trần định mức Nhóm 02 người.
+    • Định hướng v2.0 (Δ): Mở rộng thêm ít nhất 04 màn theo chủ đề các môn học Bách khoa tiếp theo (Đại số tuyến tính, Xác suất thống kê, Vật lý đại cương 1 & 2) và bổ sung chế độ thử thách thời gian (Speedrun).
+
+  [1.2] Tiêu chí 1.2 — Save/Load đồng bộ hai phân hệ, dữ liệu hóa và bảng điểm
+
+    • Thành phần A (Chỉ tiêu): Cấu hình màn/cân bằng nạp từ tệp dữ liệu ngoài (JSON/XML/CSV/ScriptableObject); cơ chế Save/Load khôi phục trọn vẹn 100% trạng thái cả hai phân hệ sau khi tắt mở lại ứng dụng kèm bảng điểm cao.
+    • Thành phần B (Hiện trạng v1.0): Lớp LevelManager sử dụng 07 khóa PlayerPrefs (unlocked_levels, has_saved_run, saved_level, saved_score, saved_hp, saved_pos_x, saved_pos_y) để lưu đồng bộ cả tiến độ mở khóa (TV2) lẫn trạng thái máu/điểm/tọa độ nhân vật (TV1). Các tham số cân bằng được phơi bày qua Inspector ([SerializeField]).
+    • Kiểm chứng hai chiều (A ↔ B): Khi người chơi tạm dừng và quay về Menu lúc còn sống, dữ liệu lưu ngay xuống bộ nhớ bền vững (PlayerPrefs.Save()); bấm Tiếp tục khôi phục chính xác màn chơi, điểm, máu và vị trí.
+    • Định hướng v2.0 (Δ): Chưa đáp ứng yêu cầu đọc cấu trúc màn từ JSON ngoài và bảng điểm cao (HighScore). Phiên bản v2.0 sẽ thiết kế SaveManager đọc/ghi JSON có phiên bản schema, danh sách vật phẩm đã thu thập và Top 5 điểm cao theo từng màn.
+
+  [1.3] Tiêu chí 1.3 — Chiều sâu nội dung hai phân hệ và cân bằng độ khó
+
+    • Thành phần A (Chỉ tiêu): Có  4 loại kẻ địch/đơn vị khác hành vi AI và  4 loại vật phẩm/kỹ năng tương tác chéo thực chất giữa hai phân hệ, đi kèm bảng Balancing Table rõ ràng và bảo đảm mọi màn khả thắng 100%.
+    • Thành phần B (Hiện trạng v1.0): Hệ thống đã cài đặt 05 loại vật phẩm điểm (C, B, A, A+, F) khác nhau về tác động điểm và máu, 02 loại chướng ngại vật (Trap, KillZone), 01 cơ chế địa hình động (MovingPlatform) và trình bày đầy đủ Bảng cân bằng (Bảng ) cùng đường cong điểm tối đa (Hình ).
+    • Kiểm chứng hai chiều (A ↔ B): Mọi màn đều đã được chơi thử xác nhận khả thắng với lực nhảy hiệu chỉnh v_0 = 17 (h_  4,91 đơn vị thế giới). Tuy nhiên v1.0 chưa có kẻ địch có AI di chuyển/tuần tra và chưa bố trí vật phẩm F trực tiếp trong 3 scene.
+    • Định hướng v2.0 (Δ): Bổ sung tối thiểu 04 kẻ địch kế thừa PlatformerCharacter (ví dụ: Quái tuần tra, Quái nhảy, Bẫy bắn đạn, Boss cuối kỳ) và đặt vật phẩm F tại các vị trí bẫy mạo hiểm.
+
+  [1.4] Tiêu chí 1.4 — Đóng gói Clean-room, hồ sơ bàn giao và Git nhóm
+
+    • Thành phần A (Chỉ tiêu): Đóng gói chạy sạch trên máy chấm trong  3 phút; đủ README.md, bản thực thi, slide, video demo, tệp .gitignore chuẩn Unity; kho Git đạt  24 commits rải  3 tuần với tỷ lệ đóng góp 40–60%.
+    • Thành phần B (Hiện trạng v1.0): Kho GitHub công khai đạt đầy đủ hồ sơ chuẩn mực: README.md trực quan (badge, sơ đồ Mermaid, hướng dẫn chơi/test), LICENSE (MIT), CHANGELOG.md, CONTRIBUTING.md, .gitattributes, biểu mẫu .github/, slide docs/report_OOP.pptx, 02 bản báo cáo LaTeX/PDF, tệp .gitignore chuẩn Unity loại trừ sạch Library/ và thư mục build, cùng gói HUSTJUMP_Build.zip ( 60,4 MB).
+    • Kiểm chứng hai chiều (A ↔ B): Kiểm toán đối chiếu trực tiếp ghi nhận 245/245 tệp khớp 100% bản gốc đã build thành công, không có tệp rác. Lịch sử Git ghi nhận 17 commits từ ngày 13/12/2026 đến 25/12/2026 với 06 Pull Request.
+    • Định hướng v2.0 (Δ): Chia nhỏ commit theo từng tính năng đơn lẻ (đạt  24 commits trên  3 tuần), bổ sung Video Demo 3–5 phút gắn trực tiếp trong trang GitHub Release.
+
+— 2. Trục I — Nhóm 2: Chất lượng sản phẩm, trải nghiệm và độ tin cậy (2,00 điểm) —
+
+  [2.1] Tiêu chí 2.1 — Vòng đời gameplay đồng bộ, UI/HUD và Game Feel
+
+    • Thành phần A (Chỉ tiêu): Chuỗi màn hình hoàn chỉnh (Menu → Chọn màn → Chơi → Pause → Thắng/Thua → Replay) đồng nhất phong cách giữa hai thành viên, dọn sạch trạng thái cũ khi chơi lại, kèm phản hồi hình–âm (BGM và  3 SFX tắt/mở được).
+    • Thành phần B (Hiện trạng v1.0): Phong cách pixel-art HUST đồng bộ xuyên suốt MainMenu, LevelSelectUI (3 thẻ màn + ổ khóa), HUD, PauseMenu và GameOverUI. Cơ chế nạp lại scene đảm bảo reset sạch vật phẩm, điểm số, HP và timeScale = 1. Hoạt ảnh nhân vật gồm 04 trạng thái (Idle, Run, Jump, Land) khớp tham số Animator; cổng đích đổi sprite mở kèm trễ 0,8 s.
+    • Định hướng v2.0 (Δ): Bổ sung màn hình chiến thắng (Victory) riêng sau màn cuối và thành phần AudioManager quản lý nhạc nền (BGM), hiệu ứng âm thanh (nhảy, nhặt điểm, dính bẫy, qua màn) có lưu cấu hình âm lượng bền vững.
+
+  [2.2] Tiêu chí 2.2 — Độ ổn định liên phân hệ, ngoại lệ và an toàn gameplay
+
+    • Thành phần A (Chỉ tiêu): Không xảy ra crash/freeze hoặc softlock xuyên suốt tương tác TV1–TV2; không xuyên tường/nền; có cây CustomException thống nhất và tuyệt đối không dùng khối catch \\ rỗng.
+    • Thành phần B (Hiện trạng v1.0): Toàn bộ luồng chính vận hành ổn định, không có khối bắt lỗi nuốt ngoại lệ rỗng (0 empty catch). Mọi truy cập tham chiếu tùy chọn (UI, Animator, Sprite, Instance, hiệu ứng hạt) đều kiểm tra != null chủ động. Khi hồi sinh về Checkpoint, phương thức Teleport() xóa sạch vận tốc rơi cũ để tránh xuyên sàn.
+    • Định hướng v2.0 (Δ): Khi triển khai nạp/ghi tệp JSON, xây dựng cây ngoại lệ chuyên miền (GameConfigException, SaveCorruptedException, LevelNotUnlockedException) kèm hộp thoại khôi phục an toàn.
+
+  [2.3] Tiêu chí 2.3 — Hiệu năng Real-time và cấu hình ngoài
+
+    • Thành phần A (Chỉ tiêu): Nạp tham số từ cấu hình ngoài bằng đường dẫn tương đối (0 đường dẫn cứng C:...); nhánh Real-time dùng deltaTime/FixedUpdate, đạt 30–60 FPS ổn định và áp dụng Object Pool cho các đối tượng sinh/hủy liên tục.
+    • Thành phần B (Hiện trạng v1.0): Không tồn tại bất kỳ đường dẫn tuyệt đối cứng nào trong 24 tệp C#. Physics cập nhật chuẩn trong FixedUpdate, camera cập nhật mượt trong LateUpdate, nền ParallaxBackground chỉ tạo cố định 02 bản sao khi khởi tạo để xoay vòng vô tận không cấp phát bộ nhớ theo từng khung hình.
+    • Định hướng v2.0 (Δ): Khi bổ sung kẻ địch bắn đạn và hiệu ứng hạt liên tục trong v2.0, áp dụng mẫu Object Pool dùng chung cho đạn và hạt hiệu ứng để ngăn suy giảm bộ nhớ (GC spike).
+
+  [2.4] Tiêu chí 2.4 — Chất lượng mã nguồn, Clean Code và quy ước đồng nhất
+
+    • Thành phần A (Chỉ tiêu): Quy ước đặt tên/thư mục thống nhất giữa hai thành viên như một kiến trúc duy nhất, áp dụng DRY loại bỏ mã lặp, không tồn tại dead code hay tệp rác.
+    • Thành phần B (Hiện trạng v1.0): Đạt mức xuất sắc về độ sạch: 24 tệp C# phân bố mạch lạc trong 09 thư mục chức năng (1.418 dòng, trung bình  59 dòng/tệp), nhất quán chuẩn PascalCase/camelCase, mọi trường cấu hình dùng [SerializeField] private. Các khung lặp va chạm được rút gọn vào hai lớp cơ sở trừu tượng Collectible và Hazard.
+    • Kiểm chứng hai chiều (A ↔ B): Mỗi tệp C# đều có tệp .meta hợp lệ và được tham chiếu trực tiếp trong scene/prefab hoặc bộ test NUnit (0 lớp chết).
+
+— 3. Trục II — Nhóm 3: Độ hiểu sâu Phân tích gắn với Code (1,50 điểm) —
+
+  [3.1] Tiêu chí 3.1 — Phân rã luật chơi, Use Case và Game Loop ↔ Code
+
+    • Thành phần A & B: Toàn bộ 07 nhóm luật chơi (Bảng ), 10 Use Case (Bảng ) và sơ đồ vòng lặp khung hình (Hình ) ánh xạ trực tiếp 1-1 vào các lớp điều phối (GameManager, LevelManager) và lớp miền (Health, GradeCollectible, Trap, KillZone, LevelGoal). Không có luật chơi nào bị ẩn trong script hiển thị HUD hay ParallaxBackground.
+    • Thử nghiệm nhiễu loạn (Δ): Khi cần thay đổi luật thua từ HP = 0 sang HP  1, vùng tác động (Blast Radius) cô lập duy nhất tại kiểm tra ngưỡng tử vong ở Health và HealthModel, không lan sang UI hay đồ họa.
+
+  [3.2] Tiêu chí 3.2 — Mô hình miền, thực thể và dữ liệu hóa ( 13 lớp thực chất)
+
+    • Thành phần A & B: Theo quy tắc đếm lớp thực chất (loại bỏ lớp rỗng getter/setter và tệp tự sinh), dự án sở hữu 28 kiểu (xem từ điển đầy đủ tại Phụ lục A), vượt xa ngưỡng tối thiểu  13 lớp thực chất. Mọi lớp nghiệp vụ đều đóng gói hành vi và ràng buộc riêng, không có định nghĩa trùng đơn vị hay trùng ý nghĩa giữa TV1 và TV2.
+    • Ghi chú minh bạch: Hiện tại có một enum GradeType tồn tại song song ở tầng gameplay và tầng thuần HustJump.Core do assembly thuần chưa được nối trực tiếp vào MonoBehaviour. Giai đoạn v2.0 sẽ hợp nhất thành một định nghĩa duy nhất trong HustJump.Core.
+
+  [3.3] Tiêu chí 3.3 — Thuật toán chơi ( 4,  2/TV) và ranh giới Input/UI
+
+    • Thành phần A & B: Phân bổ đúng 2/2 thuật toán lõi cho mỗi thành viên: TV1 phụ trách OverlapCircle (kiểm tra chạm đất) và Clamp (kẹp bất biến máu khi nhặt vật phẩm); TV2 phụ trách PingPong + Lerp (nền di chuyển dọc) và SmoothDamp (camera bám mượt giảm chấn bậc hai). Tất cả đều được phân tích bằng công thức toán học và đạt độ phức tạp O(1) mỗi khung hình/lần gọi tại Mục 2.5.
+    • Ranh giới tác nhân: Việc đọc phím bàn phím chỉ đặt duy nhất trong lớp biên PlayerCharacter và PauseMenu; các lớp luật miền (Health, HealthModel, ScoreModel, LevelProgress) và giao diện hiển thị (HUD) hoàn toàn không truy cập Input.
+
+— 4. Trục II — Nhóm 4: Độ hiểu sâu Thiết kế, UML, OOP/SOLID và GoF (3,00 điểm) —
+
+  [4.1] Tiêu chí 4.1 — Biểu đồ lớp UML tổng ( 20 lớp) và 06 quan hệ UML
+
+    • Thành phần A & B: Có duy nhất 01 biểu đồ lớp UML tổng hợp thống nhất (Hình ) gồm 22 kiểu (kèm 02 ảnh chi tiết TV1/TV2 ở Hình –), thể hiện chuẩn xác cả 06 loại quan hệ UML: Kế thừa, Thực thi, Hợp thành (Composition qua [RequireComponent]), Tụ hợp (Aggregation qua [SerializeField]), Liên kết và Phụ thuộc.
+    • Kiểm toán ngược (B → A): So sánh ngẫu nhiên bất kỳ bộ ba lớp nào (PlayerCharacter, Health, LevelManager) giữa biểu đồ UML và tệp .cs thực tế đều khớp tên lớp, kiểu thành viên, mức truy cập và mũi tên quan hệ.
+
+  [4.2] Tiêu chí 4.2 — Sơ đồ hành vi động ( 4 sơ đồ) ↔ Debugger
+
+    • Thành phần A & B: Dự án trình bày đủ 04 sơ đồ động: 01 sơ đồ State Machine (Animator 4 trạng thái Idle/Run/Jump/Land với Guard cụ thể tại Hình ) và 03 sơ đồ Sequence (Nhặt vật phẩm, Qua cổng mở khóa, Hết máu/Game Over tại Hình ), bao gồm đầy đủ luồng xuyên phân hệ TV1 ↔ TV2.
+    • Khả năng kiểm chứng sống Debugger: Mọi bước tương tác đều ánh xạ 1-1 tới lời gọi hàm cụ thể để đặt Breakpoint và đối chiếu cửa sổ Call Stack / Watch trực tiếp trong IDE (chi tiết kịch bản VP-09–VP-12 ở Phụ lục E).
+
+  [4.3] Tiêu chí 4.3 — Kiến trúc phân tầng ( 3 tầng) và tách lõi Engine
+
+    • Thành phần A & B: Thiết kế Package Diagram gồm 03 tầng rõ rệt (UI → Management → Domain/Core) với 0 phụ thuộc vòng (zero circular dependency). Assembly HustJump.Core đặt cờ noEngineReferences = true, chỉ sử dụng using System; và chạy kiểm thử hoàn toàn tách khỏi UnityEngine.
+    • Phản biện đánh đổi (W): Nếu đưa toàn bộ luật máu/điểm vào Update() của MonoBehaviour, các dòng kiểm chứng biên HP hoặc mở khóa màn sẽ không thể chạy tự động bằng EditMode Test Runner mà phải khởi tạo thủ công toàn bộ Scene.
+
+  [4.4] Tiêu chí 4.4 — Đóng gói (bất biến), Đa hình và Cross-Module LSP
+
+    • Thành phần A & B: Bốn bất biến miền được bảo vệ chặt bằng mức truy cập private set: (1) 0  HP  5; (2) chỉ số màn mở khóa 1  Unlocked  Count; (3) khóa triggered ngăn kích hoạt kép cổng đích; (4) chặn nhảy khi IsGrounded = false. Toàn bộ mã nguồn không có chuỗi ép kiểu xuống (downcast) is/as thay cho đa hình và không có phương thức override rỗng giả.
+
+  [4.5] Tiêu chí 4.5 — SOLID cấu trúc (SRP, ISP, DIP/DI) và khớp nối lỏng
+
+    • Thành phần A & B: Dự án đạt rất tốt SRP (mỗi lớp một trách nhiệm tường minh, không có "God GameManager") và ISP (hai giao diện nhỏ gọn IDamageable, ICollectible). Về DIP/DI, nhóm thẳng thắn ghi nhận đây là điểm cần nâng cấp ở v2.0 do một số lớp còn gọi trực tiếp GameManager.Instance và LevelManager.Instance thay vì nhận phụ thuộc qua Constructor Injection.
+
+  [4.6] Tiêu chí 4.6 — Ba mẫu thiết kế GoF, Live OCP và đánh đổi thiết kế
+
+    • Thành phần A & B: Hiện thực đúng vai trò 03 mẫu GoF thuộc 02 nhóm (Behavioral: Observer, Template Method; Creational: Singleton). Đặc biệt, cặp Observer (Health/GameManager phát sự kiện, HUD lắng nghe) đóng vai trò cầu nối lỏng xuyên phân hệ TV1 ↔ TV2.
+    • Live OCP & Đánh đổi (W): Sẵn sàng minh họa mở rộng lớp con mới từ Collectible hoặc Hazard mà không sửa lớp cha (kịch bản VP-16, VP-17). Các nhược điểm của từng mẫu (rò rỉ listener nếu quên hủy đăng ký ở Observer, phụ thuộc ngầm toàn cục ở Singleton, giới hạn kế thừa đơn ở Template Method) được phân tích rõ tại Bảng .
+
+— 5. Trục II — Nhóm 5: Độ hiểu sâu Kiểm thử gắn với Code (1,50 điểm) —
+
+  [5.1] Tiêu chí 5.1 — Ma trận ca test (EP/BVA/State) và Unit Test tách Engine ( 18)
+
+    • Thành phần A & B: Thiết kế đầy đủ ma trận truy vết 220 kịch bản (Phụ lục B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu 30/30 bài kiểm thử NUnit EditMode PASS trên assembly thuần HustJump.Core (Phụ lục C), vượt xa ngưỡng tối thiểu  18 Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay tautology test).
+
+  [5.2] Tiêu chí 5.2 — Integration Test, Playtest chéo ( 15) và Bug Log ( 6)
+
+    • Thành phần A & B: Phụ lục C trình bày đầy đủ 15 ca Playtest chéo (TV2 kiểm thử luồng TV1 và ngược lại, bao gồm cả kiểm thử bản build sạch) cùng Bug Log gồm 08 lỗi thực tế đủ 06 cột chuẩn (ID, mô tả/tái hiện, nguyên nhân gốc, biện pháp khắc phục, kiểm chứng và trạng thái). Hạn chế còn lại là các kiểm thử tích hợp Save/Load JSON và tương tác xuyên scene hiện đang thực hiện thủ công; phiên bản v2.0 sẽ tự động hóa thêm bằng Unity PlayMode Test Runner.
+
+  [5.3] Tiêu chí 5.3 — Live Fault-Injection, Debugger và bảo vệ Code–Test ( 26)
+
+    • Thành phần A & B: Toàn bộ 30/30 bài kiểm thử tự động PASS (vượt định mức  26 bài test), sẵn sàng cho kiểm tra đột biến (Mutation Check / Live Fault-Injection) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu [0,5], tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem VP-18, VP-19 tại Phụ lục E).
+
+  -
+E. Gamma, R. Helm, R. Johnson, và J. Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software. Reading, MA: Addison-Wesley, 1994.
+
+  -
+R. C. Martin, Clean Architecture: A Craftsman's Guide to Software Structure and Design. Boston, MA: Prentice Hall, 2017.
+
+  -
+R. C. Martin, Clean Code: A Handbook of Agile Software Craftsmanship. Upper Saddle River, NJ: Prentice Hall, 2008.
+
+  -
+M. Fowler, Refactoring: Improving the Design of Existing Code, 2nd ed. Boston, MA: Addison-Wesley, 2018.
+
+  -
+R. Nystrom, Game Programming Patterns. Genever Benning, 2014.
+
+  -
+E. Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software. Boston, MA: Addison-Wesley, 2003.
+
+  -
+G. Booch, J. Rumbaugh, và I. Jacobson, The Unified Modeling Language User Guide, 2nd ed. Boston, MA: Addison-Wesley, 2005.
+
+  -
+C. Larman, Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development, 3rd ed. Prentice Hall, 2004.
+
+  -
+G. J. Myers, C. Sandler, và T. Badgett, The Art of Software Testing, 3rd ed. Hoboken, NJ: Wiley, 2011.
+
+  -
+V. Khorikov, Unit Testing Principles, Practices, and Patterns. Shelter Island, NY: Manning Publications, 2020.
+
+  -
+Unity Technologies, Unity 6 (6000.6) Manual & Scripting API Reference. Truy cập tại: https://docs.unity3d.com/Manual/, 2025.
+
+  -
+Unity Technologies, Unity Test Framework (NUnit) Documentation. Truy cập tại: https://docs.unity3d.com/Packages/com.unity.test-framework@1.8/manual/, 2025.
+
+  -
+Unity Technologies, Universal Render Pipeline (URP) 2D Graphics Overview. Truy cập tại: https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6/manual/, 2025.
+
+  -
+ajsingh-321, Academic Adventure (v1), itch.io. Truy cập tại: https://ajsingh-321.itch.io/academic-adventure-v1.
+
+  -
+sliencreation, Path of Stress, itch.io. Truy cập tại: https://sliencreation.itch.io/path-of-stress.
+
+  -
+eeyron, Isko at Iska, itch.io. Truy cập tại: https://eeyron.itch.io/isko-at-iska.
+
+  -
+Nguyễn Thanh Cương và Nguyễn Việt Cường, Kho mã nguồn công khai HUST JUMP (2D Platformer), GitHub. Truy cập tại: https://github.com/Boneman23/HUSTJUMP_Platformer2D, 2026.
+
+================================================================================
+PHỤ LỤC A: TỪ ĐIỂN ĐẶC TẢ ĐẦY ĐỦ CÁC LỚP, GIAO DIỆN VÀ MÔ HÌNH
+================================================================================
+
+Phụ lục này đặc tả toàn bộ 28 kiểu (24 lớp/giao diện/enum thực thi trong Unity + 4 lớp miền thuần C# trong assembly HustJump.Core) dưới dạng bảng thiết kế phi mã nguồn, phục vụ tra cứu nhanh khi đối chiếu A ↔ B với mã nguồn trên IDE.
+
+ L2.75cm L2.05cm C0.85cm L3.95cm L4.4cm @
+
+[BẢNG: Từ điển đặc tả 28 kiểu dữ liệu, lớp, giao diện và mô hình miền trong HUST JUMP v1.0]
+
+Tên kiểu | Loại / Thư mục | PT | Phương thức & Sự kiện chính | Bất biến & Trách nhiệm miền
+
+IDamageable | Interface / Core/ | TV1 | TakeDamage(int), Heal(int) | Không chứa trạng thái. Hợp đồng chung cho đối tượng có thể nhận sát thương / hồi máu.
+
+ICollectible | Interface / Core/ | TV1 | Collect(PlayerCharacter) | Không chứa trạng thái. Hợp đồng chung cho mọi vật phẩm có thể thu thập.
+
+Health | Class (MonoBehaviour) / Core/ | TV1 | Heal(int), TakeDamage(int), ResetHealth(), SetHealth(int); Events: OnChanged, OnDied | 0 <= Current <= maxHealth (5). Thực thi IDamageable, đóng gói trạng thái máu và phát sự kiện Observer.
+
+PlatformerCharacter | Abstract Class / Character/ | TV1 | Awake(), OnEnable(), OnDisable(), HandleDied() [abstract] | RequireComponent: PhysicsController2D, Health. Lớp cơ sở trừu tượng cho mọi nhân vật (người chơi và kẻ địch tương lai).
+
+PhysicsController2D | Class (MonoBehaviour) / Character/ | TV1 | Move(float), Jump(), Teleport(Vector2); FixedUpdate() | freezeRotation = true; bán kính cảm biến 0,15. Bọc Rigidbody2D, xử lý vận tốc, kiểm tra chạm đất OverlapCircle và dịch chuyển sạch vận tốc.
+
+PlayerCharacter | Concrete Class / Character/ | TV1 | Update(), FixedUpdate(), HandleDied(), Respawn(Vector2), MoveTo(Vector2) | Chặn nhảy khi !IsGrounded. Đọc đầu vào bàn phím, cập nhật Animator, lật sprite, điều phối khi tử vong.
+
+Collectible | Abstract Class / Collectibles/ | TV1 | Reset(), OnTriggerEnter2D(Collider2D), Collect(PlayerCharacter) [abstract] | Collider2D.isTrigger = true. Thực thi ICollectible; định nghĩa khung Template Method bắt va chạm vật phẩm.
+
+GradeType (Gameplay) | Enum / Collectibles/ | TV1 | Giá trị: A, B, C, APlus, F | 5 giá trị điểm chữ. Phân loại vật phẩm điểm trong hệ thống gameplay Unity.
+
+GradeCollectible | Concrete Class / Collectibles/ | TV1 | Collect(PlayerCharacter) [override] | Hiệu ứng tùy chọn; tự hủy sau nhặt. Cộng/trừ điểm qua GameManager và điều chỉnh máu qua Health.
+
+Hazard | Abstract Class / Hazards/ | TV1 | OnTriggerEnter2D(Collider2D), ApplyHazard(IDamageable, Collider2D) [abstract] | damage mặc định = 1. Định nghĩa khung Template Method lọc đối tượng IDamageable.
+
+Trap | Concrete Class / Hazards/ | TV1 | ApplyHazard(IDamageable, Collider2D) [override] | Gọi TakeDamage(damage). Bẫy gai tĩnh gây sát thương trực tiếp khi nhân vật chạm vào.
+
+KillZone | Class (MonoBehaviour) / Hazards/ | TV1 | Reset(), OnTriggerEnter2D(Collider2D) | Collider2D.isTrigger = true. Vùng vực sâu: báo GameManager trừ 1 HP và dịch về Checkpoint nếu còn sống.
+
+Checkpoint | Class (MonoBehaviour) / Environment/ | TV2 | Reset(), OnTriggerEnter2D(Collider2D) | Collider2D.isTrigger = true. Cờ trung gian ghi nhớ tọa độ hồi sinh hiện hành trong GameManager.
+
+LevelGoal | Class (MonoBehaviour) / Environment/ | TV2 | Awake(), Reset(), OnTriggerEnter2D(Collider2D), OpenThenComplete() | triggered chặn kích hoạt kép; trễ 0,8 s. Cổng đích đổi sprite mở, chạy coroutine trễ rồi báo hoàn thành màn.
+
+MovingPlatform | Class (MonoBehaviour) / Environment/ | TV2 | Start(), Update(), OnTriggerEnter2D(), OnTriggerExit2D(), OnDrawGizmosSelected() | offset (0,12), speed 0,5. Dao động tuần hoàn PingPong + Lerp; gắn/tách SetParent chở nhân vật.
+
+CameraFollow | Class (MonoBehaviour) / Gốc Scripts/ | TV2 | Start(), LateUpdate() | smoothTime in [0,1]; useBounds tùy chọn. Bám mượt nhân vật bằng giảm chấn bậc hai SmoothDamp.
+
+ParallaxBackground | Class (MonoBehaviour) / Gốc Scripts/ | TV2 | Start(), CreateSideCopy(), LateUpdate() | Tạo 2 bản sao trái/phải vô tận. Cuộn nền đa lớp tạo chiều sâu theo vị trí camera.
+
+GameManager | Singleton (theo màn) / Management/ | TV2 | AddScore(int), SetCheckpoint(Vector2), OnPlayerFell(), OnPlayerDied(), CompleteLevel(); Event: OnScoreChanged | Duy nhất 1 bản / scene; khôi phục timeScale = 1. Điều phối trung tâm của từng màn chơi, xử lý lưu dở, thua và qua màn.
+
+LevelManager | Singleton (xuyên màn) / Management/ | TV2 | ContinueGame(), TryConsumeSavedRun(), SaveCurrentRun(), ClearSavedRun(), LoadLevel(), ReloadLevel(), CompleteCurrentLevel(), GoToMenu(), ResetProgress() | DontDestroyOnLoad; unlocked_levels >= 1. Quản lý danh sách scene, mở khóa tuần tự và lưu/khôi phục trạng thái qua PlayerPrefs.
+
+MainMenuController | Class (MonoBehaviour) / Management/ | TV2 | Start(), StartGame(), ContinueGame(), LoadLevel(int), OpenLevelSelect(), CloseLevelSelect(), QuitGame() | Ẩn panel chọn màn mặc định; khóa nút Tiếp tục nếu chưa có tiến độ. Cầu nối an toàn giữa UI Menu và singleton LevelManager.
+
+HUD | Observer Class / UI/ | TV2 | Start(), OnDestroy(), UpdateScore(int), UpdateHealth(int,int) | Hủy đăng ký event trong OnDestroy. Hiển thị điểm và máu theo sự kiện, không chứa luật chơi.
+
+PauseMenu | Class (MonoBehaviour) / UI/ | TV2 | Start(), Update(), Pause(), Resume(), RestartLevel(), ToMainMenu() | Trả timeScale = 1 trước khi đổi scene. Xử lý tạm dừng bằng phím Esc và nút giao diện.
+
+LevelSelectUI | Class (MonoBehaviour) / UI/ | TV2 | OnEnable(), Build() | Xóa nút cũ trước khi dựng lại. Sinh 3 thẻ màn pixel-art động, hiển thị ổ khóa theo tiến độ mở khóa.
+
+GameOverUI | Class (MonoBehaviour) / UI/ | TV2 | Restart(), ToMenu() | Trả timeScale = 1 trước khi nạp scene. Xử lý nút Chơi lại và Về Menu trên bảng Game Over.
+
+GradeEffect (Pure) | Static Class / GameLogic/ | TV1 | Of(GradeType) trả cặp (score, health) | 0 phụ thuộc UnityEngine. Bảng luật tác động thuần C# của 5 loại vật phẩm điểm A/A+/B/C/F.
+
+HealthModel (Pure) | Domain Class / GameLogic/ | TV1 | TakeDamage(int), Heal(int), Apply(int); Events: OnChanged, OnDied | 0 <= Current <= Max; chặn đầu vào âm. Mô hình máu thuần C# phục vụ kiểm thử đơn vị tách Engine.
+
+ScoreModel (Pure) | Domain Class / GameLogic/ | TV1 | Add(int); Event: OnScoreChanged | Score tích lũy cộng/trừ. Mô hình điểm số thuần C# phục vụ kiểm thử đơn vị tách Engine.
+
+LevelProgress (Pure) | Domain Class / GameLogic/ | TV1 | IsUnlocked(int), Complete(int) | 1 <= Unlocked <= Count. Mô hình mở khóa màn tuần tự thuần C# không cần PlayerPrefs.
+
+— 1. Thống kê kích thước 24 tệp mã nguồn C# trong dự án —
+
+[BẢNG: Thống kê số dòng mã nguồn theo từng tệp C# (tổng cộng 1.418 dòng)]
+
+ L5.85cm C1.35cm L5.85cm C1.35cm @
+
+Đường dẫn tệp (.cs) | Số dòng | Đường dẫn tệp (.cs) | Số dòng
+
+CameraFollow.cs | 48 | Hazards/Hazard.cs | 19
+
+Character/PhysicsController2D.cs | 63 | Hazards/KillZone.cs | 21
+
+Character/PlatformerCharacter.cs | 28 | Hazards/Trap.cs | 12
+
+Character/PlayerCharacter.cs | 56 | Management/GameManager.cs | 76
+
+Collectibles/Collectible.cs | 24 | Management/LevelManager.cs | 152
+
+Collectibles/GradeCollectible.cs | 40 | Management/MainMenuController.cs | 67
+
+Core/Health.cs | 43 | ParallaxBackground.cs | 69
+
+Core/Interfaces.cs | 16 | Test/GameCoreTests.cs | 245
+
+Environment/Checkpoint.cs | 21 | UI/GameOverUI.cs | 24
+
+Environment/LevelGoal.cs | 50 | UI/HUD.cs | 46
+
+Environment/MovingPlatform.cs | 49 | UI/LevelSelectUI.cs | 77
+
+GameLogic/GameCore.cs | 110 | UI/PauseMenu.cs | 62
+
+Tổng số (24 tệp C#): | 1418
+
+================================================================================
+PHỤ LỤC B: MA TRẬN ĐẦY ĐỦ 220 KỊCH BẢN KIỂM THỬ (22 CHỨC NĂNG  10 CA)
+================================================================================
+
+Phụ lục này trình bày toàn bộ 220 kịch bản kiểm thử được sinh có hệ thống từ cây phân rã chức năng WBS (Hình ), đảm bảo mỗi chức năng cấp 3 có đủ 10 kịch bản phủ 04 kỹ thuật: EP (Lớp tương đương), BVA (Giá trị biên), State (Chuyển trạng thái) và Exception (Ngoại lệ / An toàn). Theo nguyên tắc kiểm thử chéo, TV2 kiểm tra phần chức năng do TV1 cài đặt và ngược lại.
+
+— 1. F1.1.1 — Menu chính (MainMenu) (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.1.1 (Menu chính (MainMenu))]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.1.1-01 | EP | Khởi động ứng dụng từ bản build Windows | Hiển thị đầy đủ nền HUST, nút Start Game, Tiếp tục, Chọn màn, Thoát. | TV1
+
+F1.1.1-02 | EP | Nhấn nút Start Game khi lần đầu mở game | Nạp scene GiaiTich1, điểm = 0, máu = 5/5. | TV1
+
+F1.1.1-03 | EP | Nhấn nút Mở bảng Chọn màn | Hiển thị panel LevelSelectUI gồm 3 thẻ pixel-art. | TV1
+
+F1.1.1-04 | BVA | Chưa có tiến độ (unlocked=1, has_saved=0) | Nút Tiếp tục bị vô hiệu hóa (interactable = false). | TV1
+
+F1.1.1-05 | BVA | Đã mở khóa màn 2 (unlocked=2, has_saved=0) | Nút Tiếp tục bật sáng; nhấn vào mở màn GiaiTich2. | TV1
+
+F1.1.1-06 | BVA | Đang có bản lưu chơi dở (has_saved=1) | Nút Tiếp tục ưu tiên khôi phục đúng màn/điểm/máu/vị trí dở. | TV1
+
+F1.1.1-07 | State | Từ màn 1 bấm Pause -> Về Menu -> nhấn Start Game | Xóa bản lưu dở cũ, nạp mới màn 1 với HP đầy 5/5. | TV1
+
+F1.1.1-08 | State | Mở rồi đóng bảng Chọn màn 5 lần liên tiếp | Không nhân đôi nút thẻ màn, không lỗi hiển thị chồng lớp. | TV1
+
+F1.1.1-09 | Exception | Thiếu tham chiếu continueButton trên Inspector | Không ném NullReferenceException; các nút khác hoạt động bình thường. | TV1
+
+F1.1.1-10 | Exception | LevelManager.Instance bị null khi thử scene lẻ | Nút bấm kiểm tra an toàn Instance != null, không văng lỗi runtime. | TV1
+
+— 2. F1.1.2 — Mở khóa và chọn màn (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.1.2 (Mở khóa và chọn màn)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.1.2-01 | EP | unlocked_levels = 1, mở bảng Chọn màn | Màn 1 mở khóa; màn 2 và 3 hiện biểu tượng ổ khóa, không nhấn được. | TV1
+
+F1.1.2-02 | EP | unlocked_levels = 2, nhấn thẻ màn 2 | Nạp thành công scene GiaiTich2. | TV1
+
+F1.1.2-03 | EP | unlocked_levels = 3, mở bảng Chọn màn | Cả 3 thẻ màn Giải Tích 1, 2, 3 đều mở khóa và chọn được. | TV1
+
+F1.1.2-04 | BVA | Gọi LoadLevel(-1) ngoài biên dưới | Hệ thống bỏ qua yêu cầu, không gây lỗi chỉ số mảng. | TV1
+
+F1.1.2-05 | BVA | Gọi LoadLevel(3) ngoài biên trên (LevelCount=3) | Hệ thống chặn an toàn, không nạp scene không tồn tại. | TV1
+
+F1.1.2-06 | BVA | unlocked_levels = 1, cố gọi LoadLevel(2) | Bị hàm IsUnlocked(2) chặn đứng, không chuyển màn 3. | TV1
+
+F1.1.2-07 | State | Hoàn thành màn 1 lần đầu -> quay về Menu | Thẻ màn 2 tự động gỡ ổ khóa ngay khi bật OnEnable. | TV1
+
+F1.1.2-08 | State | Chơi lại màn 1 khi đã mở màn 3 | Chỉ số unlocked_levels giữ nguyên bằng 3, không bị lùi hoặc tràn. | TV1
+
+F1.1.2-09 | Exception | Mảng levelScenes rỗng trên Inspector | ContinueGame() thoát sớm an toàn, không lỗi truy cập phần tử. | TV1
+
+F1.1.2-10 | Exception | Thiếu LockIcon con trong prefab nút chọn màn | LevelSelectUI vẫn hiển thị nhãn kèm chữ '(Khoá)', không văng lỗi. | TV1
+
+— 3. F1.1.3 — HUD điểm và máu (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.1.3 (HUD điểm và máu)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.1.3-01 | EP | Vừa vào màn mới (không có bản lưu dở) | HUD hiển thị chính xác 'Điểm: 0' và 'Máu: 5/5'. | TV1
+
+F1.1.3-02 | EP | Nhặt vật phẩm C (+2 điểm) | HUD cập nhật tức thì 'Điểm: 2', máu giữ nguyên 'Máu: 5/5'. | TV1
+
+F1.1.3-03 | EP | Nhặt vật phẩm A khi đang 3/5 máu | HUD cập nhật đồng thời điểm (+10) và 'Máu: 4/5'. | TV1
+
+F1.1.3-04 | BVA | Máu giảm từ 1 xuống 0 | HUD hiển thị 'Máu: 0/5' đúng thời điểm bật bảng Game Over. | TV1
+
+F1.1.3-05 | BVA | Nhặt A+ khi đang ở 4/5 máu | HUD kẹp hiển thị ở 'Máu: 5/5', không hiện '6/5'. | TV1
+
+F1.1.3-06 | BVA | Điểm giảm xuống số âm sau khi nhặt F ở 0đ | HUD hiển thị đúng 'Điểm: -10', không cắt chữ. | TV1
+
+F1.1.3-07 | State | Khôi phục từ bản lưu dở (điểm 15, máu 3) | HUD đồng bộ ngay 'Điểm: 15' và 'Máu: 3/5' khi Start. | TV1
+
+F1.1.3-08 | State | Chuyển từ màn 1 sang màn 2 | Hủy đăng ký sự kiện cũ trong OnDestroy, không cộng dồn listener. | TV1
+
+F1.1.3-09 | Exception | Quên gán scoreText hoặc healthText trên Canvas | Kiểm tra != null chặn lỗi, phần HUD còn lại vẫn chạy. | TV1
+
+F1.1.3-10 | Exception | Không tìm thấy PlayerCharacter trong scene test | HUD bỏ qua đăng ký máu an toàn, không phát sinh NullReference. | TV1
+
+— 4. F1.1.4 — Game Over và Pause Menu (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.1.4 (Game Over và Pause Menu)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.1.4-01 | EP | Đang chơi nhấn phím Esc lần 1 | Hiện bảng Pause, dừng chuyển động (timeScale = 0). | TV1
+
+F1.1.4-02 | EP | Đang Pause nhấn phím Esc lần 2 hoặc nút Tiếp tục | Ẩn bảng Pause, tiếp tục mô phỏng (timeScale = 1). | TV1
+
+F1.1.4-03 | EP | Hết máu -> bảng Game Over -> nhấn Chơi lại | Trả timeScale = 1, nạp lại màn hiện tại, điểm 0, máu 5/5. | TV1
+
+F1.1.4-04 | BVA | Pause ở đúng thời điểm máu vừa chạm 0 | Không phá vỡ trạng thái Game Over; giữ sạch cờ lưu dở. | TV1
+
+F1.1.4-05 | BVA | Bấm Chơi lại 2 lần liên tiếp nhanh | Mỗi lần đều reset sạch vật phẩm, điểm và tọa độ nhân vật. | TV1
+
+F1.1.4-06 | BVA | Thoát Pause về Menu khi HP = 1 | Lưu bản dở thành công với saved_hp = 1 và đúng tọa độ hiện tại. | TV1
+
+F1.1.4-07 | State | Game Over -> nhấn Về Menu -> quay lại nhấn Tiếp tục | Đã xóa bản lưu dở khi chết nên Tiếp tục mở màn mới nhất đã mở. | TV1
+
+F1.1.4-08 | State | Từ Pause nhấn Chơi lại màn hiện tại | Xóa bản lưu dở, timeScale = 1, bắt đầu lại từ đầu màn. | TV1
+
+F1.1.4-09 | Exception | Chưa gán pausePanel trên Inspector | Bấm Esc không gây NullReference, chỉ đảo trạng thái nội bộ. | TV1
+
+F1.1.4-10 | Exception | Chưa gán gameOverPanel trên GameManager | Tự động gọi ReloadLevel() dự phòng để tránh game bị kẹt. | TV1
+
+— 5. F1.2.1 — Chạy trái / phải (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.2.1 (Chạy trái / phải)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.2.1-01 | EP | Giữ phím D hoặc mũi tên phải | Nhân vật di chuyển mượt sang phải với tốc độ = 7, mặt hướng phải. | TV2
+
+F1.2.1-02 | EP | Giữ phím A hoặc mũi tên trái | Nhân vật di chuyển mượt sang trái với tốc độ = 7, lật sprite flipX = true. | TV2
+
+F1.2.1-03 | EP | Thả cả hai phím ngang | Vận tốc ngang về 0 ngay, không bị trượt quán tính dài. | TV2
+
+F1.2.1-04 | BVA | Nhấn đồng thời phím A và D | GetAxisRaw trả về 0, nhân vật đứng yên cân bằng. | TV2
+
+F1.2.1-05 | BVA | Đổi hướng liên tục trái-phải trong 1 giây | Sprite lật hướng chính xác, vận tốc không bị kẹt ở một bên. | TV2
+
+F1.2.1-06 | BVA | Di chuyển khi đang nhảy trên không | Cho phép điều chỉnh hướng rơi ngang bình thường. | TV2
+
+F1.2.1-07 | State | Từ Idle nhấn giữ D | Chuyển sang trạng thái vận tốc > 0 và kích hoạt Animator Run. | TV2
+
+F1.2.1-08 | State | Đang Pause (timeScale = 0) giữ phím D | FixedUpdate không tịnh tiến nhân vật. | TV2
+
+F1.2.1-09 | Exception | Không có SpriteRenderer con | Kiểm tra sprite != null ngăn lỗi khi lật mặt. | TV2
+
+F1.2.1-10 | Exception | Rigidbody2D chưa khóa xoay | Awake() tự ép rb.freezeRotation = true chống nhân vật bị lăn. | TV2
+
+— 6. F1.2.2 — Nhảy khi chạm đất (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.2.2 (Nhảy khi chạm đất)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.2.2-01 | EP | Đứng trên nền tĩnh nhấn Space | Nhân vật bật nhảy lên với vận tốc dọc jumpForce = 17. | TV2
+
+F1.2.2-02 | EP | Nhảy kết hợp giữ phím D | Nhân vật nhảy theo quỹ đạo parabol sang phải mượt mà. | TV2
+
+F1.2.2-03 | EP | Chạm đất sau cú nhảy và nhấn Space lần mới | Nhảy lại được bình thường ngay khi IsGrounded = true. | TV2
+
+F1.2.2-04 | BVA | Đứng sát mép nền (bán kính quét 0,15) | Vẫn nhận diện chạm đất và nhảy lên khỏi mép được. | TV2
+
+F1.2.2-05 | BVA | Nhảy lên rồi nhấn Space liên tục trên không | Bị chặn hoàn toàn (không nhảy kép ngoài thiết kế). | TV2
+
+F1.2.2-06 | BVA | Khoảng cách tới nền trên khoảng 4 đơn vị | Độ cao nhảy h_max  4,91 đủ vượt lên nền tầng trên. | TV2
+
+F1.2.2-07 | State | Đang đứng trên nền di chuyển dọc đi lên nhấn Space | Nhân vật nhảy bật rời khỏi nền, không bị dính cứng. | TV2
+
+F1.2.2-08 | State | Rơi tự do khỏi mép nền nhấn Space | Không cho phép nhảy khi đã rời khỏi mặt đất. | TV2
+
+F1.2.2-09 | Exception | Quên gán Transform groundCheck | IsGrounded trả về false an toàn, không ném NullReference. | TV2
+
+F1.2.2-10 | Exception | Chọn sai groundLayer (không khớp layer nền) | Vùng kiểm tra không kích hoạt, giúp dễ phát hiện qua Gizmos vàng. | TV2
+
+— 7. F1.2.3 — Hoạt ảnh 4 trạng thái (Animator) (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.2.3 (Hoạt ảnh 4 trạng thái (Animator))]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.2.3-01 | EP | Đứng yên trên mặt đất | Phát hoạt ảnh Idle lặp đều (Speed = 0, Grounded = true). | TV2
+
+F1.2.3-02 | EP | Chạy sang phải hoặc trái | Phát hoạt ảnh Run (Speed = 1, Grounded = true). | TV2
+
+F1.2.3-03 | EP | Bắt đầu bật nhảy lên cao | Phát hoạt ảnh Jump (!Grounded, VerticalVelocity > 0). | TV2
+
+F1.2.3-04 | BVA | Vận tốc ngang sát ngưỡng Speed = 0,1 | Chuyển trạng thái dứt khoát giữa Idle và Run, không nhấp nháy. | TV2
+
+F1.2.3-05 | BVA | Rời đất theo phương rơi thẳng (Vy < 0) | Không kích hoạt sai hoạt ảnh Jump hướng lên. | TV2
+
+F1.2.3-06 | BVA | Thời điểm vừa chạm nền (Grounded false -> true) | Chuyển qua clip Land trước khi về Idle hoặc Run. | TV2
+
+F1.2.3-07 | State | Hoàn tất clip Land khi đang giữ phím D | Chuyển mượt thẳng về trạng thái Run. | TV2
+
+F1.2.3-08 | State | Hoàn tất clip Land khi thả phím | Chuyển mượt về trạng thái Idle. | TV2
+
+F1.2.3-09 | Exception | Gỡ component Animator khỏi đối tượng nhân vật | Kiểm tra animator != null bỏ qua cập nhật an toàn. | TV2
+
+F1.2.3-10 | Exception | Chuyển màn khi đang ở trạng thái Jump | Màn mới khởi tạo nhân vật sạch về trạng thái Idle. | TV2
+
+— 8. F1.2.4 — Hồi sinh về Checkpoint (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.2.4 (Hồi sinh về Checkpoint)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.2.4-01 | EP | Rơi hố khi chưa chạm cờ nào | Dịch chuyển nhân vật về đúng vị trí xuất phát ban đầu. | TV2
+
+F1.2.4-02 | EP | Đã chạm cờ trung gian rồi rơi hố | Dịch chuyển về đúng tọa độ cờ Checkpoint mới nhất. | TV2
+
+F1.2.4-03 | EP | Hồi sinh khi đang còn 3 HP | Giữ nguyên 2 HP sau khi trừ 1 HP rơi hố (không reset đầy 5 HP). | TV2
+
+F1.2.4-04 | BVA | Hồi sinh khi còn 2 HP -> rơi hố còn 1 HP | Vẫn hồi sinh bình thường về Checkpoint với 1 HP. | TV2
+
+F1.2.4-05 | BVA | Hồi sinh khi còn 1 HP -> rơi hố còn 0 HP | Không hồi sinh nữa, chuyển thẳng sang màn hình Game Over. | TV2
+
+F1.2.4-06 | BVA | Vận tốc rơi lớn trước khi chạm KillZone | Teleport xóa linearVelocity về (0,0), không xuyên nền sau hồi sinh. | TV2
+
+F1.2.4-07 | State | Gọi Respawn(pos) khi bắt đầu màn mới | Vừa đặt lại vị trí vừa nạp đầy HP = 5. | TV2
+
+F1.2.4-08 | State | Rơi hố 2 lần liên tiếp cùng một khu vực | Cả hai lần đều trừ 1 HP và đưa đúng về vị trí cờ. | TV2
+
+F1.2.4-09 | Exception | Chưa có checkpoint tùy chỉnh trong màn | GameManager mặc định gán tọa độ Start của Player làm Checkpoint. | TV2
+
+F1.2.4-10 | Exception | Dịch chuyển khi đang làm con của MovingPlatform | Kiểm tra tách quan hệ cha-con sạch trước khi tiếp tục chơi. | TV2
+
+— 9. F1.3.1 — Bất biến máu 0–5 (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.3.1 (Bất biến máu 0–5)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.3.1-01 | EP | Khởi tạo nhân vật / HealthModel(5) | Current = 5, Max = 5, IsDead = false. | TV2
+
+F1.3.1-02 | EP | Đọc thuộc tính Current từ bên ngoài | Chỉ cho phép đọc (private set), không gán trực tiếp. | TV2
+
+F1.3.1-03 | EP | Gọi SetHealth(3) khi khôi phục bản lưu dở | Current = 3, phát sự kiện OnChanged(3, 5). | TV2
+
+F1.3.1-04 | BVA | Truyền maxHealth <= 0 cho HealthModel | Tự động kẹp Max tối thiểu bằng 1 để giữ bất biến. | TV2
+
+F1.3.1-05 | BVA | Trừ sát thương lớn hơn máu hiện tại (10 > 5) | Current kẹp tại 0, không bao giờ âm; IsDead = true. | TV2
+
+F1.3.1-06 | BVA | Hồi máu vượt quá trần (4 + 10) | Current kẹp tại 5, không bao giờ vượt Max. | TV2
+
+F1.3.1-07 | State | Nhận sát thương khi Current đã bằng 0 | Current vẫn giữ 0, không phát thêm thay đổi sai. | TV2
+
+F1.3.1-08 | State | Hồi máu khi Current đã bằng 5 | Current vẫn giữ 5, không phát sự kiện OnChanged dư thừa. | TV2
+
+F1.3.1-09 | Exception | Gọi TakeDamage(-3) với giá trị âm | Bỏ qua an toàn, máu không bị tăng ngược. | TV2
+
+F1.3.1-10 | Exception | Gọi Heal(-2) với giá trị âm | Bỏ qua an toàn, máu không bị giảm ngược. | TV2
+
+— 10. F1.3.2 — Nhận sát thương và hồi máu (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.3.2 (Nhận sát thương và hồi máu)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.3.2-01 | EP | Đang 5 HP, chạm gai (-1) | Máu giảm còn 4, HUD cập nhật 'Máu: 4/5'. | TV2
+
+F1.3.2-02 | EP | Đang 3 HP, nhặt vật phẩm A (+1) | Máu tăng lên 4, HUD cập nhật 'Máu: 4/5'. | TV2
+
+F1.3.2-03 | EP | Đang 2 HP, nhặt vật phẩm A+ (+2) | Máu tăng lên 4, điểm tăng +20. | TV2
+
+F1.3.2-04 | BVA | Đang 1 HP, chạm gai (-1) | HP về 0, sự kiện OnDied phát đúng một lần, bật Game Over. | TV2
+
+F1.3.2-05 | BVA | Đang 5 HP, nhặt vật phẩm A (+1) | HP giữ nguyên 5, vẫn được cộng đủ +10 điểm. | TV2
+
+F1.3.2-06 | BVA | Gọi Heal(0) hoặc TakeDamage(0) | Không thay đổi trạng thái và không phát sự kiện thừa. | TV2
+
+F1.3.2-07 | State | Áp dụng HealthModel.Apply(+2) từ 2 HP | Tăng lên 4 HP và phát OnChanged(4, 5). | TV2
+
+F1.3.2-08 | State | Áp dụng HealthModel.Apply(-1) từ 5 HP | Giảm xuống 4 HP và phát OnChanged(4, 5). | TV2
+
+F1.3.2-09 | Exception | Kiểm chứng hủy đăng ký OnChanged ở OnDestroy | Không phát sinh ngoại lệ khi đối tượng HUD đã bị hủy. | TV2
+
+F1.3.2-10 | Exception | Tương tác qua giao diện IDamageable | Trap không cần biết lớp cụ thể Health vẫn trừ máu đúng. | TV2
+
+— 11. F1.3.3 — Vật phẩm C, B, A, A+ (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.3.3 (Vật phẩm C, B, A, A+)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.3.3-01 | EP | Nhặt vật phẩm C (Xu) | Điểm +2, máu không đổi, GameObject biến mất. | TV2
+
+F1.3.3-02 | EP | Nhặt vật phẩm B (4 Xu) | Điểm +5, máu không đổi, GameObject biến mất. | TV2
+
+F1.3.3-03 | EP | Nhặt vật phẩm A (Ký hiệu Sigma) | Điểm +10, hồi +1 máu, GameObject biến mất. | TV2
+
+F1.3.3-04 | BVA | Nhặt vật phẩm A+ (Sách) ở mức 4/5 HP | Điểm +20, máu kẹp ở 5/5 (không lên 6/5). | TV2
+
+F1.3.3-05 | BVA | Nhặt toàn bộ vật phẩm ở GiaiTich1 | Đạt chính xác tổng điểm tối đa 39 điểm. | TV2
+
+F1.3.3-06 | BVA | Nhặt toàn bộ vật phẩm ở GiaiTich2 / GiaiTich3 | Đạt chính xác 49 điểm (màn 2) và 77 điểm (màn 3). | TV2
+
+F1.3.3-07 | State | Kiểm tra GradeEffect.Of cho đủ 4 loại dương | Khớp tuyệt đối (2,0), (5,0), (10,1), (20,2). | TV2
+
+F1.3.3-08 | State | Chạm vật phẩm sau khi đã hủy | Không bị cộng điểm kép hai lần. | TV2
+
+F1.3.3-09 | Exception | Quên gán hiệu ứng collectEffect | Bỏ qua Instantiate an toàn, vẫn cộng điểm và hủy vật phẩm. | TV2
+
+F1.3.3-10 | Exception | Đối tượng không phải Player chạm trigger vật phẩm | GetComponentInParent trả null, không thu thập. | TV2
+
+— 12. F1.3.4 — Vật phẩm F (trừ điểm và máu) (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.3.4 (Vật phẩm F (trừ điểm và máu))]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.3.4-01 | EP | Điểm = 20, HP = 5, nhặt vật phẩm F | Điểm giảm còn 10, HP giảm còn 4, vật phẩm tự hủy. | TV2
+
+F1.3.4-02 | EP | Kiểm tra GradeEffect.Of(GradeType.F) | Trả về chính xác cặp giá trị (-10, -1). | TV2
+
+F1.3.4-03 | EP | Xác nhận F là loại duy nhất có điểm âm | GradeEffect.Of(F).score < 0; các loại C/B/A/A+ đều >= 0. | TV2
+
+F1.3.4-04 | BVA | Điểm = 0, nhặt F (-10) | Điểm = -10 (theo ScoreModel hiện tại, đã ghi nhận Bug Log chốt luật). | TV2
+
+F1.3.4-05 | BVA | HP = 1, nhặt F (-1) | HP giảm về 0, kích hoạt luồng hết máu và Game Over. | TV2
+
+F1.3.4-06 | BVA | HP = 5, nhặt F (-1) | HP giảm còn 4 và điểm giảm 10 đồng thời. | TV2
+
+F1.3.4-07 | State | Nhặt A (+10, +1) rồi nhặt F (-10, -1) | Tổng điểm trở về 0 và máu giữ nguyên trạng thái ban đầu. | TV2
+
+F1.3.4-08 | State | Kiểm tra ScoreModel.Add(-10) sau Add(10) | Sự kiện OnScoreChanged phát giá trị mới bằng 0. | TV2
+
+F1.3.4-09 | Exception | Chưa bố trí Prefab F trong 3 màn v1.0 | Xác nhận rõ trong tài liệu: đã cài sẵn mã nguồn, sẽ đặt vào màn ở v2.0. | TV2
+
+F1.3.4-10 | Exception | Kiểm tra tham chiếu healthDelta âm trong GradeCollectible | Nhánh else if gọi TakeDamage(-healthDelta) xử lý đúng dấu. | TV2
+
+— 13. F1.3.5 — Bẫy gai và vùng vực sâu (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.3.5 (Bẫy gai và vùng vực sâu)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.3.5-01 | EP | Chạm bẫy gai tĩnh (Trap) khi HP = 5 | HP giảm còn 4, nhân vật không bị dịch chuyển. | TV2
+
+F1.3.5-02 | EP | Rơi vào vùng vực (KillZone) khi HP = 4 | HP giảm còn 3 và dịch về Checkpoint gần nhất. | TV2
+
+F1.3.5-03 | EP | Kiểm tra kế thừa Trap : Hazard | Ghi đè đúng ApplyHazard(IDamageable, Collider2D). | TV2
+
+F1.3.5-04 | BVA | HP = 1, chạm bẫy gai | HP giảm về 0, kích hoạt bảng Game Over ngay lập tức. | TV2
+
+F1.3.5-05 | BVA | HP = 1, rơi vào KillZone | HP giảm về 0, GameManager gọi OnPlayerDied thay vì hồi sinh. | TV2
+
+F1.3.5-06 | BVA | Cấu hình damage = 1 mặc định trên Hazard | Mỗi lần kích hoạt trừ chính xác 1 đơn vị máu. | TV2
+
+F1.3.5-07 | State | Collider của KillZone ở trạng thái Is Trigger | Hàm Reset() tự bật isTrigger = true khi gắn script. | TV2
+
+F1.3.5-08 | State | Nhân vật vừa hồi sinh khỏi KillZone | Vận tốc về 0, không rơi tiếp ngay trong khung hình đầu. | TV2
+
+F1.3.5-09 | Exception | Vật thể không thực thi IDamageable chạm gai | Kiểm tra target != null bỏ qua an toàn. | TV2
+
+F1.3.5-10 | Exception | Người chơi chạm cạnh bên vùng KillZone dưới đáy | Vẫn kích hoạt OnTriggerEnter2D và hồi sinh đúng vị trí cờ. | TV2
+
+— 14. F1.4.1 — Nền di chuyển dọc (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.4.1 (Nền di chuyển dọc)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.4.1-01 | EP | Quan sát nền khi mới vào màn | Di chuyển tuần hoàn mượt giữa pointA và pointB = pointA + offset. | TV1
+
+F1.4.1-02 | EP | Nhân vật nhảy lên đứng yên trên nền | Được gắn làm con (SetParent) và trôi đồng bộ theo nền. | TV1
+
+F1.4.1-03 | EP | Nhân vật nhảy hoặc bước rời khỏi nền | Được tách khỏi nền (SetParent(null)) và rơi tự nhiên. | TV1
+
+F1.4.1-04 | BVA | Thời điểm tham số t đạt 0 hoặc 1 | Đổi chiều êm tại hai biên A và B nhờ hàm Mathf.PingPong. | TV1
+
+F1.4.1-05 | BVA | Tốc độ speed = 0,5, độ dịch (0, 12) | Hoàn thành 1 chu kỳ đi lên hết 2 giây, không xuyên sàn. | TV1
+
+F1.4.1-06 | BVA | Đứng sát mép nền di chuyển khi đảo chiều | Không bị giật vị trí hoặc lọt xuống dưới mặt nền. | TV1
+
+F1.4.1-07 | State | Nền di chuyển khi game đang Pause (timeScale = 0) | Time.time dừng nên nền đứng yên chính xác. | TV1
+
+F1.4.1-08 | State | Vào lại màn chơi sau Game Over | Nền khởi tạo lại đúng gốc pointA từ Start(). | TV1
+
+F1.4.1-09 | Exception | Chọn nền trong Scene View | OnDrawGizmosSelected vẽ đúng đường cyan và khối đích B. | TV1
+
+F1.4.1-10 | Exception | Collider trigger phía trên chỉ nhận Player | Vật thể khác không bị gắn nhầm làm con của nền. | TV1
+
+— 15. F1.4.2 — Cờ Checkpoint (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.4.2 (Cờ Checkpoint)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.4.2-01 | EP | Chạm cờ Checkpoint giữa màn | GameManager lưu tọa độ transform.position của cờ. | TV1
+
+F1.4.2-02 | EP | Cờ tự bật thuộc tính Is Trigger | Hàm Reset() tự gán col.isTrigger = true. | TV1
+
+F1.4.2-03 | EP | Rơi hố sau khi đi qua cờ | Hồi sinh chính xác tại vị trí cờ vừa chạm. | TV1
+
+F1.4.2-04 | BVA | Màn chơi có 2 cờ liên tiếp (C1 -> C2) | Chạm C2 ghi đè C1; khi rơi hố hồi sinh tại C2. | TV1
+
+F1.4.2-05 | BVA | Quay lại chạm lại cờ đã kích hoạt | Cập nhật tọa độ an toàn, không lỗi, không trừ máu. | TV1
+
+F1.4.2-06 | BVA | Nhảy lướt sát đỉnh vùng trigger cờ | Vẫn ghi nhận Checkpoint ngay khi chạm biên collider. | TV1
+
+F1.4.2-07 | State | Thoát về Menu sau khi chạm cờ -> Tiếp tục | Khôi phục đúng vị trí bản lưu dở và cập nhật checkpoint. | TV1
+
+F1.4.2-08 | State | Chơi lại màn từ đầu (ReloadLevel) | Điểm hồi sinh đặt lại về vị trí xuất phát đầu màn. | TV1
+
+F1.4.2-09 | Exception | Vật thể không phải Player đi qua cờ | Bỏ qua an toàn, không thay đổi tọa độ hồi sinh. | TV1
+
+F1.4.2-10 | Exception | Chưa đặt cờ trong một màn thử nghiệm | Vẫn dùng được vị trí xuất phát mặc định của nhân vật. | TV1
+
+— 16. F1.4.3 — Cổng đích qua màn (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.4.3 (Cổng đích qua màn)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.4.3-01 | EP | Nhân vật chạm cổng đóng cuối màn 1 | Đổi sprite sang cổng mở, chờ 0,8 s rồi chuyển sang màn 2. | TV1
+
+F1.4.3-02 | EP | Hoàn thành màn 2 | Mở khóa màn 3 (unlocked_levels = 3) và nạp GiaiTich3. | TV1
+
+F1.4.3-03 | EP | Hoàn thành màn 3 (màn cuối) | Quay về scene MainMenu an toàn, không tràn chỉ số. | TV1
+
+F1.4.3-04 | BVA | Chạm cổng liên tiếp trong khoảng trễ 0,8 s | Cờ triggered = true chặn gọi coroutine lần hai. | TV1
+
+F1.4.3-05 | BVA | Delay cấu hình = 0,8 giây | Đủ thời gian nhìn thấy hình cổng mở trước khi đổi scene. | TV1
+
+F1.4.3-06 | BVA | Đi qua màn cuối khi unlocked = 3 | Giá trị unlocked_levels vẫn giữ ở 3, không thành 4. | TV1
+
+F1.4.3-07 | State | Qua màn khi đang có bản lưu chơi dở cũ | Hàm CompleteCurrentLevel() tự gọi ClearSavedRun(). | TV1
+
+F1.4.3-08 | State | Kiểm tra spriteRenderer đổi hình | Khớp giữa chi_tiet_congdong.png và chi_tiet_congmo.png. | TV1
+
+F1.4.3-09 | Exception | Quên gán hiệu ứng openEffect tùy chọn | Bỏ qua Instantiate an toàn, vẫn mở cổng và chuyển màn. | TV1
+
+F1.4.3-10 | Exception | Quên gán openSprite | Vẫn chờ delay rồi qua màn bình thường, không lỗi null. | TV1
+
+— 17. F1.4.4 — Nạp màn (LevelManager) (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.4.4 (Nạp màn (LevelManager))]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.4.4-01 | EP | Khởi tạo LevelManager ở MainMenu | Đặt Instance = this và đánh dấu DontDestroyOnLoad. | TV1
+
+F1.4.4-02 | EP | Chuyển từ Menu sang màn 1 rồi màn 2 | LevelManager vẫn tồn tại duy nhất xuyên suốt các scene. | TV1
+
+F1.4.4-03 | EP | Gọi ReloadLevel() khi đang ở màn 2 | Nạp lại đúng scene GiaiTich2 và xóa bản lưu dở. | TV1
+
+F1.4.4-04 | BVA | Tạo bản sao LevelManager thứ 2 khi quay về Menu | Awake() tự hủy bản sao mới, chỉ giữ duy nhất 1 Instance. | TV1
+
+F1.4.4-05 | BVA | Gọi DisplayName(0..2) | Trả về đúng tên môn học tương ứng trong displayNames. | TV1
+
+F1.4.4-06 | BVA | Gọi DisplayName(99) ngoài phạm vi | Trả về chuỗi rỗng an toàn, không văng IndexOutOfRange. | TV1
+
+F1.4.4-07 | State | Hoàn thành màn -> CurrentIndex tăng đúng 1 | Đồng bộ hoàn toàn với tên scene đang nạp. | TV1
+
+F1.4.4-08 | State | Gọi GoToMenu() khi nhân vật còn sống | Tự động lưu 5 trường saved_* vào PlayerPrefs. | TV1
+
+F1.4.4-09 | Exception | Thiếu mảng displayNames trên Inspector | Tự động dự phòng trả về tên kỹ thuật trong levelScenes. | TV1
+
+F1.4.4-10 | Exception | Gọi ResetProgress() | Xóa bản lưu dở và đặt unlocked_levels về lại 1. | TV1
+
+— 18. F1.4.5 — Camera bám và Parallax (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.4.5 (Camera bám và Parallax)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.4.5-01 | EP | Nhân vật chạy phải liên tục | Camera trượt mượt theo sau với khoảng trễ smoothTime = 0,15. | TV1
+
+F1.4.5-02 | EP | Nhân vật nhảy lên cao | Camera nâng theo trục Y mượt mà khi bật followY = true. | TV1
+
+F1.4.5-03 | EP | Chạy xa khỏi bề rộng một tấm ảnh nền | ParallaxBackground tự xoay vòng 2 bản sao, không lộ khoảng hở. | TV1
+
+F1.4.5-04 | BVA | Bật useBounds và chạy tới biên minX / maxX | Camera kẹp chặt tại giới hạn, không trôi ra ngoài màn. | TV1
+
+F1.4.5-05 | BVA | Đặt smoothTime = 0 | Camera bám tức thời sát mục tiêu không có độ trễ. | TV1
+
+F1.4.5-06 | BVA | parallaxEffectX = 0 vs 1 | 0 = nền đứng yên, 1 = trôi đồng bộ cùng tốc độ camera. | TV1
+
+F1.4.5-07 | State | Camera cập nhật trong LateUpdate() | Luôn đọc vị trí nhân vật sau FixedUpdate, chống rung hình. | TV1
+
+F1.4.5-08 | State | Giữ nguyên tọa độ trục Z của camera | Không bị đẩy Z = 0 làm mất toàn bộ khung hình 2D. | TV1
+
+F1.4.5-09 | Exception | Quên gán target trên CameraFollow | Start() tự tìm đối tượng có tag 'Player' để gán. | TV1
+
+F1.4.5-10 | Exception | Không có Camera.main trong scene test | ParallaxBackground thoát sớm an toàn ở Start(). | TV1
+
+— 19. F1.5.1 — Thua khi hết máu (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.5.1 (Thua khi hết máu)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.5.1-01 | EP | Giảm HP từ 1 về 0 do gai | Sự kiện Health.OnDied kích hoạt PlayerCharacter.HandleDied(). | TV2
+
+F1.5.1-02 | EP | Giảm HP từ 1 về 0 do rơi hố | OnPlayerFell thấy HP == 0 -> OnDied -> bật Game Over. | TV2
+
+F1.5.1-03 | EP | Giảm HP từ 1 về 0 do nhặt F | Vẫn kích hoạt đúng chuỗi Game Over chuẩn. | TV2
+
+F1.5.1-04 | BVA | Đúng lúc HP về 0 khi đang có bản lưu dở | GameManager.OnPlayerDied() xóa bản lưu dở (ClearSavedRun). | TV2
+
+F1.5.1-05 | BVA | Kiểm tra Time.timeScale ngay sau khi thua | Phải bằng 0f để đóng băng hoàn toàn thế giới game. | TV2
+
+F1.5.1-06 | BVA | Kiểm tra HP = 1 sau sát thương không chết | Không kích hoạt HandleDied() hay bật panel Game Over. | TV2
+
+F1.5.1-07 | State | Nhấn Chơi lại sau khi thua | Phải phục hồi timeScale = 1f và nạp lại màn đầy máu. | TV2
+
+F1.5.1-08 | State | Nhấn Về Menu sau khi thua | Về MainMenu bình thường, không bị khóa băng thời gian. | TV2
+
+F1.5.1-09 | Exception | Mất đăng ký OnDisable khi hủy nhân vật | Gỡ listener đúng chuẩn, không để sự kiện treo. | TV2
+
+F1.5.1-10 | Exception | GameOverPanel chưa được gán | Hệ thống tự gọi ReloadLevel() dự phòng. | TV2
+
+— 20. F1.5.2 — Tính và phát sự kiện điểm (PT: TV1 · Test: TV2) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.5.2 (Tính và phát sự kiện điểm)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.5.2-01 | EP | Khởi tạo màn chơi mới | GameManager.Score = 0, ScoreModel.Score = 0. | TV2
+
+F1.5.2-02 | EP | Cộng dồn nhiều lần (+10 rồi +5) | Điểm tích lũy bằng 15 chính xác. | TV2
+
+F1.5.2-03 | EP | Phát sự kiện OnScoreChanged | HUD nhận đúng giá trị điểm mới ngay sau mỗi lần AddScore. | TV2
+
+F1.5.2-04 | BVA | Cộng giá trị 0 điểm | Tổng điểm không thay đổi. | TV2
+
+F1.5.2-05 | BVA | Cộng +10 rồi cộng -10 | Điểm trở về 0 chính xác. | TV2
+
+F1.5.2-06 | BVA | Thu thập toàn bộ điểm ở màn 3 | Tổng điểm đạt đúng 77 điểm tối đa. | TV2
+
+F1.5.2-07 | State | Khôi phục từ bản lưu dở (saved_score = 22) | GameManager phát OnScoreChanged(22) để HUD đồng bộ. | TV2
+
+F1.5.2-08 | State | Chuyển sang màn mới (LoadLevel) | GameManager mới khởi tạo Score = 0 cho màn đó. | TV2
+
+F1.5.2-09 | Exception | Không có HUD nào đăng ký OnScoreChanged | Toán tử ?.Invoke chặn hoàn toàn lỗi NullReference. | TV2
+
+F1.5.2-10 | Exception | Nhặt hai vật phẩm cùng khung hình | Cả hai đều cộng dồn tuần tự, không mất điểm. | TV2
+
+— 21. F1.5.3 — Mở khóa màn tuần tự (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.5.3 (Mở khóa màn tuần tự)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.5.3-01 | EP | Tạo LevelProgress(3) mặc định | Chỉ màn index 0 mở; index 1 và 2 bị khóa. | TV1
+
+F1.5.3-02 | EP | Gọi Complete(0) | Mở khóa index 1; Unlocked tăng từ 1 lên 2. | TV1
+
+F1.5.3-03 | EP | Gọi Complete(1) | Mở khóa index 2; Unlocked tăng từ 2 lên 3. | TV1
+
+F1.5.3-04 | BVA | Kiểm tra IsUnlocked(-1) | Trả về false (chặn chỉ số âm). | TV1
+
+F1.5.3-05 | BVA | Kiểm tra IsUnlocked(5) khi Count = 3 | Trả về false (chặn chỉ số vượt biên). | TV1
+
+F1.5.3-06 | BVA | Gọi Complete(2) tại màn cuối | Unlocked giữ nguyên 3, không tràn lên 4. | TV1
+
+F1.5.3-07 | State | Chơi lại Complete(0) khi đã mở đủ 3 màn | Unlocked giữ nguyên 3, không cộng đúp. | TV1
+
+F1.5.3-08 | State | Khởi tạo LevelProgress(3, unlocked: 0) | Tự kẹp Unlocked tối thiểu bằng 1. | TV1
+
+F1.5.3-09 | Exception | Gọi Complete với chỉ số âm | Không làm sai bất biến Unlocked (cần guard bổ sung nếu mở rộng). | TV1
+
+F1.5.3-10 | Exception | Danh sách màn chỉ có 1 màn (Count = 1) | Hoàn thành màn 0 quay về Menu an toàn. | TV1
+
+— 22. F1.5.4 — Lưu tiến độ PlayerPrefs (PT: TV2 · Test: TV1) —
+
+ C1.5cm C1.35cm L4.7cm L5.4cm C0.85cm @
+
+[BẢNG: 10 kịch bản kiểm thử cho chức năng F1.5.4 (Lưu tiến độ PlayerPrefs)]
+
+Mã TC | Kỹ thuật | Dữ liệu / Tình huống thao tác | Kết quả mong đợi | Test
+
+F1.5.4-01 | EP | Mở game lần đầu (chưa có khóa) | Awake() tự tạo unlocked_levels = 1. | TV1
+
+F1.5.4-02 | EP | Qua màn 1 và tắt hẳn ứng dụng mở lại | PlayerPrefs vẫn lưu unlocked_levels = 2 bền vững. | TV1
+
+F1.5.4-03 | EP | Tạm dừng về Menu khi còn sống | Ghi đủ has_saved_run = 1 và 5 trường trạng thái chơi dở. | TV1
+
+F1.5.4-04 | BVA | Tọa độ nhân vật có giá trị âm | Khôi phục chính xác saved_pos_x và saved_pos_y kiểu float. | TV1
+
+F1.5.4-05 | BVA | Nhấn Tiếp tục khi chưa có bản lưu dở | TryConsumeSavedRun trả về false, nạp màn mới nhất đã mở. | TV1
+
+F1.5.4-06 | BVA | Xóa bản lưu dở sau khi khôi phục một lần | pendingRestore đặt về false tránh lặp khôi phục ngoài ý muốn. | TV1
+
+F1.5.4-07 | State | Người chơi nhấn ResetProgress() | Đưa unlocked_levels về 1 và xóa bản lưu dở. | TV1
+
+F1.5.4-08 | State | Đọc HasProgress khi unlocked=1, has_saved=1 | Trả về true để mở khóa nút Tiếp tục. | TV1
+
+F1.5.4-09 | Exception | Gọi SaveCurrentRun rồi tắt đột ngột | Gọi PlayerPrefs.Save() tường minh để ghi xuống đĩa ngay. | TV1
+
+F1.5.4-10 | Exception | Ghi nhận giới hạn so với JSON ở v2.0 | Đã lập kế hoạch chuyển sang SaveManager JSON + CustomException. | TV1
+
+================================================================================
+PHỤ LỤC C: DANH MỤC 30 UNIT TESTS, 15 CA PLAYTEST CHÉO VÀ BUG LOG
+================================================================================
+
+— 1. Danh mục đầy đủ 30 bài kiểm thử đơn vị NUnit (GameCoreTests.cs —
+)
+
+ C0.72cm L2.55cm L5.20cm C1.15cm L2.75cm C0.90cm @
+
+[BẢNG: Danh sách chi tiết 30/30 bài kiểm thử NUnit chạy trên assembly HustJump.Core]
+
+STT | Lớp Test | Tên phương thức kiểm thử | Kỹ thuật | Mục tiêu khẳng định | KQ
+
+1 | HealthModelTests | NewHealth_IsFull | Khởi tạo | HP mới tạo bằng Max (5), IsDead = false. | ĐẠT
+
+2 | HealthModelTests | TakeDamage_Reduces | EP | Trừ 2 HP từ 5 xuống đúng 3. | ĐẠT
+
+3 | HealthModelTests | TakeDamage_ClampsAtZero | BVA | Trừ 10 HP từ 5 kẹp ở 0, IsDead = true. | ĐẠT
+
+4 | HealthModelTests | TakeDamage_NegativeTreatedAsZero | Exception | Sát thương âm (-3) coi như 0, giữ nguyên 5. | ĐẠT
+
+5 | HealthModelTests | TakeDamage_WhenZero_StaysZero | BVA | Đang 0 HP trừ thêm vẫn giữ nguyên 0. | ĐẠT
+
+6 | HealthModelTests | Heal_Increases | EP | Từ 2 HP hồi 1 tăng đúng lên 3 HP. | ĐẠT
+
+7 | HealthModelTests | Heal_ClampsAtMax | BVA | Từ 4 HP hồi 10 kẹp đúng ở trần 5 HP. | ĐẠT
+
+8 | HealthModelTests | Heal_WhenFull_NoChange | BVA | Đang đầy 5 HP hồi thêm vẫn giữ 5 HP. | ĐẠT
+
+9 | HealthModelTests | Apply_Positive_Heals | EP | Apply(+2) từ 2 HP tăng lên 4 HP. | ĐẠT
+
+10 | HealthModelTests | Apply_Negative_Damages | EP | Apply(-1) từ 5 HP giảm còn 4 HP. | ĐẠT
+
+11 | HealthModelTests | TakeDamage_ToZero_RaisesOnDied | Event | Trừ HP về đúng 0 phát sự kiện OnDied. | ĐẠT
+
+12 | HealthModelTests | TakeDamage_RaisesOnChanged_WithValues | Event | Trừ 2 HP phát OnChanged(3, 5). | ĐẠT
+
+13 | HealthModelTests | Heal_RaisesOnChanged | Event | Hồi 1 HP phát OnChanged với current = 4. | ĐẠT
+
+14 | HealthModelTests | NoChange_DoesNotRaiseOnChanged | BVA | Hồi 0 HP khi đầy không phát sự kiện thừa. | ĐẠT
+
+15 | GradeEffectTests | A_Gives_10_And_1 | EP | Vật phẩm A trả đúng (+10 điểm, +1 HP). | ĐẠT
+
+16 | GradeEffectTests | APlus_Gives_20_And_2 | EP | Vật phẩm A+ trả đúng (+20 điểm, +2 HP). | ĐẠT
+
+17 | GradeEffectTests | B_Gives_5_And_0 | EP | Vật phẩm B trả đúng (+5 điểm, 0 HP). | ĐẠT
+
+18 | GradeEffectTests | C_Gives_2_And_0 | EP | Vật phẩm C trả đúng (+2 điểm, 0 HP). | ĐẠT
+
+19 | GradeEffectTests | F_Gives_Minus10_And_Minus1 | EP | Vật phẩm F trả đúng (-10 điểm, -1 HP). | ĐẠT
+
+20 | GradeEffectTests | A_PlusHealth_IsPositive | Invariant | Kiểm chứng máu hồi của A luôn dương. | ĐẠT
+
+21 | GradeEffectTests | F_IsOnlyNegativeScore | Invariant | F điểm âm, các điểm C/B/A/A+ đều >= 0. | ĐẠT
+
+22 | ScoreModelTests | NewScore_IsZero | Khởi tạo | Điểm mới khởi tạo bằng 0. | ĐẠT
+
+23 | ScoreModelTests | Add_Accumulates | EP | Cộng 10 rồi 5 cho tổng 15. | ĐẠT
+
+24 | ScoreModelTests | Add_Negative_CanReduce | BVA | Cộng 10 rồi -10 (nhặt F) về 0. | ĐẠT
+
+25 | ScoreModelTests | Add_RaisesEvent | Event | Cộng 7 phát sự kiện OnScoreChanged(7). | ĐẠT
+
+26 | LevelProgressTests | Default_OnlyFirstUnlocked | Khởi tạo | Chỉ màn index 0 mở; màn index 1 bị khóa. | ĐẠT
+
+27 | LevelProgressTests | IsUnlocked_False_ForOutOfRange | BVA | Chỉ số -1 và 5 đều trả false khi Count = 3. | ĐẠT
+
+28 | LevelProgressTests | Complete_UnlocksNext | EP | Hoàn thành màn 0 mở khóa màn 1 (Unlocked = 2). | ĐẠT
+
+29 | LevelProgressTests | Complete_LastLevel_DoesNotOverflow | BVA | Hoàn thành màn cuối (2) không vượt 3. | ĐẠT
+
+30 | LevelProgressTests | Complete_AlreadyUnlocked_NoDoubleCount | State | Chơi lại màn đã mở không cộng đúp Unlocked. | ĐẠT
+
+— 2. Bảng 15 ca Playtest chéo giữa TV1 và TV2 —
+
+[BẢNG: Kết quả 15 ca kiểm thử chơi chéo (Cross-Playtest) giữa hai thành viên]
+
+ C1.2cm C1.9cm L2.0cm Y Y C1.0cm @
+
+Mã | Chéo | Scene | Thao tác thử nghiệm | Quan sát thực tế | KQ
+
+PT-01 | TV2 -> TV1 | GiaiTich1 | Chạy phải, trái, dừng và nhảy liên hoàn qua 3 nền đầu | Điều khiển nhạy, lật mặt đúng, không kẹt cạnh nền | ĐẠT
+
+PT-02 | TV2 -> TV1 | GiaiTich1 | Nhấn Space liên tiếp trên không trung | Nhân vật không nhảy kép khi chưa chạm đất | ĐẠT
+
+PT-03 | TV2 -> TV1 | GiaiTich1 | Nhặt đủ 5 vật phẩm điểm trong màn 1 | HUD cộng đúng 39 điểm tối đa, máu giữ 5/5 | ĐẠT
+
+PT-04 | TV2 -> TV1 | GiaiTich1 | Cố tình chạm gai liên tục 5 lần | Máu giảm 5->4->3->2->1->0, hiện Game Over | ĐẠT
+
+PT-05 | TV1 -> TV2 | MainMenu | Mở game mới -> kiểm tra nút Tiếp tục | Nút Tiếp tục khóa mờ khi chưa có tiến độ | ĐẠT
+
+PT-06 | TV1 -> TV2 | LevelSelect | Mở bảng Chọn màn khi mới hoàn thành màn 1 | Màn 1, 2 mở; màn 3 hiện icon ổ khóa | ĐẠT
+
+PT-07 | TV1 -> TV2 | GiaiTich2 | Đi lên nền di chuyển dọc tới tầng cao | Nhân vật đứng vững, di chuyển đồng bộ theo nền | ĐẠT
+
+PT-08 | TV1 -> TV2 | GiaiTich2 | Chạm cờ Checkpoint rồi cố tình rơi xuống hố | Trừ 1 HP, dịch về đúng cờ với vận tốc 0 | ĐẠT
+
+PT-09 | TV1 -> TV2 | GiaiTich2 | Nhặt A+ khi máu đang ở 4/5 | Máu kẹp ở 5/5, điểm cộng đủ +20 | ĐẠT
+
+PT-10 | TV1 -> TV2 | GiaiTich2 | Chạm cổng mở cuối màn 2 | Đổi sprite cổng mở, trễ 0,8 s rồi mở màn 3 | ĐẠT
+
+PT-11 | TV2 -> TV1 | GiaiTich3 | Nhặt đủ 7 vật phẩm trong màn cuối | Đạt chính xác 77 điểm tối đa | ĐẠT
+
+PT-12 | TV1 -> TV2 | GiaiTich3 | Đang chơi nhấn Esc -> Về Menu -> nhấn Tiếp tục | Khôi phục đúng màn 3, điểm, máu và vị trí dở | ĐẠT
+
+PT-13 | TV1 -> TV2 | GiaiTich3 | Chết trong màn -> Về Menu -> nhấn Tiếp tục | Bản lưu dở đã xóa, nạp lại đầu màn mở mới nhất | ĐẠT
+
+PT-14 | TV2 -> TV1 | GiaiTich3 | Qua cổng đích màn 3 | Quay về MainMenu mượt, không lỗi timeScale | ĐẠT
+
+PT-15 | Cả nhóm | Build .exe | Giải nén HUSTJUMP_Build.zip trên thư mục sạch và chơi | Khởi chạy dưới 1 phút, không thiếu tài nguyên | ĐẠT
+
+— 3. Nhật ký lỗi chi tiết (Bug Log — 08 lỗi, đủ 6 cột chuẩn MI4090) —
+
+[BẢNG: Bug Log chi tiết ghi nhận 08 lỗi thực tế trong mã nguồn, tích hợp và hồ sơ báo cáo]
+
+ C1.45cm L2.85cm L2.55cm Y L2.45cm C1.5cm @
+
+Bug-ID | Bước tái hiện / Mô tả | Nguyên nhân gốc | Biện pháp khắc phục | Test / Kiểm chứng | Trạng thái
+
+BUG-01 | Quay về Menu sau Pause/Game Over bị treo cứng chuyển động | Time.timeScale giữ bằng 0 khi LoadScene | Ghi nhận ở GĐ2; ép timeScale = 1 trong PauseMenu & GameOverUI | PT-12, PT-13 | Đã sửa
+
+BUG-02 | Hồi sinh tại Checkpoint vẫn mang vận tốc rơi cũ | Teleport chỉ gán transform.position | Xóa rb.linearVelocity = Vector2.zero trước khi đặt vị trí | PT-08 | Đã sửa
+
+BUG-03 | Nhân vật trượt lệch khi đứng trên nền di chuyển | Thiếu đồng bộ tọa độ theo nền | Dùng SetParent(transform) khi TriggerEnter và null khi Exit | PT-07 | Đã sửa
+
+BUG-04 | Hồi máu bằng A/A+ có nguy cơ vượt trần 5 | Chưa kẹp biên trên khi áp delta dương | Kẹp Mathf.Min trong Health và khóa bằng HealthModelTests | Heal_ClampsAtMax | Đã khóa
+
+BUG-05 | Lỗi mất tham chiếu GUID khi gộp file giữa 2 nhánh | Copy thiếu tệp .meta đồng hành | Đặt quy ước bắt buộc giữ nguyên 100% .meta trong 3 giai đoạn | Kiểm toán 0 lỗi | Đã sửa
+
+BUG-06 | Điểm âm khi nhặt F tại 0 điểm | ScoreModel không chặn dưới 0 | Chốt đặc tả nghiệp vụ nợ tín chỉ và kiểm chứng qua test | Add_Negative | Đã chốt
+
+BUG-07 | Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 | Tài liệu chưa đồng bộ với mã nguồn cuối | Sửa toàn bộ Slide 9, 15, 16, 18, 20–24, 27, 28 sang C# chuẩn & 30/30 | Rà soát XML + PNG | Đã sửa
+
+BUG-08 | Tên sản phẩm trên cửa sổ bản Build hiện 'My project' | Chưa đổi ProductName trong ProjectSettings | Ghi nhận vào hạng mục cập nhật bản Build v2.0 | Build audit | Kế hoạch v2
+
+================================================================================
+PHỤ LỤC D: HƯỚNG DẪN CLEAN-ROOM, ĐÓNG GÓI BUILD VÀ KIỂM TOÁN GIT
+================================================================================
+
+Phụ lục này phục vụ công tác kiểm tra triển khai sạch (Clean-room Verification) trong vòng  3 phút trên máy chấm theo tiêu chí 1.4 của phiếu đánh giá MI4090.
+
+— 1. Hướng dẫn chạy bản thực thi Windows (không cần cài Unity) —
+
+    • Truy cập mục GitHub Releases của kho mã nguồn công khai https://github.com/Boneman23/HUSTJUMP_Platformer2D/releases.
+    • Tải tệp nén HUSTJUMP_Build.zip (dung lượng xấp xỉ 60,4 MB).
+    • Giải nén toàn bộ vào một thư mục bất kỳ (ví dụ C: HUSTJUMP); không di chuyển riêng tệp chạy ra khỏi thư mục dữ liệu HUSTJUMP_Data/.
+    • Chạy tệp thực thi HUSTJUMP.exe. Trò chơi khởi động trực tiếp vào màn hình MainMenu ở độ phân giải chuẩn 16:9.
+    • Điều khiển cơ bản: phím A/D hoặc mũi tên trái/phải để di chuyển; Space để nhảy khi chạm đất; Esc để tạm dừng (PauseMenu).
+
+— 2. Hướng dẫn mở mã nguồn và chạy 30 Unit Tests trong Unity Editor —
+
+    • Cài đặt Unity Hub và đúng phiên bản Unity 6 (6000.6.10f1) để bảo đảm tương thích tuyệt đối với tệp ProjectSettings/ProjectVersion.txt.
+    • Sao chép kho mã nguồn về máy cục bộ từ nhánh main.
+    • Trong Unity Hub, chọn Add → Add project from disk → trỏ vào thư mục gốc của kho lưu trữ. Chờ Unity tái tạo thư mục đệm Library/ (không lưu trên Git).
+    • Mở scene Assets/Scenes/MainMenu.unity và nhấn nút Play để kiểm chứng vòng đời đầy đủ.
+    • Để chạy kiểm thử tự động: chọn thực đơn Window → General → Test Runner, chuyển sang thẻ EditMode và nhấn Run All. Kết quả mong đợi: 30/30 bài kiểm thử màu xanh (PASS).
+    • Để đóng gói lại bản Windows: chọn File → Build Profiles, chọn cấu hình Assets/Settings/Build Profiles/Windows.asset và nhấn Build.
+
+— 3. Cấu trúc tệp và cấu hình EditorBuildSettings —
+
+[BẢNG: Danh mục 05 scene trong EditorBuildSettings.asset]
+ và trạng thái đối chiếu GUID
+
+ C0.7cm Y C1.85cm L5.35cm C1.1cm @
+
+STT | Đường dẫn Scene | Trạng thái | Mã GUID trong .meta | Khớp
+
+1 | Assets/Scenes/MainMenu.unity | Bật (index 0) | 285cad7d10afe064a8754cb9f6a324a1 | ĐẠT
+
+2 | Assets/Scenes/SampleScene.unity | Tắt (mẫu) | 8c9cfa26abfee488c85f1582747f6a02 | ĐẠT
+
+3 | Assets/Scenes/GiaiTich1.unity | Bật (index 1) | f1734a67fb8435243a63c98ae82987e1 | ĐẠT
+
+4 | Assets/Scenes/GiaiTich2.unity | Bật (index 2) | afdb80d447960c94b9cd45fa0696bd68 | ĐẠT
+
+5 | Assets/Scenes/GiaiTich3.unity | Bật (index 3) | cbb69774489e24f48b6e609b02b3484a | ĐẠT
+
+— 4. Kiểm toán toàn vẹn dự án và lịch sử Git thực tế —
+
+[BẢNG: Tóm tắt kiểm toán toàn vẹn giữa kho GitHub và bản gốc đã build thành công]
+
+ L3.45cm C1.55cm C1.55cm C1.85cm Y @
+
+Thư mục kiểm toán | Bản gốc | GitHub | Sai lệch / Thiếu | Kết luận
+
+Assets/ | 213 tệp | 213 tệp | 0 / 0 | Khớp 100% (23 thư mục con, 0 lỗi .meta)
+
+Packages/ | 2 tệp | 2 tệp | 0 / 0 | Khớp 100% (manifest.json, lock file)
+
+ProjectSettings/ | 29 tệp | 29 tệp | 0 / 0 | Khớp 100% (2 thư mục con)
+
+Tệp gốc & trình bày | .gitignore | +10 tệp | 0 | Đã bổ sung README, LICENSE, docs/, .github/
+
+[BẢNG: Nhật ký các mốc lịch sử Git tiêu biểu trên nhánh main]
+ (tổng 17 commits)
+
+ C2.1cm C1.6cm L2.8cm Y @
+
+Ngày | Mã Commit | Tài khoản Git | Nội dung thay đổi chính
+
+2026-12-13 | 429bfeb | Boneman23 | Khởi tạo kiến trúc Core OOP và nhân vật (GĐ1 – TV1).
+
+2026-12-19 | 8d7873d | Nguyễn Hồng Nhung | Thiết lập URP 2D, Camera/Parallax, sprite nền tảng, SampleScene (GĐ1 – TV2).
+
+2026-12-19 | e9b3cdd | Nguyễn Hồng Nhung | Vật phẩm điểm, bẫy/KillZone, HUD & PauseMenu, GiaiTich2 (GĐ2 – TV2).
+
+2026-12-19 | c350de6 | Nguyễn Hồng Nhung | MainMenu, LevelSelect, GameOver, art menu, cấu hình (GĐ3 – TV2).
+
+2026-12-20 | 5658c5a | Boneman23 | Hợp nhất PR #4 (feature/ntc → main).
+
+2026-12-20 | 474b492 | Boneman23 | Quản lý màn chơi, môi trường, cổng đích và GiaiTich1 (GĐ2 – TV1).
+
+2026-12-25 | 689b020 | Boneman23 | Màn GiaiTich3, HustJump.Core, 30 Unit Tests, build profile (GĐ3 – TV1).
+
+2026-12-25 | 57557aa | cuonghoctoantin69 | Hợp nhất GĐ3 – TV2 vào main, hoàn tất 245/245 tệp dự án.
+
+2026-12-25 | fb3a92c | Boneman23 | Hoàn thiện README, LICENSE, CHANGELOG, CONTRIBUTING, slide báo cáo.
+
+Trong lịch sử kho mã nguồn, các commit của Thành viên 2 (Nguyễn Việt Cường) và Thành viên 1 (Nguyễn Thanh Cương) được thực hiện qua ba tài khoản cộng tác (Boneman23, cuonghoctoantin69 và cấu hình Git cục bộ). Quy trình gộp theo 03 giai đoạn đảm bảo 100% ranh giới sở hữu từng tệp rõ ràng (101 tệp TV1, 144 tệp TV2).
+
+================================================================================
+PHỤ LỤC E: NGÂN HÀNG 20 KỊCH BẢN VẤN ĐÁP VÀ KIỂM ĐỊNH SỐNG A  B
+================================================================================
+
+Phụ lục này tổng hợp 20 kịch bản vấn đáp và thực nghiệm kiểm định sống (Live Probes) bám sát Phần V và Phần VI của Phiếu đánh giá MI4090, giúp hai thành viên chủ động bảo vệ kiến trúc, độ hiểu sâu mã nguồn và năng lực mở rộng mà không phụ thuộc vào công cụ AI.
+
+ C1.15cm C2.15cm L4.55cm L6.05cm @
+
+[BẢNG: Ngân hàng 20 kịch bản kiểm định sống (Δ / W / Debug / Live OCP / Fault-Injection)]
+
+Mã | Nhóm phép thử | Tình huống / Câu hỏi kiểm định | Hướng trả lời & Minh chứng thực tế trong mã nguồn
+
+VP-01 | Phân tích (Δ) | Đổi điều kiện thua từ HP = 0 sang HP  1 thì sửa ở đâu? | Chỉ sửa ngưỡng kiểm tra tử vong trong Health.TakeDamage() và HealthModel.TakeDamage() (cùng điều kiện kết thúc ở GameManager.OnPlayerFell); không đụng script UI hay đồ họa.
+
+VP-02 | Phân tích (Δ) | Nếu muốn nhặt điểm F không bị âm điểm (S  0), vùng tác động nào thay đổi? | Sửa phép cộng trong GameManager.AddScore() và ScoreModel.Add() thành kẹp dưới (0, S +  s), đồng thời cập nhật lại ca test Add_Negative_CanReduce.
+
+VP-03 | Phân tích (Δ) | Thêm vật phẩm mới Điểm D (+1 điểm, 0 HP) ảnh hưởng tới những lớp nào? | Chỉ bổ sung giá trị D vào enum GradeType, bảng ánh xạ GradeEffect.Of() và tạo Prefab gắn GradeCollectible; không sửa Collectible hay HUD.
+
+VP-04 | Phân tích (Δ) | Vì sao jumpForce mặc định trong mã nguồn là 14 nhưng nhân vật khi chơi nhảy lực 17? | Lớp PhysicsController2D đặt giá trị mặc định 14, còn Player.prefab ghi đè thành 17 qua Inspector để tối ưu độ cao nhảy h_  4,91.
+
+VP-05 | UML & B→A | Chứng minh quan hệ Composition giữa PlatformerCharacter và Health. | Thuộc tính [RequireComponent(typeof(Health))] ép hai thành phần gắn cùng một GameObject; xóa nhân vật sẽ xóa luôn thành phần Health.
+
+VP-06 | UML & B→A | Phân biệt Composition này với Aggregation giữa GameManager và gameOverPanel. | gameOverPanel được tạo sẵn bên ngoài trên Canvas và truyền tham chiếu qua Inspector; hủy GameManager không tự động hủy panel UI.
+
+VP-07 | UML (W) | Vì sao chọn abstract class cho Collectible thay vì chỉ dùng interface? | Vì mọi vật phẩm đều chia sẻ cùng logic bắt sự kiện vật lý OnTriggerEnter2D và tự bật isTrigger tại Reset(); interface không chứa sẵn khung cài đặt này.
+
+VP-08 | UML & B→A | Chỉ ra vì sao KillZone không kế thừa Hazard như Trap. | Trap chỉ trừ máu tại chỗ thông qua IDamageable, còn KillZone phải báo GameManager.OnPlayerFell() để vừa trừ máu vừa dịch chuyển về Checkpoint nếu còn sống.
+
+VP-09 | Debug | Đặt Breakpoint kiểm chứng luồng nhặt vật phẩm A khớp Sequence B1. | Đặt Breakpoint tại GradeCollectible.Collect(), quan sát Call Stack: OnTriggerEnter2D → Collect → AddScore → UpdateScore → Heal → UpdateHealth.
+
+VP-10 | Debug | Đặt Breakpoint kiểm chứng Guard ngăn nhảy kép khi đang lơ lửng. | Đặt Breakpoint tại PhysicsController2D.Jump() khi đang trên không; xác nhận cửa sổ Watch báo IsGrounded == false nên nhánh gán vận tốc nhảy bị bỏ qua.
+
+VP-11 | Debug | Kiểm chứng Guard chặn chuyển màn hai lần tại cổng đích LevelGoal. | Biến cờ triggered đặt bằng true ngay lần chạm đầu tiên, ngăn khởi chạy coroutine OpenThenComplete() chồng lấp nếu collider va chạm nhiều lần.
+
+VP-12 | Debug | Kiểm chứng trạng thái Time.timeScale khi Pause rồi quay về Menu. | Tại PauseMenu.ToMainMenu(), kiểm tra Watch chuyển timeScale từ 0 về 1 trước khi gọi LevelManager.GoToMenu(), tránh Menu bị đóng băng.
+
+VP-13 | Kiến trúc & DIP | Mở tệp GameCore.cs chứng minh không phụ thuộc UnityEngine. | Tệp chỉ dùng không gian tên chuẩn System; tệp HustJump.Core.asmdef đặt cờ noEngineReferences = true, chạy độc lập khỏi Engine.
+
+VP-14 | Kiến trúc (W) | Nếu viết toàn bộ luật máu/điểm vào PlayerCharacter.Update(), điều gì hỏng? | Không thể viết Unit Test EditMode mà không dựng Scene, vi phạm SRP, khó tái sử dụng luật máu cho kẻ địch tương lai, và tăng phụ thuộc chéo với UI.
+
+VP-15 | Kiến trúc (Δ) | Muốn đổi lưu trữ từ PlayerPrefs sang tệp JSON ở v2.0 thì sửa thế nào? | Tách giao diện ISaveStorage và tiêm cài đặt JsonSaveStorage vào LevelManager tại Composition Root; logic mở khóa LevelProgress giữ nguyên 0 dòng sửa.
+
+VP-16 | Live OCP (TV1) | Thêm mới 01 vật phẩm Học bổng hồi đầy máu mà không sửa lớp cũ (tắt AI). | Tạo lớp mới kế thừa Collectible, ghi đè Collect(PlayerCharacter) gọi player.Health.ResetHealth() và Destroy(gameObject); lớp cha giữ nguyên 0 dòng sửa.
+
+VP-17 | Live OCP (TV2) | Thêm mới 01 hành vi bẫy Bẫy gai đẩy lùi hoặc Hồi máu chạm không sửa Hazard. | Tạo lớp mới kế thừa Hazard, ghi đè ApplyHazard(target, other) với hành vi mới; khung OnTriggerEnter2D của Hazard giữ nguyên 0 dòng sửa.
+
+VP-18 | Fault-Injection | Tiêm lỗi đổi phép kẹp trần máu Mathf.Min hoặc nhánh value > Max trong HealthModel. | Chạy Test Runner (EditMode) → ca kiểm thử Heal_ClampsAtMax và Heal_WhenFull_NoChange chuyển ngay sang FAIL đỏ.
+
+VP-19 | Fault-Injection | Tiêm lỗi bỏ qua điều kiện next >= Unlocked trong LevelProgress.Complete(). | Chạy Test Runner → ca kiểm thử Complete_AlreadyUnlocked_ NoDoubleCount bắt lỗi ngay và báo sai lệch giá trị Unlocked.
+
+VP-20 | Đánh đổi GoF (W) | Nêu ít nhất 02 nhược điểm thực tế của các mẫu thiết kế GoF đã dùng trong game. | (1) Observer: quên hủy đăng ký trong OnDestroy gây rò rỉ tham chiếu hoặc lỗi null; (2) Singleton: tạo phụ thuộc ngầm toàn cục, làm khó mock/test cô lập; (3) Template Method: cứng nhắc theo cây kế thừa đơn của C#.

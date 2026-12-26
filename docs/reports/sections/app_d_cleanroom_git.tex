@@ -1,0 +1,92 @@
+% ==============================================================================
+% sections/app_d_cleanroom_git.tex — Phụ lục D: Clean-room, Build & Kiểm toán Git
+% ==============================================================================
+\chapter{HƯỚNG DẪN CLEAN-ROOM, ĐÓNG GÓI BUILD VÀ KIỂM TOÁN GIT}
+
+Phụ lục này phục vụ công tác kiểm tra triển khai sạch (\textit{Clean-room Verification}) trong vòng $\le 3$ phút trên máy chấm theo tiêu chí \texttt{1.4} của phiếu đánh giá MI4090.
+
+\section{Hướng dẫn chạy bản thực thi Windows (không cần cài Unity)}
+
+\begin{enumerate}
+  \item Truy cập mục \textbf{GitHub Releases} của kho mã nguồn công khai \url{https://github.com/Boneman23/HUSTJUMP_Platformer2D/releases}.
+  \item Tải tệp nén \texttt{HUSTJUMP\_Build.zip} (dung lượng xấp xỉ $60{,}4\text{ MB}$).
+  \item Giải nén toàn bộ vào một thư mục bất kỳ (ví dụ \texttt{C:\textbackslash HUSTJUMP\textbackslash}); không di chuyển riêng tệp chạy ra khỏi thư mục dữ liệu \texttt{HUSTJUMP\_Data/}.
+  \item Chạy tệp thực thi \texttt{HUSTJUMP.exe}. Trò chơi khởi động trực tiếp vào màn hình \texttt{MainMenu} ở độ phân giải chuẩn 16:9.
+  \item Điều khiển cơ bản: phím \texttt{A/D} hoặc mũi tên trái/phải để di chuyển; \texttt{Space} để nhảy khi chạm đất; \texttt{Esc} để tạm dừng (\textit{PauseMenu}).
+\end{enumerate}
+
+\section{Hướng dẫn mở mã nguồn và chạy 30 Unit Tests trong Unity Editor}
+
+\begin{enumerate}
+  \item Cài đặt \textbf{Unity Hub} và đúng phiên bản \textbf{Unity 6 (\texttt{6000.6.10f1})} để bảo đảm tương thích tuyệt đối với tệp \texttt{ProjectSettings/ProjectVersion.txt}.
+  \item Sao chép kho mã nguồn về máy cục bộ từ nhánh \texttt{main}.
+  \item Trong Unity Hub, chọn \textit{Add} $\rightarrow$ \textit{Add project from disk} $\rightarrow$ trỏ vào thư mục gốc của kho lưu trữ. Chờ Unity tái tạo thư mục đệm \texttt{Library/} (không lưu trên Git).
+  \item Mở scene \texttt{Assets/Scenes/MainMenu.unity} và nhấn nút \textit{Play} để kiểm chứng vòng đời đầy đủ.
+  \item Để chạy kiểm thử tự động: chọn thực đơn \textit{Window} $\rightarrow$ \textit{General} $\rightarrow$ \textit{Test Runner}, chuyển sang thẻ \textbf{EditMode} và nhấn \textbf{Run All}. Kết quả mong đợi: \textbf{30/30 bài kiểm thử màu xanh (PASS)}.
+  \item Để đóng gói lại bản Windows: chọn \textit{File} $\rightarrow$ \textit{Build Profiles}, chọn cấu hình \texttt{Assets/Settings/Build Profiles/Windows.asset} và nhấn \textit{Build}.
+\end{enumerate}
+
+\section{Cấu trúc tệp và cấu hình \texttt{EditorBuildSettings}}
+
+\begin{table}[H]
+\centering
+\caption{Danh mục 05 scene trong \texttt{EditorBuildSettings.asset} và trạng thái đối chiếu GUID}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} C{0.7cm} Y C{1.85cm} L{5.35cm} C{1.1cm} @{}}
+\toprule
+\hdr{STT} & \hdr{Đường dẫn Scene} & \hdr{Trạng thái} & \hdr{Mã GUID trong \texttt{.meta}} & \hdr{Khớp} \\
+\midrule
+1 & \texttt{Assets/Scenes/MainMenu.unity} & Bật (index 0) & \scriptsize\texttt{285cad7d10afe064a8754cb9f6a324a1} & \passbadge \\
+2 & \texttt{Assets/Scenes/SampleScene.unity} & Tắt (mẫu) & \scriptsize\texttt{8c9cfa26abfee488c85f1582747f6a02} & \passbadge \\
+3 & \texttt{Assets/Scenes/GiaiTich1.unity} & Bật (index 1) & \scriptsize\texttt{f1734a67fb8435243a63c98ae82987e1} & \passbadge \\
+4 & \texttt{Assets/Scenes/GiaiTich2.unity} & Bật (index 2) & \scriptsize\texttt{afdb80d447960c94b9cd45fa0696bd68} & \passbadge \\
+5 & \texttt{Assets/Scenes/GiaiTich3.unity} & Bật (index 3) & \scriptsize\texttt{cbb69774489e24f48b6e609b02b3484a} & \passbadge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiểm toán toàn vẹn dự án và lịch sử Git thực tế}
+
+\begin{table}[H]
+\centering
+\caption{Tóm tắt kiểm toán toàn vẹn giữa kho GitHub và bản gốc đã build thành công}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} L{3.45cm} C{1.55cm} C{1.55cm} C{1.85cm} Y @{}}
+\toprule
+\hdr{Thư mục kiểm toán} & \hdr{Bản gốc} & \hdr{GitHub} & \hdr{Sai lệch / Thiếu} & \hdr{Kết luận} \\
+\midrule
+\texttt{Assets/} & 213 tệp & 213 tệp & 0 / 0 & Khớp 100\% (23 thư mục con, 0 lỗi \texttt{.meta}) \\
+\texttt{Packages/} & 2 tệp & 2 tệp & 0 / 0 & Khớp 100\% (\texttt{manifest.json}, lock file) \\
+\texttt{ProjectSettings/} & 29 tệp & 29 tệp & 0 / 0 & Khớp 100\% (2 thư mục con) \\
+Tệp gốc \& trình bày & \texttt{.gitignore} & +10 tệp & 0 & Đã bổ sung \texttt{README}, \texttt{LICENSE}, \texttt{docs/}, \texttt{.github/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Nhật ký các mốc lịch sử Git tiêu biểu trên nhánh \texttt{main} (tổng 17 commits)}
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{} C{2.1cm} C{1.6cm} L{2.8cm} Y @{}}
+\toprule
+\hdr{Ngày} & \hdr{Mã Commit} & \hdr{Tài khoản Git} & \hdr{Nội dung thay đổi chính} \\
+\midrule
+2026-12-13 & \texttt{429bfeb} & Boneman23 & Khởi tạo kiến trúc Core OOP và nhân vật (GĐ1 -- TV1). \\
+2026-12-19 & \texttt{8d7873d} & Nguyễn Hồng Nhung & Thiết lập URP 2D, Camera/Parallax, sprite nền tảng, \texttt{SampleScene} (GĐ1 -- TV2). \\
+2026-12-19 & \texttt{e9b3cdd} & Nguyễn Hồng Nhung & Vật phẩm điểm, bẫy/KillZone, HUD \& PauseMenu, \texttt{GiaiTich2} (GĐ2 -- TV2). \\
+2026-12-19 & \texttt{c350de6} & Nguyễn Hồng Nhung & MainMenu, LevelSelect, GameOver, art menu, cấu hình (GĐ3 -- TV2). \\
+2026-12-20 & \texttt{5658c5a} & Boneman23 & Hợp nhất PR \#4 (\texttt{feature/ntc} $\to$ \texttt{main}). \\
+2026-12-20 & \texttt{474b492} & Boneman23 & Quản lý màn chơi, môi trường, cổng đích và \texttt{GiaiTich1} (GĐ2 -- TV1). \\
+2026-12-25 & \texttt{689b020} & Boneman23 & Màn \texttt{GiaiTich3}, \texttt{HustJump.Core}, 30 Unit Tests, build profile (GĐ3 -- TV1). \\
+2026-12-25 & \texttt{57557aa} & cuonghoctoantin69 & Hợp nhất GĐ3 -- TV2 vào \texttt{main}, hoàn tất 245/245 tệp dự án. \\
+2026-12-25 & \texttt{fb3a92c} & Boneman23 & Hoàn thiện \texttt{README}, \texttt{LICENSE}, \texttt{CHANGELOG}, \texttt{CONTRIBUTING}, slide báo cáo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{infobox}[Giải thích cấu trúc tài khoản Git khi đối chiếu đóng góp]
+Trong lịch sử kho mã nguồn, các commit của Thành viên 2 (\textit{Nguyễn Việt Cường}) và Thành viên 1 (\textit{Nguyễn Thanh Cương}) được thực hiện qua ba tài khoản cộng tác (\texttt{Boneman23}, \texttt{cuonghoctoantin69} và cấu hình Git cục bộ). Quy trình gộp theo 03 giai đoạn đảm bảo 100\% ranh giới sở hữu từng tệp rõ ràng (101 tệp TV1, 144 tệp TV2).
+\end{infobox}

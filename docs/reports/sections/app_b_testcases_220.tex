@@ -1,0 +1,643 @@
+% ==============================================================================
+% sections/app_b_testcases_220.tex — Phụ lục B: Ma trận 220 kịch bản kiểm thử
+% ==============================================================================
+\chapter{MA TRẬN ĐẦY ĐỦ 220 KỊCH BẢN KIỂM THỬ (22 CHỨC NĂNG $\times$ 10 CA)}
+Phụ lục này trình bày toàn bộ \textbf{220 kịch bản kiểm thử} được sinh có hệ thống từ cây phân rã chức năng WBS (Hình~\ref{fig:wbs}), đảm bảo mỗi chức năng cấp 3 có đủ 10 kịch bản phủ 04 kỹ thuật: \textbf{EP} (Lớp tương đương), \textbf{BVA} (Giá trị biên), \textbf{State} (Chuyển trạng thái) và \textbf{Exception} (Ngoại lệ / An toàn). Theo nguyên tắc kiểm thử chéo, \textbf{TV2} kiểm tra phần chức năng do \textbf{TV1} cài đặt và ngược lại.
+
+\section{F1.1.1 --- Menu chính (MainMenu) (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.1.1 (Menu chính (MainMenu))} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.1.1-01} & EP & Khởi động ứng dụng từ bản build Windows & Hiển thị đầy đủ nền HUST, nút Start Game, Tiếp tục, Chọn màn, Thoát. & TV1 \\
+\texttt{F1.1.1-02} & EP & Nhấn nút Start Game khi lần đầu mở game & Nạp scene GiaiTich1, điểm = 0, máu = 5/5. & TV1 \\
+\texttt{F1.1.1-03} & EP & Nhấn nút Mở bảng Chọn màn & Hiển thị panel LevelSelectUI gồm 3 thẻ pixel-art. & TV1 \\
+\texttt{F1.1.1-04} & BVA & Chưa có tiến độ (unlocked=1, has\_saved=0) & Nút Tiếp tục bị vô hiệu hóa (interactable = false). & TV1 \\
+\texttt{F1.1.1-05} & BVA & Đã mở khóa màn 2 (unlocked=2, has\_saved=0) & Nút Tiếp tục bật sáng; nhấn vào mở màn GiaiTich2. & TV1 \\
+\texttt{F1.1.1-06} & BVA & Đang có bản lưu chơi dở (has\_saved=1) & Nút Tiếp tục ưu tiên khôi phục đúng màn/điểm/máu/vị trí dở. & TV1 \\
+\texttt{F1.1.1-07} & State & Từ màn 1 bấm Pause -> Về Menu -> nhấn Start Game & Xóa bản lưu dở cũ, nạp mới màn 1 với HP đầy 5/5. & TV1 \\
+\texttt{F1.1.1-08} & State & Mở rồi đóng bảng Chọn màn 5 lần liên tiếp & Không nhân đôi nút thẻ màn, không lỗi hiển thị chồng lớp. & TV1 \\
+\texttt{F1.1.1-09} & Exception & Thiếu tham chiếu continueButton trên Inspector & Không ném NullReferenceException; các nút khác hoạt động bình thường. & TV1 \\
+\texttt{F1.1.1-10} & Exception & LevelManager.Instance bị null khi thử scene lẻ & Nút bấm kiểm tra an toàn Instance != null, không văng lỗi runtime. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.1.2 --- Mở khóa và chọn màn (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.1.2 (Mở khóa và chọn màn)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.1.2-01} & EP & unlocked\_levels = 1, mở bảng Chọn màn & Màn 1 mở khóa; màn 2 và 3 hiện biểu tượng ổ khóa, không nhấn được. & TV1 \\
+\texttt{F1.1.2-02} & EP & unlocked\_levels = 2, nhấn thẻ màn 2 & Nạp thành công scene GiaiTich2. & TV1 \\
+\texttt{F1.1.2-03} & EP & unlocked\_levels = 3, mở bảng Chọn màn & Cả 3 thẻ màn Giải Tích 1, 2, 3 đều mở khóa và chọn được. & TV1 \\
+\texttt{F1.1.2-04} & BVA & Gọi LoadLevel(-1) ngoài biên dưới & Hệ thống bỏ qua yêu cầu, không gây lỗi chỉ số mảng. & TV1 \\
+\texttt{F1.1.2-05} & BVA & Gọi LoadLevel(3) ngoài biên trên (LevelCount=3) & Hệ thống chặn an toàn, không nạp scene không tồn tại. & TV1 \\
+\texttt{F1.1.2-06} & BVA & unlocked\_levels = 1, cố gọi LoadLevel(2) & Bị hàm IsUnlocked(2) chặn đứng, không chuyển màn 3. & TV1 \\
+\texttt{F1.1.2-07} & State & Hoàn thành màn 1 lần đầu -> quay về Menu & Thẻ màn 2 tự động gỡ ổ khóa ngay khi bật OnEnable. & TV1 \\
+\texttt{F1.1.2-08} & State & Chơi lại màn 1 khi đã mở màn 3 & Chỉ số unlocked\_levels giữ nguyên bằng 3, không bị lùi hoặc tràn. & TV1 \\
+\texttt{F1.1.2-09} & Exception & Mảng levelScenes rỗng trên Inspector & ContinueGame() thoát sớm an toàn, không lỗi truy cập phần tử. & TV1 \\
+\texttt{F1.1.2-10} & Exception & Thiếu LockIcon con trong prefab nút chọn màn & LevelSelectUI vẫn hiển thị nhãn kèm chữ '(Khoá)', không văng lỗi. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.1.3 --- HUD điểm và máu (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.1.3 (HUD điểm và máu)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.1.3-01} & EP & Vừa vào màn mới (không có bản lưu dở) & HUD hiển thị chính xác 'Điểm: 0' và 'Máu: 5/5'. & TV1 \\
+\texttt{F1.1.3-02} & EP & Nhặt vật phẩm C (+2 điểm) & HUD cập nhật tức thì 'Điểm: 2', máu giữ nguyên 'Máu: 5/5'. & TV1 \\
+\texttt{F1.1.3-03} & EP & Nhặt vật phẩm A khi đang 3/5 máu & HUD cập nhật đồng thời điểm (+10) và 'Máu: 4/5'. & TV1 \\
+\texttt{F1.1.3-04} & BVA & Máu giảm từ 1 xuống 0 & HUD hiển thị 'Máu: 0/5' đúng thời điểm bật bảng Game Over. & TV1 \\
+\texttt{F1.1.3-05} & BVA & Nhặt A+ khi đang ở 4/5 máu & HUD kẹp hiển thị ở 'Máu: 5/5', không hiện '6/5'. & TV1 \\
+\texttt{F1.1.3-06} & BVA & Điểm giảm xuống số âm sau khi nhặt F ở 0đ & HUD hiển thị đúng 'Điểm: -10', không cắt chữ. & TV1 \\
+\texttt{F1.1.3-07} & State & Khôi phục từ bản lưu dở (điểm 15, máu 3) & HUD đồng bộ ngay 'Điểm: 15' và 'Máu: 3/5' khi Start. & TV1 \\
+\texttt{F1.1.3-08} & State & Chuyển từ màn 1 sang màn 2 & Hủy đăng ký sự kiện cũ trong OnDestroy, không cộng dồn listener. & TV1 \\
+\texttt{F1.1.3-09} & Exception & Quên gán scoreText hoặc healthText trên Canvas & Kiểm tra != null chặn lỗi, phần HUD còn lại vẫn chạy. & TV1 \\
+\texttt{F1.1.3-10} & Exception & Không tìm thấy PlayerCharacter trong scene test & HUD bỏ qua đăng ký máu an toàn, không phát sinh NullReference. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.1.4 --- Game Over và Pause Menu (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.1.4 (Game Over và Pause Menu)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.1.4-01} & EP & Đang chơi nhấn phím Esc lần 1 & Hiện bảng Pause, dừng chuyển động (timeScale = 0). & TV1 \\
+\texttt{F1.1.4-02} & EP & Đang Pause nhấn phím Esc lần 2 hoặc nút Tiếp tục & Ẩn bảng Pause, tiếp tục mô phỏng (timeScale = 1). & TV1 \\
+\texttt{F1.1.4-03} & EP & Hết máu -> bảng Game Over -> nhấn Chơi lại & Trả timeScale = 1, nạp lại màn hiện tại, điểm 0, máu 5/5. & TV1 \\
+\texttt{F1.1.4-04} & BVA & Pause ở đúng thời điểm máu vừa chạm 0 & Không phá vỡ trạng thái Game Over; giữ sạch cờ lưu dở. & TV1 \\
+\texttt{F1.1.4-05} & BVA & Bấm Chơi lại 2 lần liên tiếp nhanh & Mỗi lần đều reset sạch vật phẩm, điểm và tọa độ nhân vật. & TV1 \\
+\texttt{F1.1.4-06} & BVA & Thoát Pause về Menu khi HP = 1 & Lưu bản dở thành công với saved\_hp = 1 và đúng tọa độ hiện tại. & TV1 \\
+\texttt{F1.1.4-07} & State & Game Over -> nhấn Về Menu -> quay lại nhấn Tiếp tục & Đã xóa bản lưu dở khi chết nên Tiếp tục mở màn mới nhất đã mở. & TV1 \\
+\texttt{F1.1.4-08} & State & Từ Pause nhấn Chơi lại màn hiện tại & Xóa bản lưu dở, timeScale = 1, bắt đầu lại từ đầu màn. & TV1 \\
+\texttt{F1.1.4-09} & Exception & Chưa gán pausePanel trên Inspector & Bấm Esc không gây NullReference, chỉ đảo trạng thái nội bộ. & TV1 \\
+\texttt{F1.1.4-10} & Exception & Chưa gán gameOverPanel trên GameManager & Tự động gọi ReloadLevel() dự phòng để tránh game bị kẹt. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.2.1 --- Chạy trái / phải (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.2.1 (Chạy trái / phải)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.2.1-01} & EP & Giữ phím D hoặc mũi tên phải & Nhân vật di chuyển mượt sang phải với tốc độ = 7, mặt hướng phải. & TV2 \\
+\texttt{F1.2.1-02} & EP & Giữ phím A hoặc mũi tên trái & Nhân vật di chuyển mượt sang trái với tốc độ = 7, lật sprite flipX = true. & TV2 \\
+\texttt{F1.2.1-03} & EP & Thả cả hai phím ngang & Vận tốc ngang về 0 ngay, không bị trượt quán tính dài. & TV2 \\
+\texttt{F1.2.1-04} & BVA & Nhấn đồng thời phím A và D & GetAxisRaw trả về 0, nhân vật đứng yên cân bằng. & TV2 \\
+\texttt{F1.2.1-05} & BVA & Đổi hướng liên tục trái-phải trong 1 giây & Sprite lật hướng chính xác, vận tốc không bị kẹt ở một bên. & TV2 \\
+\texttt{F1.2.1-06} & BVA & Di chuyển khi đang nhảy trên không & Cho phép điều chỉnh hướng rơi ngang bình thường. & TV2 \\
+\texttt{F1.2.1-07} & State & Từ Idle nhấn giữ D & Chuyển sang trạng thái vận tốc > 0 và kích hoạt Animator Run. & TV2 \\
+\texttt{F1.2.1-08} & State & Đang Pause (timeScale = 0) giữ phím D & FixedUpdate không tịnh tiến nhân vật. & TV2 \\
+\texttt{F1.2.1-09} & Exception & Không có SpriteRenderer con & Kiểm tra sprite != null ngăn lỗi khi lật mặt. & TV2 \\
+\texttt{F1.2.1-10} & Exception & Rigidbody2D chưa khóa xoay & Awake() tự ép rb.freezeRotation = true chống nhân vật bị lăn. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.2.2 --- Nhảy khi chạm đất (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.2.2 (Nhảy khi chạm đất)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.2.2-01} & EP & Đứng trên nền tĩnh nhấn Space & Nhân vật bật nhảy lên với vận tốc dọc jumpForce = 17. & TV2 \\
+\texttt{F1.2.2-02} & EP & Nhảy kết hợp giữ phím D & Nhân vật nhảy theo quỹ đạo parabol sang phải mượt mà. & TV2 \\
+\texttt{F1.2.2-03} & EP & Chạm đất sau cú nhảy và nhấn Space lần mới & Nhảy lại được bình thường ngay khi IsGrounded = true. & TV2 \\
+\texttt{F1.2.2-04} & BVA & Đứng sát mép nền (bán kính quét 0,15) & Vẫn nhận diện chạm đất và nhảy lên khỏi mép được. & TV2 \\
+\texttt{F1.2.2-05} & BVA & Nhảy lên rồi nhấn Space liên tục trên không & Bị chặn hoàn toàn (không nhảy kép ngoài thiết kế). & TV2 \\
+\texttt{F1.2.2-06} & BVA & Khoảng cách tới nền trên khoảng 4 đơn vị & Độ cao nhảy h\_max \textasciitilde{} 4,91 đủ vượt lên nền tầng trên. & TV2 \\
+\texttt{F1.2.2-07} & State & Đang đứng trên nền di chuyển dọc đi lên nhấn Space & Nhân vật nhảy bật rời khỏi nền, không bị dính cứng. & TV2 \\
+\texttt{F1.2.2-08} & State & Rơi tự do khỏi mép nền nhấn Space & Không cho phép nhảy khi đã rời khỏi mặt đất. & TV2 \\
+\texttt{F1.2.2-09} & Exception & Quên gán Transform groundCheck & IsGrounded trả về false an toàn, không ném NullReference. & TV2 \\
+\texttt{F1.2.2-10} & Exception & Chọn sai groundLayer (không khớp layer nền) & Vùng kiểm tra không kích hoạt, giúp dễ phát hiện qua Gizmos vàng. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.2.3 --- Hoạt ảnh 4 trạng thái (Animator) (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.2.3 (Hoạt ảnh 4 trạng thái (Animator))} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.2.3-01} & EP & Đứng yên trên mặt đất & Phát hoạt ảnh Idle lặp đều (Speed = 0, Grounded = true). & TV2 \\
+\texttt{F1.2.3-02} & EP & Chạy sang phải hoặc trái & Phát hoạt ảnh Run (Speed = 1, Grounded = true). & TV2 \\
+\texttt{F1.2.3-03} & EP & Bắt đầu bật nhảy lên cao & Phát hoạt ảnh Jump (!Grounded, VerticalVelocity > 0). & TV2 \\
+\texttt{F1.2.3-04} & BVA & Vận tốc ngang sát ngưỡng Speed = 0,1 & Chuyển trạng thái dứt khoát giữa Idle và Run, không nhấp nháy. & TV2 \\
+\texttt{F1.2.3-05} & BVA & Rời đất theo phương rơi thẳng (Vy < 0) & Không kích hoạt sai hoạt ảnh Jump hướng lên. & TV2 \\
+\texttt{F1.2.3-06} & BVA & Thời điểm vừa chạm nền (Grounded false -> true) & Chuyển qua clip Land trước khi về Idle hoặc Run. & TV2 \\
+\texttt{F1.2.3-07} & State & Hoàn tất clip Land khi đang giữ phím D & Chuyển mượt thẳng về trạng thái Run. & TV2 \\
+\texttt{F1.2.3-08} & State & Hoàn tất clip Land khi thả phím & Chuyển mượt về trạng thái Idle. & TV2 \\
+\texttt{F1.2.3-09} & Exception & Gỡ component Animator khỏi đối tượng nhân vật & Kiểm tra animator != null bỏ qua cập nhật an toàn. & TV2 \\
+\texttt{F1.2.3-10} & Exception & Chuyển màn khi đang ở trạng thái Jump & Màn mới khởi tạo nhân vật sạch về trạng thái Idle. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.2.4 --- Hồi sinh về Checkpoint (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.2.4 (Hồi sinh về Checkpoint)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.2.4-01} & EP & Rơi hố khi chưa chạm cờ nào & Dịch chuyển nhân vật về đúng vị trí xuất phát ban đầu. & TV2 \\
+\texttt{F1.2.4-02} & EP & Đã chạm cờ trung gian rồi rơi hố & Dịch chuyển về đúng tọa độ cờ Checkpoint mới nhất. & TV2 \\
+\texttt{F1.2.4-03} & EP & Hồi sinh khi đang còn 3 HP & Giữ nguyên 2 HP sau khi trừ 1 HP rơi hố (không reset đầy 5 HP). & TV2 \\
+\texttt{F1.2.4-04} & BVA & Hồi sinh khi còn 2 HP -> rơi hố còn 1 HP & Vẫn hồi sinh bình thường về Checkpoint với 1 HP. & TV2 \\
+\texttt{F1.2.4-05} & BVA & Hồi sinh khi còn 1 HP -> rơi hố còn 0 HP & Không hồi sinh nữa, chuyển thẳng sang màn hình Game Over. & TV2 \\
+\texttt{F1.2.4-06} & BVA & Vận tốc rơi lớn trước khi chạm KillZone & Teleport xóa linearVelocity về (0,0), không xuyên nền sau hồi sinh. & TV2 \\
+\texttt{F1.2.4-07} & State & Gọi Respawn(pos) khi bắt đầu màn mới & Vừa đặt lại vị trí vừa nạp đầy HP = 5. & TV2 \\
+\texttt{F1.2.4-08} & State & Rơi hố 2 lần liên tiếp cùng một khu vực & Cả hai lần đều trừ 1 HP và đưa đúng về vị trí cờ. & TV2 \\
+\texttt{F1.2.4-09} & Exception & Chưa có checkpoint tùy chỉnh trong màn & GameManager mặc định gán tọa độ Start của Player làm Checkpoint. & TV2 \\
+\texttt{F1.2.4-10} & Exception & Dịch chuyển khi đang làm con của MovingPlatform & Kiểm tra tách quan hệ cha-con sạch trước khi tiếp tục chơi. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.3.1 --- Bất biến máu 0–5 (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.3.1 (Bất biến máu 0–5)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.3.1-01} & EP & Khởi tạo nhân vật / HealthModel(5) & Current = 5, Max = 5, IsDead = false. & TV2 \\
+\texttt{F1.3.1-02} & EP & Đọc thuộc tính Current từ bên ngoài & Chỉ cho phép đọc (private set), không gán trực tiếp. & TV2 \\
+\texttt{F1.3.1-03} & EP & Gọi SetHealth(3) khi khôi phục bản lưu dở & Current = 3, phát sự kiện OnChanged(3, 5). & TV2 \\
+\texttt{F1.3.1-04} & BVA & Truyền maxHealth <= 0 cho HealthModel & Tự động kẹp Max tối thiểu bằng 1 để giữ bất biến. & TV2 \\
+\texttt{F1.3.1-05} & BVA & Trừ sát thương lớn hơn máu hiện tại (10 > 5) & Current kẹp tại 0, không bao giờ âm; IsDead = true. & TV2 \\
+\texttt{F1.3.1-06} & BVA & Hồi máu vượt quá trần (4 + 10) & Current kẹp tại 5, không bao giờ vượt Max. & TV2 \\
+\texttt{F1.3.1-07} & State & Nhận sát thương khi Current đã bằng 0 & Current vẫn giữ 0, không phát thêm thay đổi sai. & TV2 \\
+\texttt{F1.3.1-08} & State & Hồi máu khi Current đã bằng 5 & Current vẫn giữ 5, không phát sự kiện OnChanged dư thừa. & TV2 \\
+\texttt{F1.3.1-09} & Exception & Gọi TakeDamage(-3) với giá trị âm & Bỏ qua an toàn, máu không bị tăng ngược. & TV2 \\
+\texttt{F1.3.1-10} & Exception & Gọi Heal(-2) với giá trị âm & Bỏ qua an toàn, máu không bị giảm ngược. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.3.2 --- Nhận sát thương và hồi máu (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.3.2 (Nhận sát thương và hồi máu)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.3.2-01} & EP & Đang 5 HP, chạm gai (-1) & Máu giảm còn 4, HUD cập nhật 'Máu: 4/5'. & TV2 \\
+\texttt{F1.3.2-02} & EP & Đang 3 HP, nhặt vật phẩm A (+1) & Máu tăng lên 4, HUD cập nhật 'Máu: 4/5'. & TV2 \\
+\texttt{F1.3.2-03} & EP & Đang 2 HP, nhặt vật phẩm A+ (+2) & Máu tăng lên 4, điểm tăng +20. & TV2 \\
+\texttt{F1.3.2-04} & BVA & Đang 1 HP, chạm gai (-1) & HP về 0, sự kiện OnDied phát đúng một lần, bật Game Over. & TV2 \\
+\texttt{F1.3.2-05} & BVA & Đang 5 HP, nhặt vật phẩm A (+1) & HP giữ nguyên 5, vẫn được cộng đủ +10 điểm. & TV2 \\
+\texttt{F1.3.2-06} & BVA & Gọi Heal(0) hoặc TakeDamage(0) & Không thay đổi trạng thái và không phát sự kiện thừa. & TV2 \\
+\texttt{F1.3.2-07} & State & Áp dụng HealthModel.Apply(+2) từ 2 HP & Tăng lên 4 HP và phát OnChanged(4, 5). & TV2 \\
+\texttt{F1.3.2-08} & State & Áp dụng HealthModel.Apply(-1) từ 5 HP & Giảm xuống 4 HP và phát OnChanged(4, 5). & TV2 \\
+\texttt{F1.3.2-09} & Exception & Kiểm chứng hủy đăng ký OnChanged ở OnDestroy & Không phát sinh ngoại lệ khi đối tượng HUD đã bị hủy. & TV2 \\
+\texttt{F1.3.2-10} & Exception & Tương tác qua giao diện IDamageable & Trap không cần biết lớp cụ thể Health vẫn trừ máu đúng. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.3.3 --- Vật phẩm C, B, A, A+ (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.3.3 (Vật phẩm C, B, A, A+)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.3.3-01} & EP & Nhặt vật phẩm C (Xu) & Điểm +2, máu không đổi, GameObject biến mất. & TV2 \\
+\texttt{F1.3.3-02} & EP & Nhặt vật phẩm B (4 Xu) & Điểm +5, máu không đổi, GameObject biến mất. & TV2 \\
+\texttt{F1.3.3-03} & EP & Nhặt vật phẩm A (Ký hiệu Sigma) & Điểm +10, hồi +1 máu, GameObject biến mất. & TV2 \\
+\texttt{F1.3.3-04} & BVA & Nhặt vật phẩm A+ (Sách) ở mức 4/5 HP & Điểm +20, máu kẹp ở 5/5 (không lên 6/5). & TV2 \\
+\texttt{F1.3.3-05} & BVA & Nhặt toàn bộ vật phẩm ở GiaiTich1 & Đạt chính xác tổng điểm tối đa 39 điểm. & TV2 \\
+\texttt{F1.3.3-06} & BVA & Nhặt toàn bộ vật phẩm ở GiaiTich2 / GiaiTich3 & Đạt chính xác 49 điểm (màn 2) và 77 điểm (màn 3). & TV2 \\
+\texttt{F1.3.3-07} & State & Kiểm tra GradeEffect.Of cho đủ 4 loại dương & Khớp tuyệt đối (2,0), (5,0), (10,1), (20,2). & TV2 \\
+\texttt{F1.3.3-08} & State & Chạm vật phẩm sau khi đã hủy & Không bị cộng điểm kép hai lần. & TV2 \\
+\texttt{F1.3.3-09} & Exception & Quên gán hiệu ứng collectEffect & Bỏ qua Instantiate an toàn, vẫn cộng điểm và hủy vật phẩm. & TV2 \\
+\texttt{F1.3.3-10} & Exception & Đối tượng không phải Player chạm trigger vật phẩm & GetComponentInParent trả null, không thu thập. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.3.4 --- Vật phẩm F (trừ điểm và máu) (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.3.4 (Vật phẩm F (trừ điểm và máu))} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.3.4-01} & EP & Điểm = 20, HP = 5, nhặt vật phẩm F & Điểm giảm còn 10, HP giảm còn 4, vật phẩm tự hủy. & TV2 \\
+\texttt{F1.3.4-02} & EP & Kiểm tra GradeEffect.Of(GradeType.F) & Trả về chính xác cặp giá trị (-10, -1). & TV2 \\
+\texttt{F1.3.4-03} & EP & Xác nhận F là loại duy nhất có điểm âm & GradeEffect.Of(F).score < 0; các loại C/B/A/A+ đều >= 0. & TV2 \\
+\texttt{F1.3.4-04} & BVA & Điểm = 0, nhặt F (-10) & Điểm = -10 (theo ScoreModel hiện tại, đã ghi nhận Bug Log chốt luật). & TV2 \\
+\texttt{F1.3.4-05} & BVA & HP = 1, nhặt F (-1) & HP giảm về 0, kích hoạt luồng hết máu và Game Over. & TV2 \\
+\texttt{F1.3.4-06} & BVA & HP = 5, nhặt F (-1) & HP giảm còn 4 và điểm giảm 10 đồng thời. & TV2 \\
+\texttt{F1.3.4-07} & State & Nhặt A (+10, +1) rồi nhặt F (-10, -1) & Tổng điểm trở về 0 và máu giữ nguyên trạng thái ban đầu. & TV2 \\
+\texttt{F1.3.4-08} & State & Kiểm tra ScoreModel.Add(-10) sau Add(10) & Sự kiện OnScoreChanged phát giá trị mới bằng 0. & TV2 \\
+\texttt{F1.3.4-09} & Exception & Chưa bố trí Prefab F trong 3 màn v1.0 & Xác nhận rõ trong tài liệu: đã cài sẵn mã nguồn, sẽ đặt vào màn ở v2.0. & TV2 \\
+\texttt{F1.3.4-10} & Exception & Kiểm tra tham chiếu healthDelta âm trong GradeCollectible & Nhánh else if gọi TakeDamage(-healthDelta) xử lý đúng dấu. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.3.5 --- Bẫy gai và vùng vực sâu (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.3.5 (Bẫy gai và vùng vực sâu)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.3.5-01} & EP & Chạm bẫy gai tĩnh (Trap) khi HP = 5 & HP giảm còn 4, nhân vật không bị dịch chuyển. & TV2 \\
+\texttt{F1.3.5-02} & EP & Rơi vào vùng vực (KillZone) khi HP = 4 & HP giảm còn 3 và dịch về Checkpoint gần nhất. & TV2 \\
+\texttt{F1.3.5-03} & EP & Kiểm tra kế thừa Trap : Hazard & Ghi đè đúng ApplyHazard(IDamageable, Collider2D). & TV2 \\
+\texttt{F1.3.5-04} & BVA & HP = 1, chạm bẫy gai & HP giảm về 0, kích hoạt bảng Game Over ngay lập tức. & TV2 \\
+\texttt{F1.3.5-05} & BVA & HP = 1, rơi vào KillZone & HP giảm về 0, GameManager gọi OnPlayerDied thay vì hồi sinh. & TV2 \\
+\texttt{F1.3.5-06} & BVA & Cấu hình damage = 1 mặc định trên Hazard & Mỗi lần kích hoạt trừ chính xác 1 đơn vị máu. & TV2 \\
+\texttt{F1.3.5-07} & State & Collider của KillZone ở trạng thái Is Trigger & Hàm Reset() tự bật isTrigger = true khi gắn script. & TV2 \\
+\texttt{F1.3.5-08} & State & Nhân vật vừa hồi sinh khỏi KillZone & Vận tốc về 0, không rơi tiếp ngay trong khung hình đầu. & TV2 \\
+\texttt{F1.3.5-09} & Exception & Vật thể không thực thi IDamageable chạm gai & Kiểm tra target != null bỏ qua an toàn. & TV2 \\
+\texttt{F1.3.5-10} & Exception & Người chơi chạm cạnh bên vùng KillZone dưới đáy & Vẫn kích hoạt OnTriggerEnter2D và hồi sinh đúng vị trí cờ. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.4.1 --- Nền di chuyển dọc (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.4.1 (Nền di chuyển dọc)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.4.1-01} & EP & Quan sát nền khi mới vào màn & Di chuyển tuần hoàn mượt giữa pointA và pointB = pointA + offset. & TV1 \\
+\texttt{F1.4.1-02} & EP & Nhân vật nhảy lên đứng yên trên nền & Được gắn làm con (SetParent) và trôi đồng bộ theo nền. & TV1 \\
+\texttt{F1.4.1-03} & EP & Nhân vật nhảy hoặc bước rời khỏi nền & Được tách khỏi nền (SetParent(null)) và rơi tự nhiên. & TV1 \\
+\texttt{F1.4.1-04} & BVA & Thời điểm tham số t đạt 0 hoặc 1 & Đổi chiều êm tại hai biên A và B nhờ hàm Mathf.PingPong. & TV1 \\
+\texttt{F1.4.1-05} & BVA & Tốc độ speed = 0,5, độ dịch (0, 12) & Hoàn thành 1 chu kỳ đi lên hết 2 giây, không xuyên sàn. & TV1 \\
+\texttt{F1.4.1-06} & BVA & Đứng sát mép nền di chuyển khi đảo chiều & Không bị giật vị trí hoặc lọt xuống dưới mặt nền. & TV1 \\
+\texttt{F1.4.1-07} & State & Nền di chuyển khi game đang Pause (timeScale = 0) & Time.time dừng nên nền đứng yên chính xác. & TV1 \\
+\texttt{F1.4.1-08} & State & Vào lại màn chơi sau Game Over & Nền khởi tạo lại đúng gốc pointA từ Start(). & TV1 \\
+\texttt{F1.4.1-09} & Exception & Chọn nền trong Scene View & OnDrawGizmosSelected vẽ đúng đường cyan và khối đích B. & TV1 \\
+\texttt{F1.4.1-10} & Exception & Collider trigger phía trên chỉ nhận Player & Vật thể khác không bị gắn nhầm làm con của nền. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.4.2 --- Cờ Checkpoint (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.4.2 (Cờ Checkpoint)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.4.2-01} & EP & Chạm cờ Checkpoint giữa màn & GameManager lưu tọa độ transform.position của cờ. & TV1 \\
+\texttt{F1.4.2-02} & EP & Cờ tự bật thuộc tính Is Trigger & Hàm Reset() tự gán col.isTrigger = true. & TV1 \\
+\texttt{F1.4.2-03} & EP & Rơi hố sau khi đi qua cờ & Hồi sinh chính xác tại vị trí cờ vừa chạm. & TV1 \\
+\texttt{F1.4.2-04} & BVA & Màn chơi có 2 cờ liên tiếp (C1 -> C2) & Chạm C2 ghi đè C1; khi rơi hố hồi sinh tại C2. & TV1 \\
+\texttt{F1.4.2-05} & BVA & Quay lại chạm lại cờ đã kích hoạt & Cập nhật tọa độ an toàn, không lỗi, không trừ máu. & TV1 \\
+\texttt{F1.4.2-06} & BVA & Nhảy lướt sát đỉnh vùng trigger cờ & Vẫn ghi nhận Checkpoint ngay khi chạm biên collider. & TV1 \\
+\texttt{F1.4.2-07} & State & Thoát về Menu sau khi chạm cờ -> Tiếp tục & Khôi phục đúng vị trí bản lưu dở và cập nhật checkpoint. & TV1 \\
+\texttt{F1.4.2-08} & State & Chơi lại màn từ đầu (ReloadLevel) & Điểm hồi sinh đặt lại về vị trí xuất phát đầu màn. & TV1 \\
+\texttt{F1.4.2-09} & Exception & Vật thể không phải Player đi qua cờ & Bỏ qua an toàn, không thay đổi tọa độ hồi sinh. & TV1 \\
+\texttt{F1.4.2-10} & Exception & Chưa đặt cờ trong một màn thử nghiệm & Vẫn dùng được vị trí xuất phát mặc định của nhân vật. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.4.3 --- Cổng đích qua màn (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.4.3 (Cổng đích qua màn)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.4.3-01} & EP & Nhân vật chạm cổng đóng cuối màn 1 & Đổi sprite sang cổng mở, chờ 0,8 s rồi chuyển sang màn 2. & TV1 \\
+\texttt{F1.4.3-02} & EP & Hoàn thành màn 2 & Mở khóa màn 3 (unlocked\_levels = 3) và nạp GiaiTich3. & TV1 \\
+\texttt{F1.4.3-03} & EP & Hoàn thành màn 3 (màn cuối) & Quay về scene MainMenu an toàn, không tràn chỉ số. & TV1 \\
+\texttt{F1.4.3-04} & BVA & Chạm cổng liên tiếp trong khoảng trễ 0,8 s & Cờ triggered = true chặn gọi coroutine lần hai. & TV1 \\
+\texttt{F1.4.3-05} & BVA & Delay cấu hình = 0,8 giây & Đủ thời gian nhìn thấy hình cổng mở trước khi đổi scene. & TV1 \\
+\texttt{F1.4.3-06} & BVA & Đi qua màn cuối khi unlocked = 3 & Giá trị unlocked\_levels vẫn giữ ở 3, không thành 4. & TV1 \\
+\texttt{F1.4.3-07} & State & Qua màn khi đang có bản lưu chơi dở cũ & Hàm CompleteCurrentLevel() tự gọi ClearSavedRun(). & TV1 \\
+\texttt{F1.4.3-08} & State & Kiểm tra spriteRenderer đổi hình & Khớp giữa chi\_tiet\_congdong.png và chi\_tiet\_congmo.png. & TV1 \\
+\texttt{F1.4.3-09} & Exception & Quên gán hiệu ứng openEffect tùy chọn & Bỏ qua Instantiate an toàn, vẫn mở cổng và chuyển màn. & TV1 \\
+\texttt{F1.4.3-10} & Exception & Quên gán openSprite & Vẫn chờ delay rồi qua màn bình thường, không lỗi null. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.4.4 --- Nạp màn (LevelManager) (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.4.4 (Nạp màn (LevelManager))} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.4.4-01} & EP & Khởi tạo LevelManager ở MainMenu & Đặt Instance = this và đánh dấu DontDestroyOnLoad. & TV1 \\
+\texttt{F1.4.4-02} & EP & Chuyển từ Menu sang màn 1 rồi màn 2 & LevelManager vẫn tồn tại duy nhất xuyên suốt các scene. & TV1 \\
+\texttt{F1.4.4-03} & EP & Gọi ReloadLevel() khi đang ở màn 2 & Nạp lại đúng scene GiaiTich2 và xóa bản lưu dở. & TV1 \\
+\texttt{F1.4.4-04} & BVA & Tạo bản sao LevelManager thứ 2 khi quay về Menu & Awake() tự hủy bản sao mới, chỉ giữ duy nhất 1 Instance. & TV1 \\
+\texttt{F1.4.4-05} & BVA & Gọi DisplayName(0..2) & Trả về đúng tên môn học tương ứng trong displayNames. & TV1 \\
+\texttt{F1.4.4-06} & BVA & Gọi DisplayName(99) ngoài phạm vi & Trả về chuỗi rỗng an toàn, không văng IndexOutOfRange. & TV1 \\
+\texttt{F1.4.4-07} & State & Hoàn thành màn -> CurrentIndex tăng đúng 1 & Đồng bộ hoàn toàn với tên scene đang nạp. & TV1 \\
+\texttt{F1.4.4-08} & State & Gọi GoToMenu() khi nhân vật còn sống & Tự động lưu 5 trường saved\_* vào PlayerPrefs. & TV1 \\
+\texttt{F1.4.4-09} & Exception & Thiếu mảng displayNames trên Inspector & Tự động dự phòng trả về tên kỹ thuật trong levelScenes. & TV1 \\
+\texttt{F1.4.4-10} & Exception & Gọi ResetProgress() & Xóa bản lưu dở và đặt unlocked\_levels về lại 1. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.4.5 --- Camera bám và Parallax (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.4.5 (Camera bám và Parallax)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.4.5-01} & EP & Nhân vật chạy phải liên tục & Camera trượt mượt theo sau với khoảng trễ smoothTime = 0,15. & TV1 \\
+\texttt{F1.4.5-02} & EP & Nhân vật nhảy lên cao & Camera nâng theo trục Y mượt mà khi bật followY = true. & TV1 \\
+\texttt{F1.4.5-03} & EP & Chạy xa khỏi bề rộng một tấm ảnh nền & ParallaxBackground tự xoay vòng 2 bản sao, không lộ khoảng hở. & TV1 \\
+\texttt{F1.4.5-04} & BVA & Bật useBounds và chạy tới biên minX / maxX & Camera kẹp chặt tại giới hạn, không trôi ra ngoài màn. & TV1 \\
+\texttt{F1.4.5-05} & BVA & Đặt smoothTime = 0 & Camera bám tức thời sát mục tiêu không có độ trễ. & TV1 \\
+\texttt{F1.4.5-06} & BVA & parallaxEffectX = 0 vs 1 & 0 = nền đứng yên, 1 = trôi đồng bộ cùng tốc độ camera. & TV1 \\
+\texttt{F1.4.5-07} & State & Camera cập nhật trong LateUpdate() & Luôn đọc vị trí nhân vật sau FixedUpdate, chống rung hình. & TV1 \\
+\texttt{F1.4.5-08} & State & Giữ nguyên tọa độ trục Z của camera & Không bị đẩy Z = 0 làm mất toàn bộ khung hình 2D. & TV1 \\
+\texttt{F1.4.5-09} & Exception & Quên gán target trên CameraFollow & Start() tự tìm đối tượng có tag 'Player' để gán. & TV1 \\
+\texttt{F1.4.5-10} & Exception & Không có Camera.main trong scene test & ParallaxBackground thoát sớm an toàn ở Start(). & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.5.1 --- Thua khi hết máu (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.5.1 (Thua khi hết máu)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.5.1-01} & EP & Giảm HP từ 1 về 0 do gai & Sự kiện Health.OnDied kích hoạt PlayerCharacter.HandleDied(). & TV2 \\
+\texttt{F1.5.1-02} & EP & Giảm HP từ 1 về 0 do rơi hố & OnPlayerFell thấy HP == 0 -> OnDied -> bật Game Over. & TV2 \\
+\texttt{F1.5.1-03} & EP & Giảm HP từ 1 về 0 do nhặt F & Vẫn kích hoạt đúng chuỗi Game Over chuẩn. & TV2 \\
+\texttt{F1.5.1-04} & BVA & Đúng lúc HP về 0 khi đang có bản lưu dở & GameManager.OnPlayerDied() xóa bản lưu dở (ClearSavedRun). & TV2 \\
+\texttt{F1.5.1-05} & BVA & Kiểm tra Time.timeScale ngay sau khi thua & Phải bằng 0f để đóng băng hoàn toàn thế giới game. & TV2 \\
+\texttt{F1.5.1-06} & BVA & Kiểm tra HP = 1 sau sát thương không chết & Không kích hoạt HandleDied() hay bật panel Game Over. & TV2 \\
+\texttt{F1.5.1-07} & State & Nhấn Chơi lại sau khi thua & Phải phục hồi timeScale = 1f và nạp lại màn đầy máu. & TV2 \\
+\texttt{F1.5.1-08} & State & Nhấn Về Menu sau khi thua & Về MainMenu bình thường, không bị khóa băng thời gian. & TV2 \\
+\texttt{F1.5.1-09} & Exception & Mất đăng ký OnDisable khi hủy nhân vật & Gỡ listener đúng chuẩn, không để sự kiện treo. & TV2 \\
+\texttt{F1.5.1-10} & Exception & GameOverPanel chưa được gán & Hệ thống tự gọi ReloadLevel() dự phòng. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.5.2 --- Tính và phát sự kiện điểm (PT: TV1 · Test: TV2)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.5.2 (Tính và phát sự kiện điểm)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.5.2-01} & EP & Khởi tạo màn chơi mới & GameManager.Score = 0, ScoreModel.Score = 0. & TV2 \\
+\texttt{F1.5.2-02} & EP & Cộng dồn nhiều lần (+10 rồi +5) & Điểm tích lũy bằng 15 chính xác. & TV2 \\
+\texttt{F1.5.2-03} & EP & Phát sự kiện OnScoreChanged & HUD nhận đúng giá trị điểm mới ngay sau mỗi lần AddScore. & TV2 \\
+\texttt{F1.5.2-04} & BVA & Cộng giá trị 0 điểm & Tổng điểm không thay đổi. & TV2 \\
+\texttt{F1.5.2-05} & BVA & Cộng +10 rồi cộng -10 & Điểm trở về 0 chính xác. & TV2 \\
+\texttt{F1.5.2-06} & BVA & Thu thập toàn bộ điểm ở màn 3 & Tổng điểm đạt đúng 77 điểm tối đa. & TV2 \\
+\texttt{F1.5.2-07} & State & Khôi phục từ bản lưu dở (saved\_score = 22) & GameManager phát OnScoreChanged(22) để HUD đồng bộ. & TV2 \\
+\texttt{F1.5.2-08} & State & Chuyển sang màn mới (LoadLevel) & GameManager mới khởi tạo Score = 0 cho màn đó. & TV2 \\
+\texttt{F1.5.2-09} & Exception & Không có HUD nào đăng ký OnScoreChanged & Toán tử ?.Invoke chặn hoàn toàn lỗi NullReference. & TV2 \\
+\texttt{F1.5.2-10} & Exception & Nhặt hai vật phẩm cùng khung hình & Cả hai đều cộng dồn tuần tự, không mất điểm. & TV2 \\
+\end{longtable}
+\endgroup
+
+\section{F1.5.3 --- Mở khóa màn tuần tự (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.5.3 (Mở khóa màn tuần tự)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.5.3-01} & EP & Tạo LevelProgress(3) mặc định & Chỉ màn index 0 mở; index 1 và 2 bị khóa. & TV1 \\
+\texttt{F1.5.3-02} & EP & Gọi Complete(0) & Mở khóa index 1; Unlocked tăng từ 1 lên 2. & TV1 \\
+\texttt{F1.5.3-03} & EP & Gọi Complete(1) & Mở khóa index 2; Unlocked tăng từ 2 lên 3. & TV1 \\
+\texttt{F1.5.3-04} & BVA & Kiểm tra IsUnlocked(-1) & Trả về false (chặn chỉ số âm). & TV1 \\
+\texttt{F1.5.3-05} & BVA & Kiểm tra IsUnlocked(5) khi Count = 3 & Trả về false (chặn chỉ số vượt biên). & TV1 \\
+\texttt{F1.5.3-06} & BVA & Gọi Complete(2) tại màn cuối & Unlocked giữ nguyên 3, không tràn lên 4. & TV1 \\
+\texttt{F1.5.3-07} & State & Chơi lại Complete(0) khi đã mở đủ 3 màn & Unlocked giữ nguyên 3, không cộng đúp. & TV1 \\
+\texttt{F1.5.3-08} & State & Khởi tạo LevelProgress(3, unlocked: 0) & Tự kẹp Unlocked tối thiểu bằng 1. & TV1 \\
+\texttt{F1.5.3-09} & Exception & Gọi Complete với chỉ số âm & Không làm sai bất biến Unlocked (cần guard bổ sung nếu mở rộng). & TV1 \\
+\texttt{F1.5.3-10} & Exception & Danh sách màn chỉ có 1 màn (Count = 1) & Hoàn thành màn 0 quay về Menu an toàn. & TV1 \\
+\end{longtable}
+\endgroup
+
+\section{F1.5.4 --- Lưu tiến độ PlayerPrefs (PT: TV2 · Test: TV1)}
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{} C{1.5cm} C{1.35cm} L{4.7cm} L{5.4cm} C{0.85cm} @{}}
+\caption{10 kịch bản kiểm thử cho chức năng F1.5.4 (Lưu tiến độ PlayerPrefs)} \\
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endfirsthead
+\toprule
+\hdr{Mã TC} & \hdr{Kỹ thuật} & \hdr{Dữ liệu / Tình huống thao tác} & \hdr{Kết quả mong đợi} & \hdr{Test} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{F1.5.4-01} & EP & Mở game lần đầu (chưa có khóa) & Awake() tự tạo unlocked\_levels = 1. & TV1 \\
+\texttt{F1.5.4-02} & EP & Qua màn 1 và tắt hẳn ứng dụng mở lại & PlayerPrefs vẫn lưu unlocked\_levels = 2 bền vững. & TV1 \\
+\texttt{F1.5.4-03} & EP & Tạm dừng về Menu khi còn sống & Ghi đủ has\_saved\_run = 1 và 5 trường trạng thái chơi dở. & TV1 \\
+\texttt{F1.5.4-04} & BVA & Tọa độ nhân vật có giá trị âm & Khôi phục chính xác saved\_pos\_x và saved\_pos\_y kiểu float. & TV1 \\
+\texttt{F1.5.4-05} & BVA & Nhấn Tiếp tục khi chưa có bản lưu dở & TryConsumeSavedRun trả về false, nạp màn mới nhất đã mở. & TV1 \\
+\texttt{F1.5.4-06} & BVA & Xóa bản lưu dở sau khi khôi phục một lần & pendingRestore đặt về false tránh lặp khôi phục ngoài ý muốn. & TV1 \\
+\texttt{F1.5.4-07} & State & Người chơi nhấn ResetProgress() & Đưa unlocked\_levels về 1 và xóa bản lưu dở. & TV1 \\
+\texttt{F1.5.4-08} & State & Đọc HasProgress khi unlocked=1, has\_saved=1 & Trả về true để mở khóa nút Tiếp tục. & TV1 \\
+\texttt{F1.5.4-09} & Exception & Gọi SaveCurrentRun rồi tắt đột ngột & Gọi PlayerPrefs.Save() tường minh để ghi xuống đĩa ngay. & TV1 \\
+\texttt{F1.5.4-10} & Exception & Ghi nhận giới hạn so với JSON ở v2.0 & Đã lập kế hoạch chuyển sang SaveManager JSON + CustomException. & TV1 \\
+\end{longtable}
+\endgroup

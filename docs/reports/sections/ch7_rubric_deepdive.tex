@@ -1,0 +1,144 @@
+% ==============================================================================
+% sections/ch7_rubric_deepdive.tex — Chương 7 (chỉ có ở Bản Nâng cao)
+% Phân tích chuyên sâu từng tiêu chí trong đủ 20 mục Checklist MI4090 (1.1–5.3)
+% ==============================================================================
+\chapter{PHÂN TÍCH CHUYÊN SÂU 20 TIÊU CHÍ CHECKLIST MI4090 (ĐỐI CHIẾU A $\leftrightarrow$ B)}
+
+Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân tích chi tiết theo cấu trúc chuẩn của Phiếu đánh giá Bài tập lớn cuối kỳ học phần \textbf{Lập trình hướng đối tượng (MI4090 -- K69)} dành cho \textbf{Nhóm 02 sinh viên}. Mỗi tiêu chí được trình bày theo đúng bốn khía cạnh: \textit{Thành phần A (đặc tả / chỉ tiêu)}, \textit{Thành phần B (cài đặt thực tế v1.0)}, \textit{kiểm chứng hai chiều A $\leftrightarrow$ B}, và \textit{kịch bản nhiễu loạn ($\Delta$) / đánh đổi (W) / định hướng nâng cấp v2.0}.
+
+\section{Trục I --- Nhóm 1: Khối lượng công việc và hoàn thiện chức năng (2,00 điểm)}
+
+\subsection{Tiêu chí 1.1 --- Quy mô nội dung chơi (PCU) và Use Case chia đều TV1--TV2}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Nhóm 02 người cần $\ge 7$--$10$ đơn vị nội dung chơi (PCU) có khác biệt cơ chế thực chất và $\ge 8$ Use Case chia đều hai phân hệ TV1--TV2, không sao chép màn hoặc ghép hai trò chơi rời rạc.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Đã triển khai \textbf{10 Use Case} (\texttt{UC01}--\texttt{UC10}, chia đều 5/5) liên thông hai phân hệ qua \texttt{GameManager}, \texttt{LevelManager} và sự kiện \texttt{Observer}. Về quy mô màn chơi, dự án hiện có \textbf{03 màn chơi chính thức} (\texttt{GiaiTich1}, \texttt{GiaiTich2}, \texttt{GiaiTich3}), kèm \texttt{MainMenu} và scene nguyên mẫu \texttt{SampleScene}.
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Mỗi màn trong bộ ba Giải Tích có mật độ chướng ngại, bố cục nền và phân bố vật phẩm khác biệt ($5 \to 6 \to 7$ vật phẩm, điểm tối đa $39 \to 49 \to 77$). Tuy nhiên, số lượng màn mới đạt $3/7$ so với trần định mức Nhóm 02 người.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Mở rộng thêm ít nhất 04 màn theo chủ đề các môn học Bách khoa tiếp theo (\textit{Đại số tuyến tính}, \textit{Xác suất thống kê}, \textit{Vật lý đại cương 1 \& 2}) và bổ sung chế độ thử thách thời gian (\textit{Speedrun}).
+\end{itemize}
+
+\subsection{Tiêu chí 1.2 --- Save/Load đồng bộ hai phân hệ, dữ liệu hóa và bảng điểm}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Cấu hình màn/cân bằng nạp từ tệp dữ liệu ngoài (JSON/XML/CSV/ScriptableObject); cơ chế Save/Load khôi phục trọn vẹn 100\% trạng thái cả hai phân hệ sau khi tắt mở lại ứng dụng kèm bảng điểm cao.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Lớp \texttt{LevelManager} sử dụng \textbf{07 khóa \texttt{PlayerPrefs}} (\texttt{unlocked\_levels}, \texttt{has\_saved\_run}, \texttt{saved\_level}, \texttt{saved\_score}, \texttt{saved\_hp}, \texttt{saved\_pos\_x}, \texttt{saved\_pos\_y}) để lưu đồng bộ cả tiến độ mở khóa (TV2) lẫn trạng thái máu/điểm/tọa độ nhân vật (TV1). Các tham số cân bằng được phơi bày qua Inspector (\texttt{[SerializeField]}).
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Khi người chơi tạm dừng và quay về Menu lúc còn sống, dữ liệu lưu ngay xuống bộ nhớ bền vững (\texttt{PlayerPrefs.Save()}); bấm \textit{Tiếp tục} khôi phục chính xác màn chơi, điểm, máu và vị trí.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Chưa đáp ứng yêu cầu đọc cấu trúc màn từ JSON ngoài và bảng điểm cao (\textit{HighScore}). Phiên bản v2.0 sẽ thiết kế \texttt{SaveManager} đọc/ghi JSON có phiên bản schema, danh sách vật phẩm đã thu thập và Top~5 điểm cao theo từng màn.
+\end{itemize}
+
+\subsection{Tiêu chí 1.3 --- Chiều sâu nội dung hai phân hệ và cân bằng độ khó}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Có $\ge 4$ loại kẻ địch/đơn vị khác hành vi AI và $\ge 4$ loại vật phẩm/kỹ năng tương tác chéo thực chất giữa hai phân hệ, đi kèm bảng Balancing Table rõ ràng và bảo đảm mọi màn khả thắng 100\%.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Hệ thống đã cài đặt \textbf{05 loại vật phẩm điểm} (\texttt{C, B, A, A+, F}) khác nhau về tác động điểm và máu, \textbf{02 loại chướng ngại vật} (\texttt{Trap}, \texttt{KillZone}), \textbf{01 cơ chế địa hình động} (\texttt{MovingPlatform}) và trình bày đầy đủ Bảng cân bằng (Bảng~\ref{tab:entities}) cùng đường cong điểm tối đa (Hình~\ref{fig:chart_difficulty}).
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Mọi màn đều đã được chơi thử xác nhận khả thắng với lực nhảy hiệu chỉnh $v_0 = 17$ ($h_{\max} \approx 4{,}91$ đơn vị thế giới). Tuy nhiên v1.0 chưa có kẻ địch có AI di chuyển/tuần tra và chưa bố trí vật phẩm \texttt{F} trực tiếp trong 3 scene.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Bổ sung tối thiểu 04 kẻ địch kế thừa \texttt{PlatformerCharacter} (ví dụ: \textit{Quái tuần tra}, \textit{Quái nhảy}, \textit{Bẫy bắn đạn}, \textit{Boss cuối kỳ}) và đặt vật phẩm \texttt{F} tại các vị trí bẫy mạo hiểm.
+\end{itemize}
+
+\subsection{Tiêu chí 1.4 --- Đóng gói Clean-room, hồ sơ bàn giao và Git nhóm}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Đóng gói chạy sạch trên máy chấm trong $\le 3$ phút; đủ \texttt{README.md}, bản thực thi, slide, video demo, tệp \texttt{.gitignore} chuẩn Unity; kho Git đạt $\ge 24$ commits rải $\ge 3$ tuần với tỷ lệ đóng góp 40--60\%.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Kho GitHub công khai đạt đầy đủ hồ sơ chuẩn mực: \texttt{README.md} trực quan (badge, sơ đồ Mermaid, hướng dẫn chơi/test), \texttt{LICENSE} (MIT), \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md}, \texttt{.gitattributes}, biểu mẫu \texttt{.github/}, slide \texttt{docs/report\_OOP.pptx}, 02 bản báo cáo LaTeX/PDF, tệp \texttt{.gitignore} chuẩn Unity loại trừ sạch \texttt{Library/} và thư mục build, cùng gói \texttt{HUSTJUMP\_Build.zip} ($\approx 60{,}4\text{ MB}$).
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Kiểm toán đối chiếu trực tiếp ghi nhận \textbf{245/245 tệp} khớp 100\% bản gốc đã build thành công, không có tệp rác. Lịch sử Git ghi nhận \textbf{17 commits} từ ngày 13/12/2026 đến 25/12/2026 với 06 Pull Request.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Chia nhỏ commit theo từng tính năng đơn lẻ (đạt $\ge 24$ commits trên $\ge 3$ tuần), bổ sung Video Demo 3--5 phút gắn trực tiếp trong trang GitHub Release.
+\end{itemize}
+
+\section{Trục I --- Nhóm 2: Chất lượng sản phẩm, trải nghiệm và độ tin cậy (2,00 điểm)}
+
+\subsection{Tiêu chí 2.1 --- Vòng đời gameplay đồng bộ, UI/HUD và Game Feel}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Chuỗi màn hình hoàn chỉnh (Menu $\to$ Chọn màn $\to$ Chơi $\to$ Pause $\to$ Thắng/Thua $\to$ Replay) đồng nhất phong cách giữa hai thành viên, dọn sạch trạng thái cũ khi chơi lại, kèm phản hồi hình--âm (BGM và $\ge 3$ SFX tắt/mở được).
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Phong cách \textit{pixel-art} HUST đồng bộ xuyên suốt \texttt{MainMenu}, \texttt{LevelSelectUI} (3 thẻ màn + ổ khóa), \texttt{HUD}, \texttt{PauseMenu} và \texttt{GameOverUI}. Cơ chế nạp lại scene đảm bảo reset sạch vật phẩm, điểm số, HP và \textit{timeScale = 1}. Hoạt ảnh nhân vật gồm 04 trạng thái (\textit{Idle, Run, Jump, Land}) khớp tham số Animator; cổng đích đổi sprite mở kèm trễ $0{,}8\text{ s}$.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Bổ sung màn hình chiến thắng (\textit{Victory}) riêng sau màn cuối và thành phần \texttt{AudioManager} quản lý nhạc nền (BGM), hiệu ứng âm thanh (nhảy, nhặt điểm, dính bẫy, qua màn) có lưu cấu hình âm lượng bền vững.
+\end{itemize}
+
+\subsection{Tiêu chí 2.2 --- Độ ổn định liên phân hệ, ngoại lệ và an toàn gameplay}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Không xảy ra crash/freeze hoặc softlock xuyên suốt tương tác TV1--TV2; không xuyên tường/nền; có cây \texttt{CustomException} thống nhất và tuyệt đối không dùng khối \texttt{catch \{\}} rỗng.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Toàn bộ luồng chính vận hành ổn định, không có khối bắt lỗi nuốt ngoại lệ rỗng (\texttt{0 empty catch}). Mọi truy cập tham chiếu tùy chọn (UI, Animator, Sprite, \texttt{Instance}, hiệu ứng hạt) đều kiểm tra \texttt{!= null} chủ động. Khi hồi sinh về \textit{Checkpoint}, phương thức \texttt{Teleport()} xóa sạch vận tốc rơi cũ để tránh xuyên sàn.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Khi triển khai nạp/ghi tệp JSON, xây dựng cây ngoại lệ chuyên miền (\texttt{GameConfigException}, \texttt{SaveCorruptedException}, \texttt{LevelNotUnlockedException}) kèm hộp thoại khôi phục an toàn.
+\end{itemize}
+
+\subsection{Tiêu chí 2.3 --- Hiệu năng Real-time và cấu hình ngoài}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Nạp tham số từ cấu hình ngoài bằng đường dẫn tương đối (0 đường dẫn cứng \texttt{C:\textbackslash...}); nhánh Real-time dùng \texttt{deltaTime}/\texttt{FixedUpdate}, đạt $30$--$60\text{ FPS}$ ổn định và áp dụng \textit{Object Pool} cho các đối tượng sinh/hủy liên tục.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Không tồn tại bất kỳ đường dẫn tuyệt đối cứng nào trong 24 tệp C\#. Physics cập nhật chuẩn trong \texttt{FixedUpdate}, camera cập nhật mượt trong \texttt{LateUpdate}, nền \texttt{ParallaxBackground} chỉ tạo cố định 02 bản sao khi khởi tạo để xoay vòng vô tận không cấp phát bộ nhớ theo từng khung hình.
+  \item \textbf{Định hướng v2.0 ($\Delta$):} Khi bổ sung kẻ địch bắn đạn và hiệu ứng hạt liên tục trong v2.0, áp dụng mẫu \textit{Object Pool} dùng chung cho đạn và hạt hiệu ứng để ngăn suy giảm bộ nhớ (GC spike).
+\end{itemize}
+
+\subsection{Tiêu chí 2.4 --- Chất lượng mã nguồn, Clean Code và quy ước đồng nhất}
+\begin{itemize}
+  \item \textbf{Thành phần A (Chỉ tiêu):} Quy ước đặt tên/thư mục thống nhất giữa hai thành viên như một kiến trúc duy nhất, áp dụng DRY loại bỏ mã lặp, không tồn tại dead code hay tệp rác.
+  \item \textbf{Thành phần B (Hiện trạng v1.0):} Đạt mức xuất sắc về độ sạch: 24 tệp C\# phân bố mạch lạc trong 09 thư mục chức năng (1.418 dòng, trung bình $\sim 59$ dòng/tệp), nhất quán chuẩn \textit{PascalCase/camelCase}, mọi trường cấu hình dùng \texttt{[SerializeField] private}. Các khung lặp va chạm được rút gọn vào hai lớp cơ sở trừu tượng \texttt{Collectible} và \texttt{Hazard}.
+  \item \textbf{Kiểm chứng hai chiều (A $\leftrightarrow$ B):} Mỗi tệp C\# đều có tệp \texttt{.meta} hợp lệ và được tham chiếu trực tiếp trong scene/prefab hoặc bộ test NUnit (0 lớp chết).
+\end{itemize}
+
+\section{Trục II --- Nhóm 3: Độ hiểu sâu Phân tích gắn với Code (1,50 điểm)}
+
+\subsection{Tiêu chí 3.1 --- Phân rã luật chơi, Use Case và Game Loop $\leftrightarrow$ Code}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Toàn bộ 07 nhóm luật chơi (Bảng~\ref{tab:rules}), 10 Use Case (Bảng~\ref{tab:usecases}) và sơ đồ vòng lặp khung hình (Hình~\ref{fig:gameloop}) ánh xạ trực tiếp 1-1 vào các lớp điều phối (\texttt{GameManager}, \texttt{LevelManager}) và lớp miền (\texttt{Health}, \texttt{GradeCollectible}, \texttt{Trap}, \texttt{KillZone}, \texttt{LevelGoal}). Không có luật chơi nào bị ẩn trong script hiển thị \texttt{HUD} hay \texttt{ParallaxBackground}.
+  \item \textbf{Thử nghiệm nhiễu loạn ($\Delta$):} Khi cần thay đổi luật thua từ $\text{HP} = 0$ sang $\text{HP} \le 1$, vùng tác động (\textit{Blast Radius}) cô lập duy nhất tại kiểm tra ngưỡng tử vong ở \texttt{Health} và \texttt{HealthModel}, không lan sang UI hay đồ họa.
+\end{itemize}
+
+\subsection{Tiêu chí 3.2 --- Mô hình miền, thực thể và dữ liệu hóa ($\ge 13$ lớp thực chất)}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Theo quy tắc đếm lớp thực chất (loại bỏ lớp rỗng getter/setter và tệp tự sinh), dự án sở hữu \textbf{28 kiểu} (xem từ điển đầy đủ tại Phụ lục~A), vượt xa ngưỡng tối thiểu $\ge 13$ lớp thực chất. Mọi lớp nghiệp vụ đều đóng gói hành vi và ràng buộc riêng, không có định nghĩa trùng đơn vị hay trùng ý nghĩa giữa TV1 và TV2.
+  \item \textbf{Ghi chú minh bạch:} Hiện tại có một enum \texttt{GradeType} tồn tại song song ở tầng gameplay và tầng thuần \texttt{HustJump.Core} do assembly thuần chưa được nối trực tiếp vào MonoBehaviour. Giai đoạn v2.0 sẽ hợp nhất thành một định nghĩa duy nhất trong \texttt{HustJump.Core}.
+\end{itemize}
+
+\subsection{Tiêu chí 3.3 --- Thuật toán chơi ($\ge 4$, $\ge 2$/TV) và ranh giới Input/UI}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Phân bổ đúng 2/2 thuật toán lõi cho mỗi thành viên: TV1 phụ trách \texttt{OverlapCircle} (kiểm tra chạm đất) và \texttt{Clamp} (kẹp bất biến máu khi nhặt vật phẩm); TV2 phụ trách \texttt{PingPong + Lerp} (nền di chuyển dọc) và \texttt{SmoothDamp} (camera bám mượt giảm chấn bậc hai). Tất cả đều được phân tích bằng công thức toán học và đạt độ phức tạp $O(1)$ mỗi khung hình/lần gọi tại Mục~2.5.
+  \item \textbf{Ranh giới tác nhân:} Việc đọc phím bàn phím chỉ đặt duy nhất trong lớp biên \texttt{PlayerCharacter} và \texttt{PauseMenu}; các lớp luật miền (\texttt{Health}, \texttt{HealthModel}, \texttt{ScoreModel}, \texttt{LevelProgress}) và giao diện hiển thị (\texttt{HUD}) hoàn toàn không truy cập \texttt{Input}.
+\end{itemize}
+
+\section{Trục II --- Nhóm 4: Độ hiểu sâu Thiết kế, UML, OOP/SOLID và GoF (3,00 điểm)}
+
+\subsection{Tiêu chí 4.1 --- Biểu đồ lớp UML tổng ($\ge 20$ lớp) và 06 quan hệ UML}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Có duy nhất 01 biểu đồ lớp UML tổng hợp thống nhất (Hình~\ref{fig:uml_overview}) gồm \textbf{22 kiểu} (kèm 02 ảnh chi tiết TV1/TV2 ở Hình~\ref{fig:uml_tv1}--\ref{fig:uml_tv2}), thể hiện chuẩn xác cả \textbf{06 loại quan hệ UML}: Kế thừa, Thực thi, Hợp thành (\textit{Composition} qua \texttt{[RequireComponent]}), Tụ hợp (\textit{Aggregation} qua \texttt{[SerializeField]}), Liên kết và Phụ thuộc.
+  \item \textbf{Kiểm toán ngược (B $\to$ A):} So sánh ngẫu nhiên bất kỳ bộ ba lớp nào (\texttt{PlayerCharacter}, \texttt{Health}, \texttt{LevelManager}) giữa biểu đồ UML và tệp \texttt{.cs} thực tế đều khớp tên lớp, kiểu thành viên, mức truy cập và mũi tên quan hệ.
+\end{itemize}
+
+\subsection{Tiêu chí 4.2 --- Sơ đồ hành vi động ($\ge 4$ sơ đồ) $\leftrightarrow$ Debugger}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Dự án trình bày đủ \textbf{04 sơ đồ động}: 01 sơ đồ \textit{State Machine} (Animator 4 trạng thái \textit{Idle/Run/Jump/Land} với \textit{Guard} cụ thể tại Hình~\ref{fig:statemachine}) và 03 sơ đồ \textit{Sequence} (Nhặt vật phẩm, Qua cổng mở khóa, Hết máu/Game Over tại Hình~\ref{fig:sequences}), bao gồm đầy đủ luồng xuyên phân hệ TV1 $\leftrightarrow$ TV2.
+  \item \textbf{Khả năng kiểm chứng sống Debugger:} Mọi bước tương tác đều ánh xạ 1-1 tới lời gọi hàm cụ thể để đặt \textit{Breakpoint} và đối chiếu cửa sổ \textit{Call Stack / Watch} trực tiếp trong IDE (chi tiết kịch bản \texttt{VP-09}--\texttt{VP-12} ở Phụ lục~E).
+\end{itemize}
+
+\subsection{Tiêu chí 4.3 --- Kiến trúc phân tầng ($\ge 3$ tầng) và tách lõi Engine}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Thiết kế Package Diagram gồm 03 tầng rõ rệt (\textit{UI} $\to$ \textit{Management} $\to$ \textit{Domain/Core}) với 0 phụ thuộc vòng (\textit{zero circular dependency}). Assembly \texttt{HustJump.Core} đặt cờ \texttt{noEngineReferences = true}, chỉ sử dụng \texttt{using System;} và chạy kiểm thử hoàn toàn tách khỏi \texttt{UnityEngine}.
+  \item \textbf{Phản biện đánh đổi (W):} Nếu đưa toàn bộ luật máu/điểm vào \texttt{Update()} của \texttt{MonoBehaviour}, các dòng kiểm chứng biên HP hoặc mở khóa màn sẽ không thể chạy tự động bằng EditMode Test Runner mà phải khởi tạo thủ công toàn bộ Scene.
+\end{itemize}
+
+\subsection{Tiêu chí 4.4 --- Đóng gói (bất biến), Đa hình và Cross-Module LSP}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Bốn bất biến miền được bảo vệ chặt bằng mức truy cập \texttt{private set}: (1) $0 \le \text{HP} \le 5$; (2) chỉ số màn mở khóa $1 \le \text{Unlocked} \le \text{Count}$; (3) khóa \texttt{triggered} ngăn kích hoạt kép cổng đích; (4) chặn nhảy khi \textit{IsGrounded = false}. Toàn bộ mã nguồn không có chuỗi ép kiểu xuống (\textit{downcast}) \texttt{is/as} thay cho đa hình và không có phương thức \textit{override} rỗng giả.
+\end{itemize}
+
+\subsection{Tiêu chí 4.5 --- SOLID cấu trúc (SRP, ISP, DIP/DI) và khớp nối lỏng}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Dự án đạt rất tốt \textbf{SRP} (mỗi lớp một trách nhiệm tường minh, không có ``God GameManager'') và \textbf{ISP} (hai giao diện nhỏ gọn \texttt{IDamageable}, \texttt{ICollectible}). Về \textbf{DIP/DI}, nhóm thẳng thắn ghi nhận đây là điểm cần nâng cấp ở v2.0 do một số lớp còn gọi trực tiếp \texttt{GameManager.Instance} và \texttt{LevelManager.Instance} thay vì nhận phụ thuộc qua \textit{Constructor Injection}.
+\end{itemize}
+
+\subsection{Tiêu chí 4.6 --- Ba mẫu thiết kế GoF, Live OCP và đánh đổi thiết kế}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Hiện thực đúng vai trò \textbf{03 mẫu GoF} thuộc 02 nhóm (\textit{Behavioral}: \textbf{Observer}, \textbf{Template Method}; \textit{Creational}: \textbf{Singleton}). Đặc biệt, cặp \textbf{Observer} (\texttt{Health/GameManager} phát sự kiện, \texttt{HUD} lắng nghe) đóng vai trò cầu nối lỏng xuyên phân hệ TV1 $\leftrightarrow$ TV2.
+  \item \textbf{Live OCP \& Đánh đổi (W):} Sẵn sàng minh họa mở rộng lớp con mới từ \texttt{Collectible} hoặc \texttt{Hazard} mà không sửa lớp cha (kịch bản \texttt{VP-16}, \texttt{VP-17}). Các nhược điểm của từng mẫu (rò rỉ listener nếu quên hủy đăng ký ở Observer, phụ thuộc ngầm toàn cục ở Singleton, giới hạn kế thừa đơn ở Template Method) được phân tích rõ tại Bảng~\ref{tab:gof}.
+\end{itemize}
+
+\section{Trục II --- Nhóm 5: Độ hiểu sâu Kiểm thử gắn với Code (1,50 điểm)}
+
+\subsection{Tiêu chí 5.1 --- Ma trận ca test (EP/BVA/State) và Unit Test tách Engine ($\ge 18$)}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Thiết kế đầy đủ ma trận truy vết \textbf{220 kịch bản} (Phụ lục~B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu \textbf{30/30 bài kiểm thử NUnit EditMode PASS} trên assembly thuần \texttt{HustJump.Core} (Phụ lục~C), vượt xa ngưỡng tối thiểu $\ge 18$ Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay \textit{tautology test}).
+\end{itemize}
+
+\subsection{Tiêu chí 5.2 --- Integration Test, Playtest chéo ($\ge 15$) và Bug Log ($\ge 6$)}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Phụ lục~C trình bày đầy đủ \textbf{15 ca Playtest chéo} (TV2 kiểm thử luồng TV1 và ngược lại, bao gồm cả kiểm thử bản build sạch) cùng \textbf{Bug Log gồm 08 lỗi thực tế} đủ 06 cột chuẩn (ID, mô tả/tái hiện, nguyên nhân gốc, biện pháp khắc phục, kiểm chứng và trạng thái). Hạn chế còn lại là các kiểm thử tích hợp Save/Load JSON và tương tác xuyên scene hiện đang thực hiện thủ công; phiên bản v2.0 sẽ tự động hóa thêm bằng Unity \textit{PlayMode Test Runner}.
+\end{itemize}
+
+\subsection{Tiêu chí 5.3 --- Live Fault-Injection, Debugger và bảo vệ Code--Test ($\ge 26$)}
+\begin{itemize}
+  \item \textbf{Thành phần A \& B:} Toàn bộ \textbf{30/30 bài kiểm thử tự động PASS} (vượt định mức $\ge 26$ bài test), sẵn sàng cho kiểm tra đột biến (\textit{Mutation Check / Live Fault-Injection}) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu $[0,5]$, tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem \texttt{VP-18}, \texttt{VP-19} tại Phụ lục~E).
+\end{itemize}

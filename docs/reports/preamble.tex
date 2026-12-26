@@ -1,0 +1,220 @@
+% ==============================================================================
+% preamble.tex — Cấu hình chung cho báo cáo chuẩn luận văn ĐHBK Hà Nội (MI4090)
+% Biên dịch bằng Tectonic / XeLaTeX (Unicode UTF-8, Windows system fonts)
+% LƯU Ý: Không sử dụng listings/minted/verbatim (báo cáo không chứa mã nguồn)
+% ==============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- Lề trang chuẩn luận văn ĐHBK Hà Nội ---
+\usepackage[
+  a4paper,
+  left=3.0cm,
+  right=2.0cm,
+  top=2.4cm,
+  bottom=2.4cm,
+  headheight=24pt,
+  headsep=14pt,
+  footskip=26pt
+]{geometry}
+
+% --- Phông chữ Unicode hỗ trợ đầy đủ tiếng Việt ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+
+% --- Nhãn tiếng Việt chuẩn (không nạp babel để tránh xung đột font T5 trên XeTeX) ---
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ VÀ SƠ ĐỒ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\appendixname}{PHỤ LỤC}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+% --- Toán học, giãn dòng, đoạn văn ---
+\usepackage{etoolbox}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\setstretch{1.26}
+\setlength{\parindent}{0.9cm}
+\setlength{\parskip}{4pt}
+\sloppy
+
+% --- Bảng biểu, màu sắc, hình ảnh ---
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+
+% --- Bảng màu thương hiệu ĐHBK Hà Nội ---
+\definecolor{HustNavy}{HTML}{003366}
+\definecolor{HustNavyLight}{HTML}{1E5A99}
+\definecolor{HustRed}{HTML}{B22222}
+\definecolor{HustGold}{HTML}{B45309}
+\definecolor{HustGreen}{HTML}{15803D}
+\definecolor{HustLight}{HTML}{F2F5FA}
+\definecolor{HustTintRed}{HTML}{FDF2F2}
+\definecolor{HustTintGold}{HTML}{FFFBEB}
+\definecolor{HustTintGreen}{HTML}{F0FDF4}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{SlateText}{HTML}{1E293B}
+\definecolor{MutedGray}{HTML}{64748B}
+
+\graphicspath{{figures/}}
+
+% --- Cấu hình chú thích Hình & Bảng ---
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=HustNavy},
+  textfont={color=SlateText},
+  labelsep=period,
+  skip=6pt
+}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+% --- Hộp nhấn mạnh học thuật (tcolorbox) ---
+\usepackage[most]{tcolorbox}
+\newtcolorbox{infobox}[1][]{
+  colback=HustLight,
+  colframe=HustNavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+\newtcolorbox{rubricbox}[1][]{
+  colback=HustTintGold,
+  colframe=HustGold,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+\newtcolorbox{tradeoffbox}[1][]{
+  colback=HustTintRed,
+  colframe=HustRed,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+\newtcolorbox{probebox}[1][]{
+  colback=HustTintGreen,
+  colframe=HustGreen,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+
+% --- Sơ đồ vector TikZ ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds,calc,shadows.blur}
+
+% --- Kiểu dáng tiêu đề chương, mục ---
+\usepackage{titlesec}
+\makeatletter
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{HustNavy}}
+  {\vspace{-18pt}\color{HustRed}\fontsize{13}{15}\selectfont\MakeUppercase{\@chapapp}\ \thechapter}
+  {4pt}
+  {\fontsize{19}{23}\selectfont\MakeUppercase}
+  [\vspace{4pt}{\color{HustRed}\titlerule[1.8pt]}\vspace{-2pt}]
+
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\fontsize{13.5}{16.5}\selectfont\color{HustNavy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-2pt}{\color{BorderGray}\titlerule[0.5pt]}]
+
+\titleformat{\subsection}
+  {\normalfont\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustNavyLight}}
+  {\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{SlateText}}
+  {\thesubsubsection.}{0.45em}{}
+
+\titlespacing*{\chapter}{0pt}{4pt}{14pt}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% --- Header & Footer ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{MutedGray}\textbf{HUST JUMP} --- MI4090 Lập trình hướng đối tượng (K69)}
+\fancyhead[R]{\sffamily\footnotesize\color{HustNavy}\leftmark}
+\fancyfoot[L]{\sffamily\footnotesize\color{MutedGray}ĐHBK Hà Nội · GVHD: TS. Trần Ngọc Thăng}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{HustNavy}Trang \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{HustNavy}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \footrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\@chapapp}\ \thechapter}{}}
+\makeatother
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[L]{\sffamily\footnotesize\color{MutedGray}ĐHBK Hà Nội · GVHD: TS. Trần Ngọc Thăng}
+  \fancyfoot[R]{\sffamily\footnotesize\bfseries\color{HustNavy}Trang \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% --- Cấu hình danh sách gọn gàng ---
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,leftmargin=1.1cm}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,leftmargin=1.1cm}
+
+% --- Siêu liên kết PDF ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=HustNavy,
+  urlcolor=HustRed,
+  citecolor=HustNavyLight,
+  bookmarksnumbered=true,
+  pdfauthor={Nguyễn Thanh Cương, Nguyễn Việt Cường},
+  pdftitle={Báo cáo Bài tập lớn MI4090 - HUST JUMP (Unity 2D Platformer)},
+  pdfsubject={Lập trình hướng đối tượng - ĐHBK Hà Nội}
+]{hyperref}
+
+% --- Kiểu cột bảng tiện dụng ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\hdr}[1]{\cellcolor{HustNavy}\textcolor{white}{\sffamily\bfseries\footnotesize #1}}
+\newcommand{\subhdr}[1]{\cellcolor{HustLight}\textcolor{HustNavy}{\sffamily\bfseries\footnotesize #1}}
+\newcommand{\passbadge}{\textcolor{HustGreen}{\sffamily\bfseries ĐẠT}}
+\newcommand{\warnbadge}{\textcolor{HustGold}{\sffamily\bfseries MỘT PHẦN}}
+\newcommand{\planbadge}{\textcolor{HustRed}{\sffamily\bfseries KẾ HOẠCH V2}}
