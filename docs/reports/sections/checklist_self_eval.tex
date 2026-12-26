@@ -1,0 +1,131 @@
+% ==============================================================================
+% sections/checklist_self_eval.tex — Phiếu checklist tự đánh giá MI4090 (in nộp)
+% Đúng cấu trúc Sheet "Nhóm 02 người" của Checklist_BTL_Game_v2026.xlsx
+% Thiết kế gọn trong đúng 02 trang A4 in đen trắng hoặc màu để GV chấm trực tiếp
+% ==============================================================================
+\begingroup
+\setstretch{1.06}
+\providecommand{\chkempty}{\tikz[baseline=-0.3pt]\draw[line width=0.55pt,HustNavy](0,0)rectangle(0.21,0.21);}
+\providecommand{\chkmark}{\tikz[baseline=-0.3pt]{\draw[line width=0.6pt,HustNavy,fill=HustLight](0,0)rectangle(0.21,0.21);\draw[line width=0.8pt,HustNavy](0.03,0.10)--(0.09,0.04)--(0.18,0.17);}}
+
+\chapter*{PHIẾU CHECKLIST TỰ ĐÁNH GIÁ BÀI TẬP LỚN (MI4090)}
+\addcontentsline{toc}{chapter}{Phiếu checklist tự đánh giá (MI4090)}
+
+\vspace{-10pt}
+\noindent\begin{tikzpicture}
+  \node[rectangle, rounded corners=2pt, draw=HustNavy, fill=HustLight, line width=0.6pt,
+        inner xsep=6pt, inner ysep=4pt, text width=\dimexpr\textwidth-13pt\relax,
+        font=\sffamily\scriptsize, align=left] {
+    \textbf{Loại đề tài:} Lập trình Game --- \textbf{Nhóm 02 người} \hfill \textbf{Học phần:} Lập trình hướng đối tượng (\textbf{MI4090 -- K69})\\
+    \textbf{Tên đề tài:} HUST JUMP (2D Platformer Real-time) \hfill \textbf{GVHD:} TS. Trần Ngọc Thăng\\
+    \textbf{TV1:} Nguyễn Thanh Cương (MSSV: 202418857) \hfill \textbf{TV2:} Nguyễn Việt Cường (MSSV: 202418861)\\
+    \textbf{GitHub:} \url{https://github.com/Boneman23/HUSTJUMP_Platformer2D} \hfill \textbf{Phiên bản tự đánh giá:} v1.0 (25/12/2026)\\[2pt]
+    {\color{HustNavy}\rule{\linewidth}{0.4pt}}\\[2pt]
+    \textbf{Tự kê khai:} PCU: 3 màn + Menu | UC: 10 (5/5) | UML: 22 kiểu + 4 Core | Thuật toán: 4 (2/2) | GoF: 2 thực chất + 1 Singleton | Tests: \textbf{30/30 Unit PASS} | Playtest: 15 ca | Bug Log: 8 lỗi | Git: 17 commits (TV1: 101 / TV2: 144 tệp).
+  };
+\end{tikzpicture}
+
+\vspace{4pt}
+{\sffamily\bfseries\footnotesize\color{HustNavy} PHẦN A --- TRỤC I: HOÀN THIỆN SẢN PHẨM (4,00 ĐIỂM --- 40\%)}
+\vspace{-4pt}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} C{0.62cm} L{5.75cm} C{1.55cm} C{1.35cm} Y @{}}
+\toprule
+\hdr{Mã} & \hdr{Tiêu chí đánh giá MI4090 (Nhóm 02 người)} & \hdr{SV tự chấm} & \hdr{GV chấm} & \hdr{Minh chứng (Mục / Bảng / Tệp / Chỉ số)} \\
+\midrule
+\multicolumn{5}{@{}l}{\subhdr{\textbf{1) Khối lượng Công việc \& Hoàn thiện Chức năng (2,00 điểm)}}} \\
+1.1 & \textbf{Quy mô PCU ($\ge 7$--$10$) \& $\ge 8$ UC chia đều:} Đủ màn khác biệt, $\ge 8$ UC chia đều TV1--TV2 có luồng liên phân hệ. & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.62cm}{0.3pt}\newline{\tiny /\ 0,50} & Đủ 10 UC (5/5, Hình~\ref{fig:usecase}, Bảng~\ref{tab:usecases}); hiện có 3/7 màn (\texttt{GiaiTich1}--\texttt{GiaiTich3}) + Menu (Bảng~\ref{tab:levels}). \\
+1.2 & \textbf{Save/Load đồng bộ, dữ liệu hóa \& HighScore:} Nạp cấu hình JSON/XML ngoài, lưu đủ trạng thái 2 phân hệ + bảng điểm cao. & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & \texttt{PlayerPrefs} 7 khóa lưu mở khóa + chơi dở (Mục~4.3, Bảng~\ref{tab:save_schema}). Chưa nạp JSON ngoài/HighScore (v2.0). \\
+1.3 & \textbf{Chiều sâu ($\ge 4$ Enemy, $\ge 4$ Item) \& Balancing:} Đa dạng AI/vật phẩm, bảng cân bằng thống nhất, khả thắng 100\%. & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 5 loại vật phẩm (\texttt{C,B,A,A+,F}), bảng cân bằng (Bảng~\ref{tab:levels}, Hình~\ref{fig:chart_difficulty}). Chưa Enemy AI; \texttt{F} chưa đặt scene. \\
+1.4 & \textbf{Clean-room $\le 3$p, hồ sơ \& Git ($\ge 24$ commits):} Build sạch, README, Slide, \texttt{.gitignore} chuẩn, blame 40--60\%. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & \texttt{HUSTJUMP.exe}, README/LICENSE/Slide, \texttt{.gitignore} chuẩn (Mục~4.5). Git thực tế 17/24 commits. \\
+\midrule
+\multicolumn{5}{@{}l}{\subhdr{\textbf{2) Chất lượng Sản phẩm, Trải nghiệm \& Độ tin cậy (2,00 điểm)}}} \\
+2.1 & \textbf{Gameplay Loop, UI/HUD \& Game Feel:} Menu$\to$Chơi$\to$Pause$\to$Thắng/Thua$\to$Replay sạch, BGM/SFX lưu âm lượng. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.62cm}{0.3pt}\newline{\tiny /\ 0,50} & Chuỗi màn hình khép kín, UI đồng bộ (Hình~\ref{fig:uiflow}, \ref{fig:ui_pair}). Thiếu BGM/SFX \& màn Victory riêng (v2.0). \\
+2.2 & \textbf{Ổn định liên phân hệ \& \texttt{CustomException}:} 0 crash/tunneling/softlock; cây ngoại lệ chung, 0 \texttt{catch\{\}} rỗng. & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 0 crash vòng chơi chính, xóa vận tốc khi hồi sinh (\texttt{Teleport}). Chưa cây \texttt{CustomException} (v2.0). \\
+2.3 & \textbf{Hiệu năng thời gian thực \& Config ngoài:} \texttt{FixedUpdate}, 30--60 FPS ổn định, \textit{Object Pool}, tham số ngoài. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & \texttt{FixedUpdate}, \texttt{SmoothDamp}, \texttt{Parallax} 2 bản sao, Inspector config (Mục~4.2, 4.4). Chưa \textit{Object Pool}. \\
+2.4 & \textbf{Clean Code, DRY \& quy ước đồng nhất:} Đặt tên/cấu trúc như 1 người viết, 0 dead code/tệp rác ở cả 2 phân hệ. & \chkmark\ \textbf{A}\newline{\tiny 0,500} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 24 tệp C\# (1.418 dòng, TB 59 dòng/tệp), chuẩn PascalCase/camelCase, 0 lỗi \texttt{.meta} (Mục~4.4). \\
+\midrule
+\multicolumn{2}{r}{\sffamily\bfseries Cộng Trục I (tối đa 4,00 điểm):} & \textbf{2,625 / 4,00} & \rule{0.5cm}{0.3pt}/\textbf{4,00} & {\tiny\textit{Trạng thái: 1 A, 3 B, 4 C (tự đánh giá trung thực).}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{6pt}
+\begin{infobox}[Hướng dẫn sử dụng phiếu checklist khi in nộp]
+\footnotesize
+Phiếu này được thiết kế bám sát mẫu chính thức \textit{Checklist\_BTL\_Game\_v2026.xlsx} (Sheet \textbf{Nhóm 02 người}). Cột \textbf{SV tự chấm} do nhóm tự kê khai trung thực theo hiện trạng mã nguồn \textbf{v1.0} trước buổi kiểm tra (không khai khống các hạng mục thuộc lộ trình v2.0). Cột \textbf{GV chấm}, hai cổng kiểm định, tách điểm cá nhân và ô chữ ký ở trang sau được \textbf{để trống} để Giảng viên tích/ghi trực tiếp bằng bút trên bản in.
+\end{infobox}
+
+\clearpage
+\vspace*{-18pt}
+{\sffamily\bfseries\footnotesize\color{HustNavy} PHẦN B --- TRỤC II: ĐỘ HIỂU SÂU PT -- TK -- KT $\leftrightarrow$ CODE (6,00 ĐIỂM --- 60\%)}
+\vspace{-10pt}
+
+\begin{table}[H]
+\centering
+\fontsize{6.5}{7.7}\selectfont
+\renewcommand{\arraystretch}{1.03}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} C{0.58cm} L{5.75cm} C{1.52cm} C{1.38cm} Y @{}}
+\toprule
+\hdr{Mã} & \hdr{Tiêu chí đánh giá MI4090 (Nhóm 02 người)} & \hdr{SV tự chấm} & \hdr{GV chấm} & \hdr{Minh chứng (Mục / Bảng / Tệp / Chỉ số)} \\
+\midrule
+\multicolumn{5}{@{}l}{\subhdr{\textbf{3) Độ hiểu sâu Phân tích gắn với Cài đặt Code (1,50 điểm)}}} \\
+3.1 & \textbf{Luật chơi, $\ge 8$ UC \& Game Loop $\leftrightarrow$ Code:} Ánh xạ tường minh, 0 luật ẩn trong đồ họa, rõ vùng tác động ($\Delta$). & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & Bảng luật (Bảng~\ref{tab:rules}), 10 UC (Bảng~\ref{tab:usecases}), Game Loop (Hình~\ref{fig:gameloop}). 1 phần luật còn ở \texttt{GameManager}. \\
+3.2 & \textbf{Mô hình miền ($\ge 13$ lớp thực chất) \& JSON:} Lớp có hành vi thực, bảo vệ bất biến; không chỉ getter/setter rỗng. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 22 kiểu UML + 4 lớp \texttt{HustJump.Core} (Bảng~2.1). Chưa JSON schema nạp màn ngoài. \\
+3.3 & \textbf{Thuật toán chơi ($\ge 4$, $\ge 2$/TV) \& biên Input/UI:} Có công thức, $O(\cdot)$, ca biên rõ; tách lớp đầu vào khỏi logic. & \chkmark\ \textbf{A}\newline{\tiny 0,500} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 4 thuật toán (TV1: 2, TV2: 2), $O(1)$/frame, tách \texttt{GameCore.cs} (Mục~2.5--2.6, Bảng~2.2). \\
+\midrule
+\multicolumn{5}{@{}l}{\subhdr{\textbf{4) Độ hiểu sâu Thiết kế, UML, OOP/SOLID \& Design Pattern $\leftrightarrow$ Code (3,00 điểm)}}} \\
+4.1 & \textbf{UML tổng ($\ge 20$ lớp) \& 6 quan hệ UML:} Đồng bộ 1--1 với mã nguồn, phân biệt \textit{Composition} vs \textit{Aggregation}. & \chkmark\ \textbf{A}\newline{\tiny 0,500} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & UML tổng 22 kiểu + 2 UML chi tiết (Hình~\ref{fig:uml_overview}--\ref{fig:uml_tv2}), đủ 6 quan hệ (Bảng~3.1). \\
+4.2 & \textbf{Sơ đồ động ($\ge 4$) $\leftrightarrow$ Debugger:} State Machine + Sequence xuyên phân hệ TV1$\leftrightarrow$TV2 khớp Call Stack. & \chkmark\ \textbf{A}\newline{\tiny 0,500} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 1 State Machine (Hình~\ref{fig:statemachine}) + 3 Sequence (Hình~\ref{fig:sequences}), sẵn sàng Breakpoint. \\
+4.3 & \textbf{Kiến trúc $\ge 3$ tầng \& tách lõi Engine:} 0 \texttt{UnityEngine} trong lõi, 0 phụ thuộc vòng, chạy Headless Test. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 3 tầng (Hình~\ref{fig:package_tiers}), \texttt{HustJump.Core.asmdef} cờ \texttt{noEngineReferences}. Chưa nối thẳng từ MonoBehaviour. \\
+4.4 & \textbf{Đóng gói bất biến, Đa hình \& Cross-Module LSP:} 0 \texttt{is/as} downcast, 0 override rỗng, bảo vệ $0\le\text{HP}\le 5$. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & \texttt{private set}, \texttt{[SerializeField]}, 0 downcast (Bảng~3.2). Chưa demo lớp con Enemy LSP (v2.0). \\
+4.5 & \textbf{SOLID cấu trúc (SRP, ISP, DIP/DI):} Hợp đồng TV1$\leftrightarrow$TV2 qua Interface/Event tiêm phụ thuộc (Constructor DI). & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & Đạt SRP \& ISP (\texttt{IDamageable}, \texttt{ICollectible}); còn gọi tĩnh \texttt{Instance} (chưa DI, Mục~3.4). \\
+4.6 & \textbf{GoF ($\ge 3$ mẫu, không tính Singleton tầm thường), Live OCP \& W:} Nêu rõ nhược điểm, thêm biến thể không sửa cũ. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 2 mẫu thực chất (\textbf{Observer}, \textbf{Template Method}) + \textbf{Singleton} đơn giản (Hình~\ref{fig:gof}, Bảng~3.3; v2.0 thêm Strategy). \\
+\midrule
+\multicolumn{5}{@{}l}{\subhdr{\textbf{5) Độ hiểu sâu Kiểm thử \& Kiểm chứng gắn với Code (1,50 điểm)}}} \\
+5.1 & \textbf{Ma trận EP/BVA/State \& $\ge 18$ Unit Tests tách Engine:} Kiểm thử độc lập AAA, có Mock/Stub chéo TV1--TV2. & \chkmark\ \textbf{B}\newline{\tiny 0,375} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & 220 kịch bản + \textbf{30/30 Unit Tests PASS} (Hình~\ref{fig:test_runner}, Bảng~5.1). Chưa Mock/Stub chéo. \\
+5.2 & \textbf{Integration ($\ge 8$), Playtest ($\ge 15$) \& Bug Log ($\ge 6$):} Tự động hóa Save/Load, hồi quy từ lỗi thực tế. & \chkmark\ \textbf{C}\newline{\tiny 0,250} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & Playtest 15 ca + Bug Log 8 lỗi (Bảng~\ref{tab:buglog_summary}). Chưa Integration/PlayMode JSON tự động. \\
+5.3 & \textbf{Live Fault-Injection, Debug \& $\ge 26$ Tests:} Tổng test $\ge 26$ PASS, tiêm lỗi bắt FAIL đỏ, hỏi chéo. & \chkmark\ \textbf{A}\newline{\tiny 0,500} & \chkempty\ \rule{0.72cm}{0.3pt}\newline{\tiny /\ 0,50} & \textbf{30/30 Automated Tests PASS} ($\ge 26$), 4 Live Probes (Mục~5.5) \& 20 kịch bản vấn đáp (bản nâng cao). \\
+\midrule
+\multicolumn{2}{r}{\sffamily\bfseries Cộng Trục II (tối đa 6,00 điểm):} & \textbf{4,750 / 6,00} & \rule{0.5cm}{0.3pt}/\textbf{6,00} & {\tiny\textit{Trạng thái: 4 A, 6 B, 2 C (tự đánh giá trung thực).}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{-12pt}
+\noindent\begin{table}[H]
+\centering
+\fontsize{6.6}{7.9}\selectfont
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} L{9.65cm} C{2.35cm} Y @{}}
+\toprule
+\hdr{Tổng hợp điểm, hai cổng kiểm định \& quy đổi cá nhân} & \hdr{SV tự ước tính} & \hdr{GV xác nhận / Ghi chú} \\
+\midrule
+\textbf{Tổng điểm thực tính (chưa áp cổng) / 10,00} & \textbf{7,375 / 10,00} & \rule{1.05cm}{0.3pt}\ /\ 10,00 \\
+\textbf{Cổng 1 ($G_{\text{Product}}$):} \chkempty\ PASS (10)\ \chkempty\ WARN\_SCOPE (6,0)\ \chkempty\ FAIL\_RUN (3,5) & {\tiny\textit{GV đánh dấu}} & Trần: \rule{0.9cm}{0.3pt} \\
+\textbf{Cổng 2 ($G_{\text{Epistemic}}$):} \chkempty\ PASS (10)\ \chkempty\ WARN\_DEEP (6,5)\ \chkempty\ FAIL\_DEEP (3,5) & {\tiny\textit{GV đánh dấu}} & Trần: \rule{0.9cm}{0.3pt} \\
+\textbf{Điểm chốt nhóm làm tròn (Thang 10 --- bước 0,5 ĐHBK)} & \textbf{7,5 / 10} {\tiny(B/Khá)} & \rule{1.0cm}{0.3pt}/10\ (Loại:\rule{0.55cm}{0.3pt}) \\
+\textbf{Cá nhân TV1} (\textit{Nguyễn Thanh Cương -- 202418857}): Hệ số \rule{0.7cm}{0.3pt} & --- & Điểm TV1: \rule{0.9cm}{0.3pt} \\
+\textbf{Cá nhân TV2} (\textit{Nguyễn Việt Cường -- 202418861}): Hệ số \rule{0.7cm}{0.3pt} & --- & Điểm TV2: \rule{0.9cm}{0.3pt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{-10pt}
+\noindent{\sffamily\tiny\color{MutedGray}\textbf{Thang quy đổi điểm chữ mỗi tiêu chí (/0,50đ):} \textbf{A} = 0,500 (100\%, Xuất sắc) $\cdot$ \textbf{B} = 0,375 (75\%, Khá/Tốt) $\cdot$ \textbf{C} = 0,250 (50\%, Trung bình) $\cdot$ \textbf{D} = 0,125 (25\%, Yếu) $\cdot$ \textbf{F} = 0,000 (0\%, Kém/gian lận). \textit{Ghi chú: Điểm tự ước tính chỉ mang tính tham khảo; điểm chính thức do Giảng viên chấm sau vấn đáp.}}
+
+\vspace{10pt}
+\noindent\begin{tabular}{@{} C{0.31\textwidth} C{0.31\textwidth} C{0.31\textwidth} @{}}
+  \sffamily\bfseries\scriptsize Thành viên 1 & \sffamily\bfseries\scriptsize Thành viên 2 & \sffamily\bfseries\scriptsize Giảng viên chấm \\
+  \sffamily\tiny\textit{(Ký và ghi rõ họ tên)} & \sffamily\tiny\textit{(Ký và ghi rõ họ tên)} & \sffamily\tiny\textit{(Ký và ghi rõ họ tên)} \\[1.15cm]
+  \sffamily\scriptsize\textbf{Nguyễn Thanh Cương} & \sffamily\scriptsize\textbf{Nguyễn Việt Cường} & \sffamily\scriptsize\textbf{TS. Trần Ngọc Thăng} \\
+\end{tabular}
+\endgroup
+\clearpage

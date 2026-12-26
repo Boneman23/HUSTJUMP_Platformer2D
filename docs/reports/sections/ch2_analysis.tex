@@ -1,0 +1,191 @@
+% ==============================================================================
+% sections/ch2_analysis.tex — Chương 2: Phân tích OOP, Mô hình miền & Thuật toán
+% ==============================================================================
+\chapter{PHÂN TÍCH HƯỚNG ĐỐI TƯỢNG, MÔ HÌNH MIỀN VÀ THUẬT TOÁN LÕI}
+
+\section{Sơ đồ phân rã chức năng (WBS)}
+
+Từ tập 10 Use Case và yêu cầu chức năng của hệ thống, nhóm phân rã bài toán thành \textbf{05 nhóm chức năng cấp 2} và \textbf{22 chức năng cấp 3} (Hình~\ref{fig:wbs}). Cấu trúc phân rã này là cơ sở trực tiếp để định danh 220 kịch bản kiểm thử ở Chương~5 và Phụ lục~B (\texttt{F1.1.1-01} đến \texttt{F1.5.4-10}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramWBS}
+  \caption{Cây phân rã chức năng (WBS) của trò chơi HUST JUMP gồm 05 nhóm và 22 chức năng cấp 3}
+  \label{fig:wbs}
+\end{figure}
+
+Sự phân bổ khối lượng giữa hai thành viên được cân đối rõ rệt trên cây WBS:
+\begin{itemize}
+  \item \textbf{TV1 (Nguyễn Thanh Cương) --- 11 chức năng cấp 3:} Toàn bộ nhóm \texttt{F1.2} (Điều khiển nhân vật, 4 chức năng), nhóm \texttt{F1.3} (Máu, vật phẩm \& bẫy, 5 chức năng), cùng \texttt{F1.5.1}--\texttt{F1.5.2} (Thua khi hết máu, tính và phát sự kiện điểm).
+  \item \textbf{TV2 (Nguyễn Việt Cường) --- 11 chức năng cấp 3:} Toàn bộ nhóm \texttt{F1.1} (Điều hướng \& giao diện, 4 chức năng), nhóm \texttt{F1.4} (Màn chơi \& địa hình, 5 chức năng), cùng \texttt{F1.5.3}--\texttt{F1.5.4} (Mở khóa màn tuần tự và lưu tiến độ \texttt{PlayerPrefs}).
+\end{itemize}
+
+\section{Mô hình miền và danh mục thực thể}
+
+Trong giai đoạn phân tích miền, các danh từ nghiệp vụ chủ chốt được ánh xạ thành các lớp thực thể (\textit{Entity}), giao diện (\textit{Interface}), kiểu liệt kê (\textit{Enum}) và mô hình miền thuần (\textit{Domain Model}). Khác với thiết kế ``mô hình thiếu máu'' (\textit{anemic model}) chỉ gồm getter/setter rỗng, mỗi lớp trong \textbf{HUST JUMP} đều đóng gói cả trạng thái lẫn hành vi bảo vệ bất biến tương ứng.
+
+\begin{table}[H]
+\centering
+\caption{Danh mục các thực thể cốt lõi và chỉ số cân bằng trong HUST JUMP v1.0}
+\label{tab:entities}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} L{3.6cm} L{2.0cm} L{3.7cm} Y @{}}
+\toprule
+\hdr{Thực thể / Lớp} & \hdr{Loại} & \hdr{Chỉ số cân bằng chính} & \hdr{Hành vi miền đặc trưng} \\
+\midrule
+Huster (\texttt{PlayerCharacter}) & Nhân vật & HP $= 5$, tốc độ $= 7$, lực nhảy $= 17$ (Prefab mặc định $14$), trọng lực $\times 3$ & Chạy ngang, nhảy khi chạm nền, lật hướng sprite, phản ứng khi hết máu. \\
+Vật phẩm \texttt{C} (Xu) & Vật phẩm & Điểm: $+2$, Máu: $0$ & Kích hoạt cộng điểm khi chạm người chơi rồi tự hủy. \\
+Vật phẩm \texttt{B} (4 Xu) & Vật phẩm & Điểm: $+5$, Máu: $0$ & Kích hoạt cộng điểm khi chạm người chơi rồi tự hủy. \\
+Vật phẩm \texttt{A} (Ký hiệu $\Sigma$) & Vật phẩm & Điểm: $+10$, Máu: $+1$ & Cộng điểm và hồi 1 HP (giữ nguyên trần $\text{HP} \le 5$). \\
+Vật phẩm \texttt{A+} (Sách) & Vật phẩm & Điểm: $+20$, Máu: $+2$ & Vật phẩm giá trị cao nhất; cộng điểm và hồi tối đa 2 HP. \\
+Vật phẩm \texttt{F} & Vật phẩm & Điểm: $-10$, Máu: $-1$ & Đã cài đặt trong \texttt{GradeCollectible} và \texttt{GradeEffect}; dự kiến bố trí trong màn ở v2.0. \\
+Bẫy gai (\texttt{Trap}) & Bẫy tĩnh & Sát thương: $-1$ HP & Kế thừa \texttt{Hazard}, gây sát thương qua hợp đồng \texttt{IDamageable}. \\
+Vùng vực (\texttt{KillZone}) & Bẫy địa hình & Sát thương: $-1$ HP & Đặt dọc đáy màn; trừ 1 HP và đưa nhân vật về \textit{Checkpoint} nếu còn sống. \\
+Nền di chuyển (\texttt{MovingPlatform}) & Địa hình động & Độ dịch cấu hình $(0,12)$, tốc độ $0{,}5$ & Dao động tuần hoàn bằng \texttt{PingPong + Lerp}, gắn con \textit{SetParent} để chở nhân vật. \\
+Cờ \textit{Checkpoint} & Địa hình & 1 cờ trung gian / màn & Cập nhật tọa độ hồi sinh hiện hành trong \texttt{GameManager}. \\
+Cổng đích (\texttt{LevelGoal}) & Địa hình & Thời gian trễ $0{,}8\text{ s}$ & Đổi sprite sang cổng mở, chạy coroutine trễ rồi chuyển màn. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Bảng cân bằng độ khó (Balancing Table) và phân tích đường cong}
+
+Để đảm bảo mọi màn chơi đều khả thắng 100\% và có độ khó leo thang hợp lý, nhóm thiết lập bảng thông số cân bằng vật phẩm và chướng ngại qua ba màn chơi. Lưu ý rằng các thông số nhảy ($\text{jumpForce}$, $\text{gravityScale}$) của \texttt{Player.prefab} được căn chỉnh sao cho độ cao nhảy cực đại đạt khoảng:
+\begin{equation}
+  h_{\max} = \frac{v_0^2}{2g_{\text{eff}}} = \frac{17^2}{2 \times (9{,}81 \times 3)} \approx 4{,}91 \text{ (đơn vị thế giới Unity)}
+  \label{eq:jump_height}
+\end{equation}
+Trong khi đó, giá trị mặc định trong \texttt{PhysicsController2D} là $v_0 = 14$ (tương ứng $h_{\max} \approx 3{,}33$ đơn vị) và được ghi đè thành $17$ trên đối tượng nhân vật để bảo đảm vượt qua mọi khoảng cách nền tầng cao.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_chart_difficulty.png}
+  \caption{Phân bố vật phẩm điểm (a) và đường cong điểm tối đa tăng dần qua 03 màn Giải Tích (b)}
+  \label{fig:chart_difficulty}
+\end{figure}
+
+Nhận xét từ Hình~\ref{fig:chart_difficulty}:
+\begin{itemize}
+  \item Tổng số lượng vật phẩm tăng đều từ $5 \rightarrow 6 \rightarrow 7$ qua ba màn chơi (\textit{Giải Tích 1} $\rightarrow$ \textit{2} $\rightarrow$ \textit{3}).
+  \item Tỷ trọng vật phẩm giá trị cao (\texttt{A} và \texttt{A+}) tăng mạnh ở màn cuối (5/7 vật phẩm, chiếm 71,4\%), đẩy tổng điểm tối đa từ $39 \rightarrow 49$ ($+25{,}6\%$) và lên $77$ điểm ($+57{,}1\%$ so với màn 2).
+  \item Sự gia tăng lượng vật phẩm hồi máu ở màn 3 đóng vai trò ``phần thưởng mạo hiểm'' cân bằng lại áp lực từ mật độ gai và vùng vực sâu dày hơn.
+\end{itemize}
+
+\section{Vòng lặp khung hình thời gian thực (Game Loop)}
+
+Kiến trúc thực thi của trò chơi tuân theo mô hình vòng lặp khung hình chuẩn của Unity (Hình~\ref{fig:gameloop}), phân tách rạch ròi giữa tần suất lấy mẫu đầu vào (\texttt{Update}), chu kỳ tính toán vật lý xác định (\texttt{FixedUpdate}), phản ứng va chạm/sự kiện (\textit{Trigger}) và đồng bộ hình ảnh/camera (\texttt{LateUpdate}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramGameLoop}
+  \caption{Sơ đồ vòng lặp khung hình thời gian thực (Game Loop) trong HUST JUMP}
+  \label{fig:gameloop}
+\end{figure}
+
+Sự phân tách này mang lại hai lợi ích kỹ thuật quan trọng:
+\begin{enumerate}
+  \item \textbf{Tính ổn định vật lý:} Vận tốc ngang và kiểm tra chạm đất đặt trong \texttt{FixedUpdate} giúp hành vi di chuyển không bị sai lệch giữa máy 30~FPS và máy 144~FPS.
+  \item \textbf{Loại bỏ rung hình camera:} Phép nội suy mượt \texttt{SmoothDamp} đặt trong \texttt{LateUpdate} bảo đảm camera luôn đọc vị trí nhân vật \textit{sau khi} bộ giải vật lý đã hoàn tất cập nhật khung hình hiện tại.
+\end{enumerate}
+
+\section{Phân tích bốn thuật toán lõi và độ phức tạp}
+
+Thay vì trình bày mã nguồn, mục này mô hình hóa bốn thuật toán cốt lõi bằng công thức toán học, quy trình từng bước, phân tích độ phức tạp $O(\cdot)$ và đánh giá các trường hợp biên.
+
+\subsection{Thuật toán 1: Kiểm tra trạng thái chạm đất (\textit{OverlapCircle}) --- TV1}
+
+\textbf{Mục đích:} Xác định nhân vật có đang đứng trên bề mặt nền hay không để cho phép thực hiện cú nhảy (ngăn chặn hành vi nhảy vô hạn trên không trung).
+
+\textbf{Mô hình toán học:} Gọi $\mathbf{c} = (c_x, c_y)$ là tọa độ điểm cảm biến đặt dưới chân nhân vật (\texttt{groundCheck}), $r = 0{,}15$ là bán kính quét (\texttt{groundRadius}) và $\mathcal{L}$ là mặt nạ lớp địa hình (\texttt{groundLayer}). Tập hình tròn quét được định nghĩa là:
+\begin{equation}
+  \mathcal{B}(\mathbf{c}, r) = \left\{\, \mathbf{p} \in \mathbb{R}^2 \;\middle|\; \|\mathbf{p} - \mathbf{c}\|_2 \le r \,\right\}
+\end{equation}
+Trạng thái chạm đất nhận giá trị chân lý:
+\begin{equation}
+  \textit{IsGrounded} = \begin{cases}
+    \text{true}, & \text{nếu } \exists\, \text{collider } K \in \mathcal{L} \text{ sao cho } K \cap \mathcal{B}(\mathbf{c}, r) \neq \varnothing, \\
+    \text{false}, & \text{ngược lại.}
+  \end{cases}
+\end{equation}
+
+\textbf{Phân tích ca biên \& độ phức tạp:}
+\begin{itemize}
+  \item \textit{Ca biên 1 (Chưa gán điểm cảm biến):} Phép kiểm tra an toàn trả về \texttt{false} khi \texttt{groundCheck} rỗng, tránh phát sinh lỗi \texttt{NullReferenceException}.
+  \item \textit{Ca biên 2 (Đứng sát mép nền):} Bán kính $r = 0{,}15$ tạo độ ``bao dung'' nhỏ giúp người chơi vẫn nhảy được khi nửa bàn chân còn chạm mép.
+  \item \textit{Độ phức tạp:} $O(1)$ trên mỗi chu kỳ \texttt{FixedUpdate} (chi phí quét chỉ xét số ít collider giao nhau cục bộ trong cây BVH của Box2D, không phụ thuộc tổng số nền tảng của toàn màn).
+\end{itemize}
+
+\subsection{Thuật toán 2: Nền di chuyển tuần hoàn (\textit{PingPong + Lerp}) --- TV2}
+
+\textbf{Mục đích:} Điều khiển nền tảng di chuyển qua lại mượt mà và tuần hoàn vô hạn giữa điểm đầu $\mathbf{A}$ và điểm cuối $\mathbf{B} = \mathbf{A} + \mathbf{d}$, trong đó $\mathbf{d}$ là vectơ độ dịch (\textit{offset}).
+
+\textbf{Mô hình toán học:} Với thời gian tích lũy $t_{\text{sys}} \ge 0$ và tốc độ $s > 0$, tham số chuẩn hóa $u(t_{\text{sys}}) \in [0,1]$ được tính qua hàm sóng tam giác \textit{PingPong}:
+\begin{equation}
+  u(t_{\text{sys}}) = 1 - \bigl|\, (s \cdot t_{\text{sys}} \bmod 2) - 1 \,\bigr|
+\end{equation}
+Tọa độ tức thời của nền tảng được xác định bằng phép nội suy tuyến tính (\textit{Lerp}):
+\begin{equation}
+  \mathbf{P}(t_{\text{sys}}) = (1 - u)\,\mathbf{A} + u\,\mathbf{B} = \mathbf{A} + u\,(\mathbf{B} - \mathbf{A})
+\end{equation}
+
+\textbf{Phân tích ca biên \& độ phức tạp:}
+\begin{itemize}
+  \item Khi $u = 0$, nền tại $\mathbf{A}$; khi $u = 1$, nền tại $\mathbf{B}$; đạo hàm đổi dấu liên tục tại các đầu mút tạo chuyển động đi--về không nhảy cóc.
+  \item Khi nhân vật đứng trên nền, hệ thống thiết lập quan hệ cha--con tạm thời trên cây biến đổi tọa độ (\textit{transform hierarchy}) để nhân vật di chuyển đồng bộ theo nền; khi rời khỏi vùng kích hoạt, liên kết được gỡ bỏ ngay.
+  \item \textit{Độ phức tạp:} $O(1)$ thời gian và $O(1)$ bộ nhớ trên mỗi khung hình cho từng nền di chuyển.
+\end{itemize}
+
+\subsection{Thuật toán 3: Bám mượt camera (\textit{SmoothDamp}) --- TV2}
+
+\textbf{Mục đích:} Dịch chuyển vị trí camera theo tọa độ nhân vật sao cho chuyển động êm dịu, không giật cục khi nhân vật đổi hướng đột ngột hoặc tiếp đất mạnh.
+
+\textbf{Mô hình toán học:} Giả sử vị trí mục tiêu của camera là $\mathbf{g} = (x_{\text{player}} + \delta_x,\; y_{\text{player}} + \delta_y,\; z_{\text{cam}})$ (nếu bật giới hạn biên thì áp dụng kẹp trên $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}]$). \texttt{SmoothDamp} mô phỏng hệ lò xo--giảm chấn tới hạn bậc hai với hằng số thời gian $T_s$ (\texttt{smoothTime}):
+\begin{equation}
+  \ddot{\mathbf{x}} + 2\omega\,\dot{\mathbf{x}} + \omega^2\,(\mathbf{x} - \mathbf{g}) = \mathbf{0}, \qquad \omega = \frac{2}{T_s}
+\end{equation}
+Lời giải giải tích rời rạc hóa theo bước $\Delta t$ sử dụng vận tốc lưu trạng thái \texttt{velocity} giúp camera tiệm cận mượt về $\mathbf{g}$ mà không dao động vọt lố (\textit{zero overshoot}).
+
+\textbf{Phân tích ca biên \& độ phức tạp:}
+\begin{itemize}
+  \item Khi tùy chọn \texttt{useBounds} được bật, camera luôn nằm gọn trong khung hình chữ nhật màn chơi, tránh lộ vùng trống ngoài biên đồ họa nền.
+  \item Khi tham số $T_s = 0$, camera bám cứng theo mục tiêu (hữu ích khi kiểm tra tức thời).
+  \item \textit{Độ phức tạp:} $O(1)$ trên mỗi chu kỳ \texttt{LateUpdate}, hoàn toàn độc lập kích thước bản đồ.
+\end{itemize}
+
+\subsection{Thuật toán 4: Áp dụng vật phẩm và kẹp bất biến máu (\textit{Clamp}) --- TV1}
+
+\textbf{Mục đích:} Bảo đảm mọi phép cộng điểm và biến đổi máu khi thu thập vật phẩm hoặc nhận sát thương luôn duy trì bất biến miền $0 \le \text{HP} \le H_{\max}$ (với $H_{\max} = 5$) và chỉ phát sự kiện giao diện khi giá trị thực sự thay đổi.
+
+\textbf{Mô hình toán học:} Khi nhân vật nhặt vật phẩm có cặp giá trị $(\Delta s, \Delta h)$:
+\begin{align}
+  S' &= S + \Delta s, \\
+  H' &= \operatorname{Clamp}(H + \Delta h,\, 0,\, H_{\max}) = \min\bigl(\max(H + \Delta h,\, 0),\, H_{\max}\bigr).
+\end{align}
+Điều kiện phát thông báo: nếu $H' \neq H$ thì kích hoạt sự kiện \texttt{OnChanged}$(H', H_{\max})$; nếu $H' = 0$ sau khi giảm máu thì kích hoạt thêm \texttt{OnDied}. Trong tầng logic thuần \texttt{HustJump.Core}, mô hình \texttt{HealthModel} còn chặn trực tiếp mọi đầu vào sát thương hoặc hồi máu âm để bảo toàn tính đơn điệu của thao tác.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp 04 thuật toán lõi, phân công sở hữu và độ phức tạp}
+\label{tab:algos}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} C{0.9cm} L{4.1cm} C{1.1cm} L{2.2cm} Y @{}}
+\toprule
+\hdr{STT} & \hdr{Thuật toán} & \hdr{PT} & \hdr{Độ phức tạp} & \hdr{Ca biên trọng yếu đã xử lý} \\
+\midrule
+1 & Kiểm tra chạm đất (\texttt{OverlapCircle}) & TV1 & $O(1)$/frame & Thiếu tham chiếu \texttt{groundCheck}; đứng sát mép nền. \\
+2 & Nền di chuyển (\texttt{PingPong + Lerp}) & TV2 & $O(1)$/frame & Đảo chiều mượt tại hai biên; gắn/tách quan hệ cha--con. \\
+3 & Camera bám mượt (\texttt{SmoothDamp}) & TV2 & $O(1)$/frame & Kẹp biên bản đồ (\texttt{useBounds}); giữ nguyên trục $Z$ camera. \\
+4 & Áp dụng vật phẩm \& kẹp máu (\texttt{Clamp}) & TV1 & $O(1)$/lần & Hồi vượt trần $H_{\max} = 5$; trừ âm quá $0$; không phát sự kiện khi không đổi. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ranh giới tác nhân đầu vào và thiết kế mô hình miền thuần}
+
+Một thách thức kinh điển khi kiểm thử dự án Unity là sự phụ thuộc chặt chẽ vào vòng đời \texttt{MonoBehaviour} và lớp tĩnh \texttt{Input}. Trong \textbf{HUST JUMP v1.0}:
+\begin{itemize}
+  \item Lớp \texttt{PlayerCharacter} đóng vai trò lớp biên thu nhận tín hiệu bàn phím (\textit{Horizontal}, \textit{Jump}), sau đó ủy quyền hoàn toàn thao tác vật lý cho \texttt{PhysicsController2D} và quản lý sinh mệnh cho \texttt{Health}.
+  \item Lớp \texttt{HUD} chỉ đăng ký sự kiện hiển thị, không đọc phím và không giữ bất kỳ luật chơi nào.
+  \item Tầng miền thuần \texttt{HustJump.Core} (\texttt{GameCore.cs}) hoàn toàn \textbf{không sử dụng} \texttt{UnityEngine}, đóng gói bốn khối logic chuẩn: \texttt{GradeEffect}, \texttt{HealthModel}, \texttt{ScoreModel} và \texttt{LevelProgress}. Đây chính là nền tảng cho phép thực thi bộ 30 Unit Tests tốc độ cao trong chế độ \textit{EditMode}.
+\end{itemize}

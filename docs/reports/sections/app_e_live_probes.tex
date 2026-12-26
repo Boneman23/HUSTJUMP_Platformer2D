@@ -1,0 +1,52 @@
+% ==============================================================================
+% sections/app_e_live_probes.tex — Phụ lục E: Ngân hàng 20 kịch bản vấn đáp sống
+% ==============================================================================
+\chapter{NGÂN HÀNG 20 KỊCH BẢN VẤN ĐÁP VÀ KIỂM ĐỊNH SỐNG A $\leftrightarrow$ B}
+
+Phụ lục này tổng hợp \textbf{20 kịch bản vấn đáp và thực nghiệm kiểm định sống} (\textit{Live Probes}) bám sát Phần~V và Phần~VI của Phiếu đánh giá MI4090, giúp hai thành viên chủ động bảo vệ kiến trúc, độ hiểu sâu mã nguồn và năng lực mở rộng mà không phụ thuộc vào công cụ AI.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{longtable}{@{} C{1.15cm} C{2.15cm} L{4.55cm} L{6.05cm} @{}}
+\caption{Ngân hàng 20 kịch bản kiểm định sống ($\Delta$ / W / Debug / Live OCP / Fault-Injection)} \\
+\toprule
+\hdr{Mã} & \hdr{Nhóm phép thử} & \hdr{Tình huống / Câu hỏi kiểm định} & \hdr{Hướng trả lời \& Minh chứng thực tế trong mã nguồn} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\sffamily\footnotesize\textit{(Tiếp theo Phụ lục E)}} \\
+\toprule
+\hdr{Mã} & \hdr{Nhóm phép thử} & \hdr{Tình huống / Câu hỏi kiểm định} & \hdr{Hướng trả lời \& Minh chứng thực tế trong mã nguồn} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+VP-01 & Phân tích ($\Delta$) & Đổi điều kiện thua từ $\text{HP} = 0$ sang $\text{HP} \le 1$ thì sửa ở đâu? & Chỉ sửa ngưỡng kiểm tra tử vong trong \texttt{Health.TakeDamage()} và \texttt{HealthModel.TakeDamage()} (cùng điều kiện kết thúc ở \texttt{GameManager.OnPlayerFell}); không đụng script UI hay đồ họa. \\
+VP-02 & Phân tích ($\Delta$) & Nếu muốn nhặt điểm \texttt{F} không bị âm điểm ($S \ge 0$), vùng tác động nào thay đổi? & Sửa phép cộng trong \texttt{GameManager.AddScore()} và \texttt{ScoreModel.Add()} thành kẹp dưới $\max(0, S + \Delta s)$, đồng thời cập nhật lại ca test \texttt{Add\_Negative\_CanReduce}. \\
+VP-03 & Phân tích ($\Delta$) & Thêm vật phẩm mới \textit{Điểm D} ($+1$ điểm, $0$ HP) ảnh hưởng tới những lớp nào? & Chỉ bổ sung giá trị \texttt{D} vào enum \texttt{GradeType}, bảng ánh xạ \texttt{GradeEffect.Of()} và tạo Prefab gắn \texttt{GradeCollectible}; không sửa \texttt{Collectible} hay \texttt{HUD}. \\
+VP-04 & Phân tích ($\Delta$) & Vì sao \texttt{jumpForce} mặc định trong mã nguồn là 14 nhưng nhân vật khi chơi nhảy lực 17? & Lớp \texttt{PhysicsController2D} đặt giá trị mặc định $14$, còn \texttt{Player.prefab} ghi đè thành $17$ qua Inspector để tối ưu độ cao nhảy $h_{\max} \approx 4{,}91$. \\
+\midrule
+VP-05 & UML \& B$\to$A & Chứng minh quan hệ \textit{Composition} giữa \texttt{PlatformerCharacter} và \texttt{Health}. & Thuộc tính \texttt{[RequireComponent(typeof(Health))]} ép hai thành phần gắn cùng một \texttt{GameObject}; xóa nhân vật sẽ xóa luôn thành phần \texttt{Health}. \\
+VP-06 & UML \& B$\to$A & Phân biệt \textit{Composition} này với \textit{Aggregation} giữa \texttt{GameManager} và \texttt{gameOverPanel}. & \texttt{gameOverPanel} được tạo sẵn bên ngoài trên \texttt{Canvas} và truyền tham chiếu qua Inspector; hủy \texttt{GameManager} không tự động hủy panel UI. \\
+VP-07 & UML (W) & Vì sao chọn \texttt{abstract class} cho \texttt{Collectible} thay vì chỉ dùng \texttt{interface}? & Vì mọi vật phẩm đều chia sẻ cùng logic bắt sự kiện vật lý \texttt{OnTriggerEnter2D} và tự bật \texttt{isTrigger} tại \texttt{Reset()}; \texttt{interface} không chứa sẵn khung cài đặt này. \\
+VP-08 & UML \& B$\to$A & Chỉ ra vì sao \texttt{KillZone} không kế thừa \texttt{Hazard} như \texttt{Trap}. & \texttt{Trap} chỉ trừ máu tại chỗ thông qua \texttt{IDamageable}, còn \texttt{KillZone} phải báo \texttt{GameManager.OnPlayerFell()} để vừa trừ máu vừa dịch chuyển về \textit{Checkpoint} nếu còn sống. \\
+\midrule
+VP-09 & Debug & Đặt Breakpoint kiểm chứng luồng nhặt vật phẩm \texttt{A} khớp Sequence B1. & Đặt Breakpoint tại \texttt{GradeCollectible.Collect()}, quan sát \textit{Call Stack}: \texttt{OnTriggerEnter2D} $\to$ \texttt{Collect} $\to$ \texttt{AddScore} $\to$ \texttt{UpdateScore} $\to$ \texttt{Heal} $\to$ \texttt{UpdateHealth}. \\
+VP-10 & Debug & Đặt Breakpoint kiểm chứng \textit{Guard} ngăn nhảy kép khi đang lơ lửng. & Đặt Breakpoint tại \texttt{PhysicsController2D.Jump()} khi đang trên không; xác nhận cửa sổ \textit{Watch} báo \texttt{IsGrounded == false} nên nhánh gán vận tốc nhảy bị bỏ qua. \\
+VP-11 & Debug & Kiểm chứng \textit{Guard} chặn chuyển màn hai lần tại cổng đích \texttt{LevelGoal}. & Biến cờ \texttt{triggered} đặt bằng \texttt{true} ngay lần chạm đầu tiên, ngăn khởi chạy coroutine \texttt{OpenThenComplete()} chồng lấp nếu collider va chạm nhiều lần. \\
+VP-12 & Debug & Kiểm chứng trạng thái \texttt{Time.timeScale} khi Pause rồi quay về Menu. & Tại \texttt{PauseMenu.ToMainMenu()}, kiểm tra \textit{Watch} chuyển \texttt{timeScale} từ $0$ về $1$ trước khi gọi \texttt{LevelManager.GoToMenu()}, tránh Menu bị đóng băng. \\
+\midrule
+VP-13 & Kiến trúc \& DIP & Mở tệp \texttt{GameCore.cs} chứng minh không phụ thuộc \texttt{UnityEngine}. & Tệp chỉ dùng không gian tên chuẩn \texttt{System}; tệp \texttt{HustJump.Core.asmdef} đặt cờ \texttt{noEngineReferences = true}, chạy độc lập khỏi Engine. \\
+VP-14 & Kiến trúc (W) & Nếu viết toàn bộ luật máu/điểm vào \texttt{PlayerCharacter.Update()}, điều gì hỏng? & Không thể viết Unit Test EditMode mà không dựng Scene, vi phạm SRP, khó tái sử dụng luật máu cho kẻ địch tương lai, và tăng phụ thuộc chéo với UI. \\
+VP-15 & Kiến trúc ($\Delta$) & Muốn đổi lưu trữ từ \texttt{PlayerPrefs} sang tệp JSON ở v2.0 thì sửa thế nào? & Tách giao diện \texttt{ISaveStorage} và tiêm cài đặt \texttt{JsonSaveStorage} vào \texttt{LevelManager} tại \textit{Composition Root}; logic mở khóa \texttt{LevelProgress} giữ nguyên 0 dòng sửa. \\
+\midrule
+VP-16 & Live OCP (TV1) & Thêm mới 01 vật phẩm \textit{Học bổng} hồi đầy máu mà không sửa lớp cũ (tắt AI). & Tạo lớp mới kế thừa \texttt{Collectible}, ghi đè \texttt{Collect(PlayerCharacter)} gọi \texttt{player.Health.ResetHealth()} và \texttt{Destroy(gameObject)}; lớp cha giữ nguyên 0 dòng sửa. \\
+VP-17 & Live OCP (TV2) & Thêm mới 01 hành vi bẫy \textit{Bẫy gai đẩy lùi} hoặc \textit{Hồi máu chạm} không sửa \texttt{Hazard}. & Tạo lớp mới kế thừa \texttt{Hazard}, ghi đè \texttt{ApplyHazard(target, other)} với hành vi mới; khung \texttt{OnTriggerEnter2D} của \texttt{Hazard} giữ nguyên 0 dòng sửa. \\
+\midrule
+VP-18 & Fault-Injection & Tiêm lỗi đổi phép kẹp trần máu \texttt{Mathf.Min} hoặc nhánh \texttt{value > Max} trong \texttt{HealthModel}. & Chạy Test Runner (EditMode) $\rightarrow$ ca kiểm thử \texttt{Heal\_ClampsAtMax} và \texttt{Heal\_WhenFull\_NoChange} chuyển ngay sang \textbf{FAIL đỏ}. \\
+VP-19 & Fault-Injection & Tiêm lỗi bỏ qua điều kiện \texttt{next >= Unlocked} trong \texttt{LevelProgress.Complete()}. & Chạy Test Runner $\rightarrow$ ca kiểm thử \texttt{Complete\_AlreadyUnlocked\_\allowbreak NoDoubleCount} bắt lỗi ngay và báo sai lệch giá trị \texttt{Unlocked}. \\
+VP-20 & Đánh đổi GoF (W) & Nêu ít nhất 02 nhược điểm thực tế của các mẫu thiết kế GoF đã dùng trong game. & (1) \textbf{Observer:} quên hủy đăng ký trong \texttt{OnDestroy} gây rò rỉ tham chiếu hoặc lỗi null; (2) \textbf{Singleton:} tạo phụ thuộc ngầm toàn cục, làm khó mock/test cô lập; (3) \textbf{Template Method:} cứng nhắc theo cây kế thừa đơn của C\#. \\
+\bottomrule
+\end{longtable}
+\endgroup

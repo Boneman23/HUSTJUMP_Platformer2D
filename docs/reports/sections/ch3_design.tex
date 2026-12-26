@@ -1,0 +1,215 @@
+% ==============================================================================
+% sections/ch3_design.tex — Chương 3: Kiến trúc, UML, OOP/SOLID, GoF & UI/UX
+% ==============================================================================
+\chapter{THIẾT KẾ KIẾN TRÚC, UML, NGUYÊN LÝ \mbox{OOP/SOLID} VÀ MẪU THIẾT KẾ GOF}
+
+\section{Kiến trúc phân tầng 03 tầng (Package Diagram)}
+
+Mã nguồn trò chơi gồm 24 tệp C\# được quy hoạch thành 09 thư mục chức năng và gom nhóm thành \textbf{03 tầng kiến trúc} rõ ràng (Hình~\ref{fig:package_tiers}), tuân thủ nghiêm ngặt nguyên tắc phụ thuộc một chiều từ tầng trên xuống tầng dưới.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramPackageTiers}
+  \caption{Sơ đồ kiến trúc 03 tầng (Package Diagram) và ranh giới assembly thuần \texttt{HustJump.Core}}
+  \label{fig:package_tiers}
+\end{figure}
+
+Kiểm toán phụ thuộc giữa các tầng cho thấy:
+\begin{itemize}
+  \item \textbf{Tầng Giao diện (UI):} Chỉ đọc trạng thái từ sự kiện của tầng dưới và chuyển tiếp thao tác nút bấm tới \texttt{LevelManager} hoặc \texttt{GameOverUI}; tuyệt đối không chứa công thức cộng điểm hay trừ máu.
+  \item \textbf{Tầng Điều phối (Management):} Đóng vai trò điều hướng chuyển màn, giữ điểm và tọa độ hồi sinh hiện hành, xử lý lưu/khôi phục trạng thái chơi dở.
+  \item \textbf{Tầng Miền \& Lõi Gameplay:} Chứa các hợp đồng trừu tượng (\texttt{IDamageable}, \texttt{ICollectible}), thực thể nhân vật, vật phẩm, bẫy, môi trường tương tác và đặc biệt là assembly \texttt{HustJump.Core} có cờ \texttt{noEngineReferences = true} (0 phụ thuộc \texttt{UnityEngine}, 0 phụ thuộc vòng).
+\end{itemize}
+
+\section{Biểu đồ lớp UML và 06 quan hệ hướng đối tượng}
+
+Toàn bộ dự án sở hữu biểu đồ lớp UML tổng hợp thống nhất gồm \textbf{22 kiểu} (19 lớp, 2 giao diện, 1 kiểu liệt kê) thể hiện tại Hình~\ref{fig:uml_overview}, cùng hai sơ đồ phóng to chi tiết cho phân hệ TV1 (Hình~\ref{fig:uml_tv1}) và phân hệ TV2 (Hình~\ref{fig:uml_tv2}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_uml_overview.png}
+  \caption{Biểu đồ lớp UML tổng thể của hệ thống HUST JUMP (22 kiểu, 3 vùng kiến trúc)}
+  \label{fig:uml_overview}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_uml_tv1.png}
+  \caption{Chi tiết biểu đồ lớp UML phân hệ TV1 (Nhân vật, Máu, Vật phẩm, Bẫy)}
+  \label{fig:uml_tv1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_uml_tv2.png}
+  \caption{Chi tiết biểu đồ lớp UML phân hệ TV2 (Điều phối, Màn chơi, Giao diện)}
+  \label{fig:uml_tv2}
+\end{figure}
+
+Điểm nổi bật về mặt mô hình hóa là dự án hiện thực hóa đầy đủ cả \textbf{06 loại quan hệ UML chuẩn} đúng theo ngữ nghĩa vòng đời đối tượng (Bảng~\ref{tab:uml_rels}).
+
+\begin{table}[H]
+\centering
+\caption{Ánh xạ 06 quan hệ UML chuẩn vào cấu trúc mã nguồn HUST JUMP}
+\label{tab:uml_rels}
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\textwidth}{@{} L{2.3cm} L{4.6cm} Y @{}}
+\toprule
+\hdr{Quan hệ UML} & \hdr{Ví dụ thực tế trong dự án} & \hdr{Cơ chế hiện thực \& Ngữ nghĩa vòng đời} \\
+\midrule
+\textbf{Kế thừa}\newline(\textit{Inheritance}) & \texttt{PlayerCharacter} $\to$ \texttt{PlatformerCharacter};\newline \texttt{GradeCollectible} $\to$ \texttt{Collectible};\newline \texttt{Trap} $\to$ \texttt{Hazard} & Quan hệ ``\textit{is-a}'': lớp con mở rộng và ghi đè (\textit{override}) hành vi trừu tượng từ lớp cha. \\
+\textbf{Thực thi}\newline(\textit{Realization}) & \texttt{Health} $\dashrightarrow$ \texttt{IDamageable};\newline \texttt{Collectible} $\dashrightarrow$ \texttt{ICollectible} & Cam kết cài đặt đầy đủ hợp đồng hành vi mà giao diện định nghĩa. \\
+\textbf{Hợp thành}\newline(\textit{Composition}) & \texttt{PlatformerCharacter} $\blacklozenge$ \texttt{PhysicsController2D}, \texttt{Health} & Ràng buộc \texttt{[RequireComponent]}: cùng chung \texttt{GameObject}, hủy nhân vật sẽ hủy theo hai thành phần này. \\
+\textbf{Tụ hợp}\newline(\textit{Aggregation}) & \texttt{GameManager} $\lozenge$ \texttt{gameOverPanel} & Tham chiếu \texttt{[SerializeField]} truyền từ ngoài Inspector; panel UI tồn tại độc lập trong scene. \\
+\textbf{Liên kết}\newline(\textit{Association}) & \texttt{HUD} $\to$ \texttt{PlayerCharacter} & Lưu trường tham chiếu cục bộ \texttt{player} (tìm qua \texttt{FindFirstObjectByType}) để theo dõi và hủy đăng ký sự kiện. \\
+\textbf{Phụ thuộc}\newline(\textit{Dependency}) & \texttt{GradeCollectible} $\dashrightarrow$ \texttt{GameManager} & Chỉ sử dụng tạm thời qua \texttt{GameManager.Instance} trong lúc thực thi phương thức, không lưu thành trường. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Các sơ đồ hành vi động (State Machine \& Sequence Diagrams)}
+
+\subsection{Máy trạng thái hoạt ảnh nhân vật (Animator State Machine)}
+
+Nhân vật chính sử dụng 04 trạng thái hoạt ảnh (\textit{Idle}, \textit{Run}, \textit{Jump}, \textit{Land}) điều khiển bởi 03 tham số đầu vào (\textit{Speed}, \textit{Grounded}, \textit{VerticalVelocity}). Hình~\ref{fig:statemachine} mô tả chính xác các điều kiện bảo vệ (\textit{Guard}) ngăn chuyển trạng thái sai.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.92\textwidth}{!}{\DiagramStateMachine}
+  \caption{Sơ đồ máy trạng thái (State Machine) của Animator nhân vật \textit{Huster}}
+  \label{fig:statemachine}
+\end{figure}
+
+Điều kiện bảo vệ \textit{!Grounded \& Vy $>$ 0} đảm bảo nhân vật chỉ chuyển sang hoạt ảnh \textit{Jump} khi thực sự rời mặt đất và có vận tốc hướng lên. Khi cảm biến chạm đất trả về \textit{Grounded = true}, nhân vật chuyển sang trạng thái tiếp đất \textit{Land} trước khi tự động hồi về \textit{Idle} (nếu \textit{Speed} $\approx 0$) hoặc \textit{Run} (nếu \textit{Speed} $> 0{,}1$).
+
+\subsection{Ba sơ đồ tuần tự cốt lõi (Sequence Diagrams)}
+
+Hình~\ref{fig:sequences} trình bày ba luồng tương tác tuần tự quan trọng nhất của hệ thống, bao gồm cả luồng liên phân hệ giữa TV1 (máu, vật phẩm, bẫy) và TV2 (điều phối màn chơi, cổng đích, HUD).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramSequences}
+  \caption{Ba sơ đồ tuần tự rút gọn: (B1) Nhặt vật phẩm, (B2) Cổng đích \& mở khóa màn, (B3) Hết máu \& Game Over}
+  \label{fig:sequences}
+\end{figure}
+
+\section{Bốn tính chất OOP, bất biến miền và nguyên lý SOLID}
+
+Bảng~\ref{tab:oop_pillars} tóm tắt cách hệ thống cụ thể hóa bốn tính chất kinh điển của OOP cùng các bất biến miền bắt buộc phải bảo vệ.
+
+\begin{table}[H]
+\centering
+\caption{Hiện thực hóa 04 tính chất OOP và bảo vệ bất biến miền}
+\label{tab:oop_pillars}
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\textwidth}{@{} L{2.8cm} Y Y @{}}
+\toprule
+\hdr{Tính chất OOP} & \hdr{Vận dụng cụ thể trong HUST JUMP} & \hdr{Bất biến / Lợi ích đạt được} \\
+\midrule
+\textbf{Đóng gói}\newline(\textit{Encapsulation}) & Các thuộc tính nhạy cảm (\texttt{Current}, \texttt{Score}, \texttt{UnlockedCount}) chỉ cho phép đọc công khai (\texttt{private set}); trường cấu hình dùng \texttt{[SerializeField] private}. & Bảo vệ chặt bất biến $0 \le \text{HP} \le 5$, điểm và tiến độ mở khóa màn không bị ghi đè trái phép từ bên ngoài. \\
+\textbf{Kế thừa}\newline(\textit{Inheritance}) & Ba cây kế thừa chính: \texttt{PlatformerCharacter} $\leftarrow$ \texttt{PlayerCharacter}; \texttt{Collectible} $\leftarrow$ \texttt{GradeCollectible}; \texttt{Hazard} $\leftarrow$ \texttt{Trap}. & Tái sử dụng logic vật lý, va chạm Trigger 2D và đăng ký sự kiện dùng chung. \\
+\textbf{Đa hình}\newline(\textit{Polymorphism}) & Các phương thức trừu tượng \texttt{HandleDied()}, \texttt{Collect()}, \texttt{ApplyHazard()} được ghi đè ở lớp con; gọi động qua tham chiếu lớp cha hoặc giao diện. & Dễ dàng mở rộng loại kẻ địch, vật phẩm mới hoặc bẫy đặc biệt mà không dùng chuỗi \texttt{if/switch} kiểm tra kiểu (\texttt{is/as}). \\
+\textbf{Trừu tượng}\newline(\textit{Abstraction}) & Tách hai hợp đồng \texttt{IDamageable}, \texttt{ICollectible} và ba lớp cơ sở trừu tượng \texttt{PlatformerCharacter}, \texttt{Collectible}, \texttt{Hazard}. & Giảm sự phụ thuộc trực tiếp giữa bẫy, giao diện và lớp nhân vật cụ thể. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Về mặt nguyên lý \textbf{SOLID}, nhóm đánh giá khách quan mức độ đạt được và hạn chế còn tồn tại ở \textbf{v1.0}:
+\begin{itemize}
+  \item \textbf{SRP (Single Responsibility):} Tách bạch tốt giữa vật lý (\texttt{PhysicsController2D}), máu (\texttt{Health}), điều khiển đầu vào (\texttt{PlayerCharacter}), hiển thị (\texttt{HUD}), và điều hướng chuyển màn (\texttt{LevelManager}).
+  \item \textbf{OCP (Open/Closed):} Thêm loại vật phẩm hoặc bẫy mới chỉ cần tạo lớp con kế thừa \texttt{Collectible} hoặc \texttt{Hazard} mà không phải sửa lớp cha.
+  \item \textbf{LSP (Liskov Substitution):} Mọi lớp con cài đặt đầy đủ phương thức ghi đè, không có hàm rỗng giả hay ném ngoại lệ ngoài hợp đồng; sẵn sàng cho kịch bản mở rộng \textit{Cross-Module LSP} khi thêm lớp kẻ địch của TV2 gọi vào khung xử lý \texttt{Hazard/IDamageable} của TV1.
+  \item \textbf{ISP (Interface Segregation):} Hai giao diện \texttt{IDamageable} (2 phương thức) và \texttt{ICollectible} (1 phương thức) rất gọn, không ép lớp nào phải cài đặt hàm dư thừa.
+  \item \textbf{DIP (Dependency Inversion) --- điểm cần nâng cấp ở v2.0:} Tầng \texttt{Hazard} và \texttt{HUD} đã phụ thuộc vào trừu tượng/sự kiện, nhưng một số lớp vẫn gọi trực tiếp điểm truy cập tĩnh \texttt{GameManager.Instance} và \texttt{LevelManager.Instance} thay vì tiêm phụ thuộc qua \textit{Constructor Injection}. Hạn chế này được đưa thẳng vào kế hoạch tái cấu trúc phiên bản \textbf{v2.0}.
+\end{itemize}
+
+\section{Ba mẫu thiết kế GoF và phân tích đánh đổi}
+
+Hình~\ref{fig:gof} minh họa cấu trúc vai trò của 03 mẫu thiết kế GoF được cài đặt thực tế trong hệ thống (thuộc 02 nhóm: \textit{Behavioral} và \textit{Creational}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramGoFPatterns}
+  \caption{Sơ đồ vai trò kiến trúc của 03 mẫu thiết kế GoF áp dụng trong HUST JUMP}
+  \label{fig:gof}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Phân tích chi tiết bài toán, vai trò GoF và đánh đổi thiết kế của 03 mẫu}
+\label{tab:gof}
+\footnotesize
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\textwidth}{@{} L{2.4cm} L{2.8cm} Y Y @{}}
+\toprule
+\hdr{Mẫu GoF} & \hdr{Code smell giải quyết} & \hdr{Ánh xạ vai trò GoF trong dự án} & \hdr{Đánh đổi / Nhược điểm (W)} \\
+\midrule
+\textbf{Observer}\newline(Behavioral) & Lõi game (\texttt{Health}, \texttt{GameManager}) phải gọi trực tiếp \texttt{UnityEngine.UI} để cập nhật HUD. & \textit{Subject:} \texttt{Health}, \texttt{GameManager}.\newline \textit{Observer:} \texttt{HUD} (cập nhật text), \texttt{PlayerCharacter} (xử lý tử vong). Đăng ký ở \texttt{Start/OnEnable}, hủy ở \texttt{OnDestroy/OnDisable}. & Dễ gây rò rỉ bộ nhớ hoặc lỗi \texttt{NullReference} nếu quên hủy đăng ký; khó lần dấu thứ tự thực thi khi có nhiều listener. \\
+\textbf{Singleton}\newline(Creational) & Nhiều đối tượng rải rác trong scene phải truyền tay tham chiếu đến bộ điều phối màn chơi. & \textit{Singleton:} \texttt{GameManager} (sống theo từng màn), \texttt{LevelManager} (\texttt{DontDestroyOnLoad} sống xuyên màn), bảo vệ chống bản sao kép tại \texttt{Awake()}. & Tạo phụ thuộc ngầm toàn cục, vi phạm DIP chặt và làm tăng khó khăn khi viết kiểm thử đơn vị cô lập (phải tách \texttt{HustJump.Core}). \\
+\textbf{Template Method}\newline(Behavioral) & Lặp lại khung kiểm tra va chạm Trigger 2D và lọc đối tượng ở từng vật phẩm/bẫy. & \textit{AbstractClass:} \texttt{Collectible}, \texttt{Hazard} cố định khung \texttt{OnTriggerEnter2D}.\newline \textit{ConcreteClass:} \texttt{GradeCollectible} ghi đè \texttt{Collect()}, \texttt{Trap} ghi đè \texttt{ApplyHazard()}. & Phụ thuộc vào cây kế thừa tĩnh; số lượng lớp con tăng khi thêm biến thể hành vi rất khác biệt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Thiết kế giao diện người dùng (UI/UX) và tài nguyên đồ họa}
+
+\subsection{Luồng chuyển đổi màn hình}
+
+Toàn bộ trải nghiệm người chơi được tổ chức thành một chu trình khép kín không cần khởi động lại ứng dụng (Hình~\ref{fig:uiflow}), bao gồm hỗ trợ mở/đóng bảng chọn màn, tạm dừng bằng phím \texttt{Esc} và khôi phục trạng thái chơi dở thông qua nút \textbf{Tiếp tục}.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\DiagramUIFlow}
+  \caption{Sơ đồ luồng chuyển đổi giữa các màn hình và trạng thái giao diện}
+  \label{fig:uiflow}
+\end{figure}
+
+\subsection{Hình ảnh thực tế giao diện và bộ tài nguyên đồ họa pixel-art}
+
+Các Hình~\ref{fig:mainmenu}--\ref{fig:campus} minh họa đầy đủ diện mạo sản phẩm thực chạy cũng như hệ thống tài nguyên mỹ thuật đồng bộ chủ đề Đại học Bách khoa Hà Nội.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.485\textwidth}
+    \includegraphics[width=\textwidth]{fig_mainmenu.jpg}
+    \caption{Màn hình chính (\texttt{MainMenu}) với 3 nút điều hướng}
+    \label{fig:mainmenu}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.485\textwidth}
+    \includegraphics[width=\textwidth]{fig_gameplay_hud.jpg}
+    \caption{Màn chơi thực tế với HUD góc trên phải}
+    \label{fig:gameplay_hud}
+  \end{subfigure}
+  \caption{Ảnh chụp màn hình thực chạy giao diện \textit{MainMenu} (a) và màn chơi có \textit{HUD} (b)}
+  \label{fig:ui_pair}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig_pausemenu.png}
+  \caption{Giao diện Tạm dừng (\texttt{PauseMenu}) với tùy chọn Tiếp tục chơi và Về Menu}
+  \label{fig:pausemenu}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_level_cards.png}
+  \caption{Bộ 03 thẻ chọn màn chơi phong cách \textit{pixel-art} trong \texttt{LevelSelectUI}}
+  \label{fig:level_cards}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_sprites_catalog.png}
+  \caption{Danh mục sprite nhân vật \textit{Huster}, vật phẩm điểm, chướng ngại, cờ \textit{Checkpoint} và cổng qua màn}
+  \label{fig:sprites_catalog}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_campus_backdrops.png}
+  \caption{Bộ 04 ảnh nền \textit{pixel-art} khuôn viên Đại học Bách khoa Hà Nội và cổng Parabol}
+  \label{fig:campus}
+\end{figure}

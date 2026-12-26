@@ -1,0 +1,107 @@
+% ==============================================================================
+% sections/ch4_implementation.tex — Chương 4: Triển khai, Tích hợp & Cấu hình
+% ==============================================================================
+\chapter{TRIỂN KHAI HỆ THỐNG, TÍCH HỢP NHÓM VÀ QUẢN TRỊ CẤU HÌNH}
+
+\section{Tổ chức dự án và quy trình phát triển 03 giai đoạn}
+
+Dự án \textbf{HUST JUMP} gồm tổng cộng \textbf{245 tệp nguồn và cấu hình} (bao gồm tệp \texttt{.gitignore}, 213 tệp trong \texttt{Assets/}, 2 tệp trong \texttt{Packages/}, và 29 tệp trong \texttt{ProjectSettings/}). Toàn bộ tệp đã được phân tách rạch ròi theo ranh giới không chồng lấn (\textbf{0\% conflict}) cho hai thành viên xuyên suốt 03 giai đoạn tuần tự (Hình~\ref{fig:chart_codebase}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_chart_codebase.png}
+  \caption{Quy mô dòng mã C\# theo mô-đun (a) và phân bổ 245 tệp bàn giao qua 03 giai đoạn (b)}
+  \label{fig:chart_codebase}
+\end{figure}
+
+Bảng~\ref{tab:stages} tóm tắt cụ thể phạm vi bàn giao từng giai đoạn, đảm bảo nhịp độ phát triển đúng quy trình thực tế từ khung nhân vật $\rightarrow$ vòng lặp gameplay \& màn đầu $\rightarrow$ màn cuối, giao diện tổng thể, kiểm thử và đóng gói.
+
+\begin{table}[H]
+\centering
+\caption{Phân chia khối lượng bàn giao 03 giai đoạn giữa TV1 và TV2 (0\% xung đột tệp)}
+\label{tab:stages}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{} L{2.25cm} C{0.9cm} Y C{1.25cm} @{}}
+\toprule
+\hdr{Giai đoạn} & \hdr{TV} & \hdr{Hạng mục bàn giao trọng tâm} & \hdr{Số tệp} \\
+\midrule
+\multirow{2}{2.25cm}{\textbf{Giai đoạn 1}\\\scriptsize(Nền tảng)}
+ & TV1 & Khởi tạo repo (\texttt{.gitignore}, \texttt{Packages/}, \texttt{ProjectSettings/} lõi), hợp đồng \texttt{Core/}, nhân vật \texttt{Character/}, animation \& \texttt{Player.prefab}. & 61 \\
+ & TV2 & Cấu hình URP 2D \& Input System (\texttt{Assets/Settings/}), \texttt{CameraFollow}, \texttt{ParallaxBackground}, 11 sprite nền tảng, \texttt{SampleScene}. & 46 \\
+\midrule
+\multirow{2}{2.25cm}{\textbf{Giai đoạn 2}\\\scriptsize(Gameplay)}
+ & TV1 & Điều phối \texttt{GameManager}, \texttt{LevelManager}, môi trường \texttt{Checkpoint}, \texttt{LevelGoal}, \texttt{MovingPlatform}, sprite cổng đóng/mở, màn \texttt{GiaiTich1}. & 19 \\
+ & TV2 & Vật phẩm điểm (\texttt{Collectibles/}), bẫy \& vùng vực (\texttt{Hazards/}), giao diện trong màn (\texttt{HUD}, \texttt{PauseMenu}, \texttt{PauseCanvas}), màn \texttt{GiaiTich2}. & 43 \\
+\midrule
+\multirow{2}{2.25cm}{\textbf{Giai đoạn 3}\\\scriptsize(Phát hành)}
+ & TV1 & Màn cuối \texttt{GiaiTich3}, tầng logic thuần \texttt{HustJump.Core}, bộ \textbf{30 Unit Tests} (\texttt{HustJump.Tests}), \texttt{Windows} Build Profile và cấu hình đóng gói. & 21 \\
+ & TV2 & Màn hình \texttt{MainMenu}, \texttt{MainMenuController}, \texttt{LevelSelectUI}, \texttt{GameOverUI}, \texttt{LevelButtonPrefab}, 15 ảnh nền/thẻ màn chơi, cấu hình dự án còn lại. & 55 \\
+\midrule
+\multicolumn{3}{r}{\textbf{Tổng cộng toàn bộ dự án (khớp 100\% bản gốc đã build):}} & \textbf{245} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quản lý cấu hình ngoài và tính toàn vẹn tham chiếu Unity}
+
+Một nguyên tắc kỹ thuật then chốt trong phát triển Unity theo nhóm là \textbf{bảo toàn GUID trong tệp \texttt{.meta}}. Mọi tham chiếu giữa scene, prefab, sprite, animator controller và script C\# đều được Unity liên kết qua chuỗi định danh GUID 32 ký tự hex thay vì đường dẫn tên tệp. Nhờ giữ nguyên toàn bộ 245 tệp kèm \texttt{.meta}, dự án đạt chỉ số:
+\begin{itemize}
+  \item \textbf{Missing \texttt{.meta}:} $0$ tệp; \textbf{Orphan \texttt{.meta}:} $0$ tệp.
+  \item \textbf{Khớp GUID trong \texttt{EditorBuildSettings.asset}:} $5/5$ scene đều tồn tại và trùng khớp tuyệt đối GUID (\texttt{MainMenu}, \texttt{SampleScene} [disabled], \texttt{GiaiTich1}, \texttt{GiaiTich2}, \texttt{GiaiTich3}).
+  \item \textbf{Cấu hình ngoài qua Inspector:} Toàn bộ thông số vật lý, máu, điểm vật phẩm, danh sách màn chơi (\textit{levelScenes}) và tên hiển thị môn học (\textit{displayNames}) được tham số hóa để cân bằng nhanh trên Unity Editor mà không cần sửa mã nguồn.
+\end{itemize}
+
+\section{Cơ chế lưu trữ bền vững và khôi phục trạng thái chơi dở}
+
+Phiên bản \textbf{v1.0} sử dụng cơ chế lưu trữ khóa--giá trị cục bộ \texttt{PlayerPrefs} thông qua lớp điều phối \texttt{LevelManager}. Bảng~\ref{tab:save_schema} liệt kê đầy đủ 07 khóa lưu trữ đảm bảo khả năng vừa \textit{mở khóa màn tuần tự}, vừa \textit{lưu và khôi phục màn đang chơi dở} khi người chơi tạm dừng và quay về Menu.
+
+\begin{table}[H]
+\centering
+\caption{Lược đồ 07 khóa lưu trữ bền vững trong \texttt{PlayerPrefs} (v1.0)}
+\label{tab:save_schema}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{} L{3.4cm} C{1.6cm} Y L{3.2cm} @{}}
+\toprule
+\hdr{Tên khóa} & \hdr{Kiểu dữ liệu} & \hdr{Ý nghĩa trạng thái} & \hdr{Thời điểm cập nhật} \\
+\midrule
+\texttt{unlocked\_levels} & \texttt{int} & Số lượng màn tối đa đã mở khóa (mặc định $= 1$). & Khi chạm cổng qua màn mới. \\
+\texttt{has\_saved\_run} & \texttt{int (0/1)} & Cờ đánh dấu có bản lưu màn chơi dở hay không. & Khi về Menu lúc còn sống / xóa khi chết hoặc qua màn. \\
+\texttt{saved\_level} & \texttt{int} & Chỉ số màn đang chơi dở ($0$--$2$). & Khi gọi \texttt{GoToMenu()} lúc còn sống. \\
+\texttt{saved\_score} & \texttt{int} & Điểm tích lũy tại thời điểm tạm dừng về Menu. & Khi gọi \texttt{GoToMenu()} lúc còn sống. \\
+\texttt{saved\_hp} & \texttt{int} & Lượng máu hiện tại ($1$--$5$) cần khôi phục. & Khi gọi \texttt{GoToMenu()} lúc còn sống. \\
+\texttt{saved\_pos\_x} & \texttt{float} & Tọa độ hoành độ $x$ của nhân vật khi lưu dở. & Khi gọi \texttt{GoToMenu()} lúc còn sống. \\
+\texttt{saved\_pos\_y} & \texttt{float} & Tọa độ tung độ $y$ của nhân vật khi lưu dở. & Khi gọi \texttt{GoToMenu()} lúc còn sống. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{rubricbox}[Ghi nhận minh bạch theo tiêu chí 1.2 (Save/Load \& Dữ liệu hóa JSON)]
+Ở \textbf{v1.0}, hệ thống đã lưu/khôi phục trọn vẹn vị trí, máu, điểm, chỉ số màn dở và tiến độ mở khóa màn giữa các phiên chạy bằng \texttt{PlayerPrefs}. Tuy nhiên, theo yêu cầu nâng cao của Rubric MI4090 (mục 1.2), dự án chưa nạp bố cục màn chơi từ tệp JSON ngoài và chưa lưu bảng điểm cao (\textit{HighScore}). Nội dung này được quy hoạch rõ ràng trong lộ trình nâng cấp \textbf{v2.0} (sử dụng \texttt{SaveManager} đọc--ghi JSON kèm cơ chế kiểm tra tệp hỏng).
+\end{rubricbox}
+
+\section{Hiệu năng thời gian thực, độ ổn định và quy ước Clean Code}
+
+\begin{itemize}
+  \item \textbf{Vòng lặp vật lý xác định:} Mọi tính toán di chuyển ngang và kiểm tra chạm đất đều thực thi trong \texttt{FixedUpdate} của \texttt{Rigidbody2D}, kết hợp kẹp vận tốc tức thời khi dịch chuyển hồi sinh (\texttt{Teleport}) để nhân vật không giữ quán tính rơi cũ khi quay về \textit{Checkpoint}.
+  \item \textbf{Nền cuộn vô tận \textit{ParallaxBackground}:} Tự động tạo hai bản sao trái/phải của ảnh nền khi khởi tạo và vòng lặp tịnh tiến theo tọa độ camera trong \texttt{LateUpdate}, giúp nền không bao giờ bị hở mép dù người chơi di chuyển xa.
+  \item \textbf{An toàn vòng đời sự kiện:} Mọi lớp đăng ký sự kiện (\texttt{HUD}, \texttt{PlayerCharacter}) đều hủy đăng ký tương ứng trong \texttt{OnDestroy} / \texttt{OnDisable}, tránh lỗi \texttt{NullReferenceException} khi chuyển scene.
+  \item \textbf{Đặt tên \& tổ chức mã nguồn:} Tuân thủ chuẩn C\#/Unity: \textit{PascalCase} cho lớp, phương thức, thuộc tính; \textit{camelCase} cho trường riêng tư và biến cục bộ; tên tệp khớp 1-1 tên lớp chính; mọi trường cấu hình dùng \texttt{[SerializeField] private} thay vì mở \texttt{public}.
+  \item \textbf{Tái sử dụng \& loại bỏ mã thừa:} Kiểm toán toàn bộ 24 tệp C\# (1.418 dòng) cho thấy cấu trúc gọn gàng, trung bình chỉ $\sim 59$ dòng/tệp; các khung xử lý lặp lại ở vật phẩm/bẫy đã được gom lên lớp cha trừu tượng.
+\end{itemize}
+
+\section{Đóng gói phát hành Clean-Room và kiểm toán lịch sử Git}
+
+\subsection{Quy trình đóng gói Windows Build}
+
+Sản phẩm phát hành sử dụng cấu hình dựng \texttt{Assets/Settings/Build Profiles/Windows.asset} (kiến trúc x86\_64, nén chuẩn Unity) tạo gói thực thi độc lập \texttt{HUSTJUMP\_Build.zip} ($\approx 60{,}4\text{ MB}$), gồm tệp chạy chính \texttt{HUSTJUMP.exe}, thư viện \texttt{UnityPlayer.dll}, \texttt{MonoBleedingEdge/} và \texttt{HUSTJUMP\_Data/}. Người dùng cuối chỉ cần giải nén và khởi chạy trực tiếp (thời gian triển khai $< 1$ phút, không yêu cầu cài Unity Editor). Bản build được phân phối qua mục \textbf{GitHub Releases} thay vì đưa thẳng vào kho Git.
+
+\subsection{Hồ sơ bàn giao và kiểm toán Git}
+
+Kho lưu trữ công khai (\url{https://github.com/Boneman23/HUSTJUMP_Platformer2D}) được chuẩn hóa với đầy đủ:
+\begin{itemize}
+  \item Tài liệu trình bày: \texttt{README.md} (kèm sơ đồ Mermaid, bảng cân bằng, hướng dẫn chơi và chạy test), \texttt{LICENSE} (MIT), \texttt{CHANGELOG.md}, \texttt{CONTRIBUTING.md}, \texttt{.gitattributes}, biểu mẫu PR/Issue trong \texttt{.github/}, slide thuyết trình \texttt{docs/report\_OOP.pptx}.
+  \item Tệp \texttt{.gitignore} chuẩn Unity loại trừ triệt để \texttt{Library/}, \texttt{Temp/}, \texttt{Obj/}, \texttt{Logs/}, \texttt{UserSettings/}, tệp IDE và thư mục build (\texttt{HUSTJUMP\_Build/}, \texttt{HUSTJUMP\_Build.zip}).
+  \item \textbf{Kiểm toán lịch sử Git thực tế:} Toàn bộ kho mã nguồn ghi nhận \textbf{17 commits} từ ngày 13/12/2026 đến 25/12/2026 thông qua các nhánh tính năng (\texttt{feature/nvc}, \texttt{feature/ntc}) và \textbf{06 Pull Request} hợp nhất vào \texttt{main}. So với định mức khuyến nghị nhóm 02 người ($\ge 24$ commits rải $\ge 3$ tuần), nhóm ghi nhận thẳng thắn cần tăng tần suất chia nhỏ commit theo từng tính năng trong các đợt phát triển tiếp theo.
+\end{itemize}

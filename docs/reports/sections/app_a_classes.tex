@@ -1,0 +1,108 @@
+% ==============================================================================
+% sections/app_a_classes.tex — Phụ lục A: Từ điển đặc tả 28 kiểu trong dự án
+% ==============================================================================
+\chapter{TỪ ĐIỂN ĐẶC TẢ ĐẦY ĐỦ CÁC LỚP, GIAO DIỆN VÀ MÔ HÌNH}
+Phụ lục này đặc tả toàn bộ \textbf{28 kiểu} (24 lớp/giao diện/enum thực thi trong Unity + 4 lớp miền thuần C\# trong assembly \texttt{HustJump.Core}) dưới dạng bảng thiết kế phi mã nguồn, phục vụ tra cứu nhanh khi đối chiếu A $\leftrightarrow$ B với mã nguồn trên IDE.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{} L{2.75cm} L{2.05cm} C{0.85cm} L{3.95cm} L{4.4cm} @{}}
+\caption{Từ điển đặc tả 28 kiểu dữ liệu, lớp, giao diện và mô hình miền trong HUST JUMP v1.0} \\
+\toprule
+\hdr{Tên kiểu} & \hdr{Loại / Thư mục} & \hdr{PT} & \hdr{Phương thức \& Sự kiện chính} & \hdr{Bất biến \& Trách nhiệm miền} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\sffamily\footnotesize\textit{(Tiếp theo Phụ lục A)}} \\
+\toprule
+\hdr{Tên kiểu} & \hdr{Loại / Thư mục} & \hdr{PT} & \hdr{Phương thức \& Sự kiện chính} & \hdr{Bất biến \& Trách nhiệm miền} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{IDamageable} & Interface\newline\tiny\texttt{Core/} & TV1 & TakeDamage(int), Heal(int) & \textit{Không chứa trạng thái.} Hợp đồng chung cho đối tượng có thể nhận sát thương / hồi máu. \\
+\midrule
+\texttt{ICollectible} & Interface\newline\tiny\texttt{Core/} & TV1 & Collect(PlayerCharacter) & \textit{Không chứa trạng thái.} Hợp đồng chung cho mọi vật phẩm có thể thu thập. \\
+\midrule
+\texttt{Health} & Class (MonoBehaviour)\newline\tiny\texttt{Core/} & TV1 & Heal(int), TakeDamage(int), ResetHealth(), SetHealth(int); Events: OnChanged, OnDied & \textit{0 <= Current <= maxHealth (5).} Thực thi IDamageable, đóng gói trạng thái máu và phát sự kiện Observer. \\
+\midrule
+\texttt{PlatformerCharacter} & Abstract Class\newline\tiny\texttt{Character/} & TV1 & Awake(), OnEnable(), OnDisable(), HandleDied() [abstract] & \textit{RequireComponent: PhysicsController2D, Health.} Lớp cơ sở trừu tượng cho mọi nhân vật (người chơi và kẻ địch tương lai). \\
+\midrule
+\texttt{PhysicsController2D} & Class (MonoBehaviour)\newline\tiny\texttt{Character/} & TV1 & Move(float), Jump(), Teleport(Vector2); FixedUpdate() & \textit{freezeRotation = true; bán kính cảm biến 0,15.} Bọc Rigidbody2D, xử lý vận tốc, kiểm tra chạm đất OverlapCircle và dịch chuyển sạch vận tốc. \\
+\midrule
+\texttt{PlayerCharacter} & Concrete Class\newline\tiny\texttt{Character/} & TV1 & Update(), FixedUpdate(), HandleDied(), Respawn(Vector2), MoveTo(Vector2) & \textit{Chặn nhảy khi !IsGrounded.} Đọc đầu vào bàn phím, cập nhật Animator, lật sprite, điều phối khi tử vong. \\
+\midrule
+\texttt{Collectible} & Abstract Class\newline\tiny\texttt{Collectibles/} & TV1 & Reset(), OnTriggerEnter2D(Collider2D), Collect(PlayerCharacter) [abstract] & \textit{Collider2D.isTrigger = true.} Thực thi ICollectible; định nghĩa khung Template Method bắt va chạm vật phẩm. \\
+\midrule
+\texttt{GradeType (Gameplay)} & Enum\newline\tiny\texttt{Collectibles/} & TV1 & Giá trị: A, B, C, APlus, F & \textit{5 giá trị điểm chữ.} Phân loại vật phẩm điểm trong hệ thống gameplay Unity. \\
+\midrule
+\texttt{GradeCollectible} & Concrete Class\newline\tiny\texttt{Collectibles/} & TV1 & Collect(PlayerCharacter) [override] & \textit{Hiệu ứng tùy chọn; tự hủy sau nhặt.} Cộng/trừ điểm qua GameManager và điều chỉnh máu qua Health. \\
+\midrule
+\texttt{Hazard} & Abstract Class\newline\tiny\texttt{Hazards/} & TV1 & OnTriggerEnter2D(Collider2D), ApplyHazard(IDamageable, Collider2D) [abstract] & \textit{damage mặc định = 1.} Định nghĩa khung Template Method lọc đối tượng IDamageable. \\
+\midrule
+\texttt{Trap} & Concrete Class\newline\tiny\texttt{Hazards/} & TV1 & ApplyHazard(IDamageable, Collider2D) [override] & \textit{Gọi TakeDamage(damage).} Bẫy gai tĩnh gây sát thương trực tiếp khi nhân vật chạm vào. \\
+\midrule
+\texttt{KillZone} & Class (MonoBehaviour)\newline\tiny\texttt{Hazards/} & TV1 & Reset(), OnTriggerEnter2D(Collider2D) & \textit{Collider2D.isTrigger = true.} Vùng vực sâu: báo GameManager trừ 1 HP và dịch về Checkpoint nếu còn sống. \\
+\midrule
+\texttt{Checkpoint} & Class (MonoBehaviour)\newline\tiny\texttt{Environment/} & TV2 & Reset(), OnTriggerEnter2D(Collider2D) & \textit{Collider2D.isTrigger = true.} Cờ trung gian ghi nhớ tọa độ hồi sinh hiện hành trong GameManager. \\
+\midrule
+\texttt{LevelGoal} & Class (MonoBehaviour)\newline\tiny\texttt{Environment/} & TV2 & Awake(), Reset(), OnTriggerEnter2D(Collider2D), OpenThenComplete() & \textit{triggered chặn kích hoạt kép; trễ 0,8 s.} Cổng đích đổi sprite mở, chạy coroutine trễ rồi báo hoàn thành màn. \\
+\midrule
+\texttt{MovingPlatform} & Class (MonoBehaviour)\newline\tiny\texttt{Environment/} & TV2 & Start(), Update(), OnTriggerEnter2D(), OnTriggerExit2D(), OnDrawGizmosSelected() & \textit{offset (0,12), speed 0,5.} Dao động tuần hoàn PingPong + Lerp; gắn/tách SetParent chở nhân vật. \\
+\midrule
+\texttt{CameraFollow} & Class (MonoBehaviour)\newline\tiny\texttt{Gốc Scripts/} & TV2 & Start(), LateUpdate() & \textit{smoothTime in [0,1]; useBounds tùy chọn.} Bám mượt nhân vật bằng giảm chấn bậc hai SmoothDamp. \\
+\midrule
+\texttt{ParallaxBackground} & Class (MonoBehaviour)\newline\tiny\texttt{Gốc Scripts/} & TV2 & Start(), CreateSideCopy(), LateUpdate() & \textit{Tạo 2 bản sao trái/phải vô tận.} Cuộn nền đa lớp tạo chiều sâu theo vị trí camera. \\
+\midrule
+\texttt{GameManager} & Singleton (theo màn)\newline\tiny\texttt{Management/} & TV2 & AddScore(int), SetCheckpoint(Vector2), OnPlayerFell(), OnPlayerDied(), CompleteLevel(); Event: OnScoreChanged & \textit{Duy nhất 1 bản / scene; khôi phục timeScale = 1.} Điều phối trung tâm của từng màn chơi, xử lý lưu dở, thua và qua màn. \\
+\midrule
+\texttt{LevelManager} & Singleton (xuyên màn)\newline\tiny\texttt{Management/} & TV2 & ContinueGame(), TryConsumeSavedRun(), SaveCurrentRun(), ClearSavedRun(), LoadLevel(), ReloadLevel(), CompleteCurrentLevel(), GoToMenu(), ResetProgress() & \textit{DontDestroyOnLoad; unlocked\_levels >= 1.} Quản lý danh sách scene, mở khóa tuần tự và lưu/khôi phục trạng thái qua PlayerPrefs. \\
+\midrule
+\texttt{MainMenuController} & Class (MonoBehaviour)\newline\tiny\texttt{Management/} & TV2 & Start(), StartGame(), ContinueGame(), LoadLevel(int), OpenLevelSelect(), CloseLevelSelect(), QuitGame() & \textit{Ẩn panel chọn màn mặc định; khóa nút Tiếp tục nếu chưa có tiến độ.} Cầu nối an toàn giữa UI Menu và singleton LevelManager. \\
+\midrule
+\texttt{HUD} & Observer Class\newline\tiny\texttt{UI/} & TV2 & Start(), OnDestroy(), UpdateScore(int), UpdateHealth(int,int) & \textit{Hủy đăng ký event trong OnDestroy.} Hiển thị điểm và máu theo sự kiện, không chứa luật chơi. \\
+\midrule
+\texttt{PauseMenu} & Class (MonoBehaviour)\newline\tiny\texttt{UI/} & TV2 & Start(), Update(), Pause(), Resume(), RestartLevel(), ToMainMenu() & \textit{Trả timeScale = 1 trước khi đổi scene.} Xử lý tạm dừng bằng phím Esc và nút giao diện. \\
+\midrule
+\texttt{LevelSelectUI} & Class (MonoBehaviour)\newline\tiny\texttt{UI/} & TV2 & OnEnable(), Build() & \textit{Xóa nút cũ trước khi dựng lại.} Sinh 3 thẻ màn pixel-art động, hiển thị ổ khóa theo tiến độ mở khóa. \\
+\midrule
+\texttt{GameOverUI} & Class (MonoBehaviour)\newline\tiny\texttt{UI/} & TV2 & Restart(), ToMenu() & \textit{Trả timeScale = 1 trước khi nạp scene.} Xử lý nút Chơi lại và Về Menu trên bảng Game Over. \\
+\midrule
+\texttt{GradeEffect (Pure)} & Static Class\newline\tiny\texttt{GameLogic/} & TV1 & Of(GradeType) trả cặp (score, health) & \textit{0 phụ thuộc UnityEngine.} Bảng luật tác động thuần C\# của 5 loại vật phẩm điểm A/A+/B/C/F. \\
+\midrule
+\texttt{HealthModel (Pure)} & Domain Class\newline\tiny\texttt{GameLogic/} & TV1 & TakeDamage(int), Heal(int), Apply(int); Events: OnChanged, OnDied & \textit{0 <= Current <= Max; chặn đầu vào âm.} Mô hình máu thuần C\# phục vụ kiểm thử đơn vị tách Engine. \\
+\midrule
+\texttt{ScoreModel (Pure)} & Domain Class\newline\tiny\texttt{GameLogic/} & TV1 & Add(int); Event: OnScoreChanged & \textit{Score tích lũy cộng/trừ.} Mô hình điểm số thuần C\# phục vụ kiểm thử đơn vị tách Engine. \\
+\midrule
+\texttt{LevelProgress (Pure)} & Domain Class\newline\tiny\texttt{GameLogic/} & TV1 & IsUnlocked(int), Complete(int) & \textit{1 <= Unlocked <= Count.} Mô hình mở khóa màn tuần tự thuần C\# không cần PlayerPrefs. \\
+
+\end{longtable}
+\endgroup
+
+\section{Thống kê kích thước 24 tệp mã nguồn C\# trong dự án}
+\begin{table}[H]
+\centering
+\caption{Thống kê số dòng mã nguồn theo từng tệp C\# (tổng cộng 1.418 dòng)}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{} L{5.85cm} C{1.35cm} L{5.85cm} C{1.35cm} @{}}
+\toprule
+\hdr{Đường dẫn tệp (.cs)} & \hdr{Số dòng} & \hdr{Đường dẫn tệp (.cs)} & \hdr{Số dòng} \\
+\midrule
+\texttt{CameraFollow.cs} & 48 & \texttt{Hazards/Hazard.cs} & 19 \\
+\texttt{Character/PhysicsController2D.cs} & 63 & \texttt{Hazards/KillZone.cs} & 21 \\
+\texttt{Character/PlatformerCharacter.cs} & 28 & \texttt{Hazards/Trap.cs} & 12 \\
+\texttt{Character/PlayerCharacter.cs} & 56 & \texttt{Management/GameManager.cs} & 76 \\
+\texttt{Collectibles/Collectible.cs} & 24 & \texttt{Management/LevelManager.cs} & 152 \\
+\texttt{Collectibles/GradeCollectible.cs} & 40 & \texttt{Management/MainMenuController.cs} & 67 \\
+\texttt{Core/Health.cs} & 43 & \texttt{ParallaxBackground.cs} & 69 \\
+\texttt{Core/Interfaces.cs} & 16 & \texttt{Test/GameCoreTests.cs} & 245 \\
+\texttt{Environment/Checkpoint.cs} & 21 & \texttt{UI/GameOverUI.cs} & 24 \\
+\texttt{Environment/LevelGoal.cs} & 50 & \texttt{UI/HUD.cs} & 46 \\
+\texttt{Environment/MovingPlatform.cs} & 49 & \texttt{UI/LevelSelectUI.cs} & 77 \\
+\texttt{GameLogic/GameCore.cs} & 110 & \texttt{UI/PauseMenu.cs} & 62 \\
+\midrule
+\multicolumn{3}{r}{\textbf{Tổng số (24 tệp C\#):}} & \textbf{1418} \\
+\bottomrule
+\end{tabularx}
+\end{table}

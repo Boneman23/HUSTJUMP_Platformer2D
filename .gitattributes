@@ -1,0 +1,30 @@
+# Auto-detect text files and normalize line endings cleanly
+* text=auto
+
+# Unity YAML files (use UnityYAMLMerge when configured)
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
+*.mat merge=unityyamlmerge
+*.anim merge=unityyamlmerge
+*.controller merge=unityyamlmerge
+*.meta merge=unityyamlmerge
+*.scenetemplate merge=unityyamlmerge
+
+# Binary media, fonts, documents, and build artifacts
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.psd binary
+*.exr binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.pptx binary
+*.pdf binary
+*.zip binary
+*.exe binary
+*.dll binary

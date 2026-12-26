@@ -29,3 +29,10 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Build outputs & crash dumps (distribute builds via GitHub Releases)
+HUSTJUMP_Build/
+*_Build/
+HUSTJUMP_Build.zip
+crash.dmp
+sysinfo.txt

@@ -1,0 +1,206 @@
+% ==============================================================================
+% sections/frontmatter.tex — Trang bìa chính, bìa phụ, tự kê khai & các mục đầu
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=2.2pt, color=HustNavy]
+    ([xshift=1.8cm,yshift=-1.6cm]current page.north west)
+    rectangle
+    ([xshift=-1.6cm,yshift=1.6cm]current page.south east);
+  \draw[line width=0.8pt, color=HustRed]
+    ([xshift=1.98cm,yshift=-1.78cm]current page.north west)
+    rectangle
+    ([xshift=-1.78cm,yshift=1.78cm]current page.south east);
+  % Góc trang trí
+  \fill[HustNavy] ([xshift=1.8cm,yshift=-1.6cm]current page.north west) rectangle ([xshift=2.4cm,yshift=-1.78cm]current page.north west);
+  \fill[HustNavy] ([xshift=-1.6cm,yshift=1.6cm]current page.south east) rectangle ([xshift=-2.2cm,yshift=1.78cm]current page.south east);
+\end{tikzpicture}
+
+\begin{center}
+  \vspace*{0.05cm}
+  {\sffamily\bfseries\fontsize{14}{17}\selectfont\color{HustNavy} ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.12cm]
+  {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustRed} KHOA TOÁN -- TIN}\\[0.08cm]
+  {\color{HustNavy}\rule{6.2cm}{0.9pt}}\\[0.38cm]
+
+  \includegraphics[height=3.25cm]{hust_logo.png}\\[0.38cm]
+
+  {\sffamily\bfseries\fontsize{13}{16}\selectfont\color{HustRed} BÁO CÁO BÀI TẬP LỚN CUỐI KỲ}\\[0.12cm]
+  {\sffamily\fontsize{11.5}{14}\selectfont\color{SlateText} HỌC PHẦN: \textbf{LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG} \quad (\textbf{MÃ HP: MI4090 -- K69})}\\[0.45cm]
+
+  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.28cm]
+  {\sffamily\bfseries\fontsize{21}{26}\selectfont\color{HustNavy} ĐỀ TÀI: HUST JUMP}\\[0.18cm]
+  {\sffamily\bfseries\fontsize{13}{17}\selectfont\color{HustNavyLight} THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER\\CHỦ ĐỀ SINH VIÊN BÁCH KHOA BẰNG UNITY VÀ C\#}\\[0.22cm]
+  \ifdefstring{\ReportEdition}{advanced}{%
+    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustRed} (PHIÊN BẢN NÂNG CAO --- CHUẨN LUẬN VĂN \& ĐỐI CHIẾU TOÀN DIỆN CHECKLIST MI4090)}%
+  }{%
+    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustNavy} (PHIÊN BẢN TIÊU CHUẨN --- BÁO CÁO TỔNG KẾT DỰ ÁN)}%
+  }\\[0.18cm]
+  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.48cm]
+
+  \begin{minipage}{0.94\textwidth}
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabular}{@{} L{4.7cm} L{9.3cm} @{}}
+    \sffamily\bfseries\textcolor{HustNavy}{Giảng viên hướng dẫn:} & \sffamily\textbf{TS. Trần Ngọc Thăng} \\
+    \sffamily\bfseries\textcolor{HustNavy}{Mã học phần / Nhóm:} & \sffamily MI4090 (K69) --- Nhóm 02 sinh viên \\
+    \sffamily\bfseries\textcolor{HustNavy}{Sinh viên thực hiện:} & \sffamily \textbf{Nguyễn Thanh Cương} \hfill MSSV: \textbf{202418857} \\
+                                                                   & \sffamily \textbf{Nguyễn Việt Cường}  \hfill MSSV: \textbf{202418861} \\
+    \sffamily\bfseries\textcolor{HustNavy}{Nền tảng công nghệ:} & \sffamily Unity 6 (\texttt{6000.6.10f1}), C\#, URP 2D, NUnit \\
+    \sffamily\bfseries\textcolor{HustNavy}{Kho mã nguồn GitHub:} & \sffamily\scriptsize\url{https://github.com/Boneman23/HUSTJUMP_Platformer2D} \\
+  \end{tabular}
+  \end{minipage}
+
+  \vfill
+  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{HustNavy} HÀ NỘI, NĂM 2026}
+  \vspace*{0.15cm}
+\end{center}
+\end{titlepage}
+
+% --- Trang phụ bìa & Phiếu Tự kê khai Khối lượng MI4090 ---
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\begingroup
+\setstretch{1.10}
+\chapter*{PHIẾU TỰ KÊ KHAI KHỐI LƯỢNG DỰ ÁN}
+\addcontentsline{toc}{chapter}{Phiếu tự kê khai khối lượng dự án}
+
+{\small Căn cứ theo Phiếu đánh giá Bài tập lớn cuối kỳ học phần \textbf{Lập trình hướng đối tượng (MI4090 -- K69)} dành cho loại đề tài \textbf{Lập trình Game --- Nhóm 02 người}, nhóm sinh viên thực hiện tự kê khai trung thực quy mô, khối lượng hiện trạng phiên bản phát hành \textbf{v1.0} như trình bày tại Bảng dưới đây.}
+
+\vspace{-4pt}
+\begin{table}[H]
+\centering
+\caption{Tự kê khai khối lượng sản phẩm và kiểm thử của nhóm (phiên bản v1.0)}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{} L{4.25cm} Y C{2.6cm} @{}}
+\toprule
+\hdr{Hạng mục kê khai} & \hdr{Số liệu thực tế trong kho mã nguồn v1.0} & \hdr{Phụ trách} \\
+\midrule
+Thể loại / Nhánh đề tài & Game 2D Platformer Real-time (chủ đề sinh viên ĐHBK Hà Nội) & Cả nhóm \\
+Quy mô nội dung chơi (PCU) & 03 màn chính thức (\texttt{GiaiTich1}, \texttt{GiaiTich2}, \texttt{GiaiTich3}) + \texttt{MainMenu} + \texttt{SampleScene} & TV1: Màn 1, 3; TV2: Màn 2, Menu \\
+Số lượng Use Case cốt lõi & 10 Use Case (\texttt{UC01}--\texttt{UC10}), chia đều 5/5 giữa hai thành viên & TV1 (5) / TV2 (5) \\
+Kiểu thực thể / Lớp UML & 22 kiểu trong UML chính + 4 lớp/mô hình thuần C\# (\texttt{HustJump.Core}) + 4 lớp kiểm thử & TV1 / TV2 \\
+Quy mô mã nguồn \& tài nguyên & 245 tệp dự án (gồm \texttt{.meta}), 24 tệp C\# (\textbf{1.418 dòng}), 3 Prefab, 5 Scene & TV1: 101 / TV2: 144 tệp \\
+Thuật toán lõi đã phân tích & 4 thuật toán: \texttt{OverlapCircle}, \texttt{PingPong+Lerp}, \texttt{SmoothDamp}, \texttt{Clamp} & TV1 (2) / TV2 (2) \\
+Mẫu thiết kế GoF áp dụng & 03 mẫu thuộc 02 nhóm: \textbf{Observer}, \textbf{Singleton}, \textbf{Template Method} & TV1 + TV2 \\
+Kiểm thử tự động (Unit Test) & \textbf{30/30 EditMode Unit Tests PASS} (NUnit, assembly tách Unity \texttt{HustJump.Core}) & TV1 + TV2 \\
+Kế hoạch kịch bản kiểm thử & 220 kịch bản (22 chức năng cấp 3 $\times$ 10 ca EP/BVA/State/Exception) & TV1 + TV2 \\
+Đóng gói \& Bàn giao Clean-room & Bản dựng Windows (\texttt{HUSTJUMP.exe}), \texttt{README.md}, \texttt{LICENSE}, \texttt{CHANGELOG.md}, Slide báo cáo, \texttt{.gitignore} chuẩn Unity & Cả nhóm \\
+Lịch sử Git thực tế & 17 commits (bao gồm PR/Merge nhánh \texttt{feature/nvc}, \texttt{feature/ntc} vào \texttt{main}) & TV1 + TV2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{-6pt}
+\noindent\begin{minipage}{\textwidth}
+\begin{infobox}[Nguyên tắc trung thực học thuật của báo cáo]
+\footnotesize
+Mọi thông số về lớp, phương thức, thuật toán, số lượng màn chơi, cơ chế lưu trữ (\texttt{PlayerPrefs}) và kiểm thử trong báo cáo này đều phản ánh chính xác mã nguồn phiên bản \textbf{v1.0} tại kho GitHub. Các tiêu chí nâng cao trong phiếu đánh giá chưa hoàn thiện ở \textbf{v1.0} (ví dụ: mở rộng lên $\ge 7$ màn, bổ sung $\ge 4$ loại kẻ địch AI, chuyển lưu trữ sang JSON, áp dụng Constructor Injection/DI triệt để, Object Pool và cây \texttt{CustomException}) được phân tích thẳng thắn ở cột \textbf{Hạn chế / Kế hoạch v2.0} trong Chương~6.
+\end{infobox}
+\end{minipage}
+\endgroup
+\clearpage
+
+% --- Phiếu Checklist tự đánh giá MI4090 (2 trang in nộp trực tiếp) ---
+\input{sections/checklist_self_eval.tex}
+
+% --- Lời cam đoan ---
+\chapter*{LỜI CAM ĐOAN}
+\addcontentsline{toc}{chapter}{Lời cam đoan}
+
+Chúng tôi là \textbf{Nguyễn Thanh Cương (MSSV: 202418857)} và \textbf{Nguyễn Việt Cường (MSSV: 202418861)}, sinh viên khóa K69, Đại học Bách khoa Hà Nội, xin cam đoan rằng báo cáo và sản phẩm phần mềm \textbf{HUST JUMP} là kết quả nghiên cứu, thiết kế và triển khai thực tế của cả hai thành viên trong nhóm dưới sự hướng dẫn của \textbf{TS. Trần Ngọc Thăng}.
+
+Tất cả các số liệu phân tích, sơ đồ kiến trúc, mô hình hướng đối tượng, số lượng tệp mã nguồn, kết quả kiểm thử tự động (\textbf{30/30 Unit Tests PASS}) và hình ảnh minh họa trong báo cáo đều được trích xuất trực tiếp từ sản phẩm thực chạy phiên bản \textbf{v1.0} tại kho lưu trữ GitHub công khai của nhóm. Các tài liệu, thư viện mã nguồn mở và trò chơi tham khảo trên nền tảng \textit{itch.io} đều được trích dẫn nguồn gốc rõ ràng trong phần Tài liệu tham khảo.
+
+Chúng tôi hoàn toàn chịu trách nhiệm về tính chính xác và trung thực của toàn bộ nội dung được trình bày trong báo cáo này.
+
+\vspace{1.2cm}
+\noindent\begin{tabular}{@{} C{0.47\textwidth} C{0.47\textwidth} @{}}
+  \textbf{Thành viên 1} & \textbf{Thành viên 2} \\[1.6cm]
+  \textbf{Nguyễn Thanh Cương} & \textbf{Nguyễn Việt Cường} \\
+  MSSV: 202418857 & MSSV: 202418861 \\
+\end{tabular}
+
+% --- Lời cảm ơn ---
+\chapter*{LỜI CẢM ƠN}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+
+Trước hết, nhóm chúng tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất tới \textbf{TS. Trần Ngọc Thăng}, giảng viên phụ trách học phần \textbf{MI4090 -- Lập trình hướng đối tượng} tại Đại học Bách khoa Hà Nội. Trong suốt quá trình học tập và thực hiện bài tập lớn, thầy đã tận tình truyền đạt những kiến thức nền tảng vững chắc về tư duy hướng đối tượng, nguyên lý thiết kế SOLID, mẫu thiết kế GoF, quy chuẩn kiểm thử phần mềm và trực tiếp định hướng, phản biện giúp nhóm nhận diện rõ các điểm mạnh cũng như những hạn chế cần cải thiện trong kiến trúc mã nguồn của dự án \textbf{HUST JUMP}.
+
+Nhóm cũng xin trân trọng cảm ơn các bạn sinh viên cùng lớp học phần đã tham gia chơi thử, đóng góp những nhận xét thiết thực về cảm giác điều khiển, độ khó của các màn chơi và tính trực quan của giao diện. Những góp ý này là cơ sở quan trọng để nhóm hoàn thiện bản phát hành đầu tiên và hoạch định lộ trình phát triển phiên bản tiếp theo.
+
+Do thời gian và kinh nghiệm thực tế còn nhất định, báo cáo không tránh khỏi những thiếu sót. Nhóm rất mong tiếp tục nhận được sự chỉ dẫn và góp ý quý báu từ thầy để ngày càng nâng cao chất lượng sản phẩm cũng như năng lực kỹ thuật phần mềm.
+
+% --- Tóm tắt Tiếng Việt & Tiếng Anh ---
+\begingroup
+\setstretch{1.15}
+\chapter*{TÓM TẮT BÁO CÁO}
+\addcontentsline{toc}{chapter}{Tóm tắt báo cáo}
+
+\noindent\textbf{Tiếng Việt.} Báo cáo này trình bày quá trình khảo sát, phân tích, thiết kế, cài đặt và kiểm thử trò chơi 2D Platformer \textbf{HUST JUMP} --- đồ án học phần \textit{Lập trình hướng đối tượng (MI4090, K69)} tại Đại học Bách khoa Hà Nội. Lấy cảm hứng từ hành trình vượt qua các học phần đại cương của sinh viên Bách khoa, trò chơi đặt người chơi vào vai nhân vật \textit{Huster} di chuyển, nhảy qua các nền tảng tĩnh và di chuyển dọc, thu thập vật phẩm điểm số (\texttt{C}, \texttt{B}, \texttt{A}, \texttt{A+}, và \texttt{F} đã cài đặt trong mã nguồn), né bẫy gai và vùng vực sâu, kích hoạt cờ điểm hồi sinh (\textit{Checkpoint}) và đi qua cổng đích để mở khóa tuần tự 03 màn chơi \textit{Giải Tích 1}, \textit{Giải Tích 2} và \textit{Giải Tích 3}.
+
+Về mặt kỹ thuật phần mềm, dự án được phát triển trên \textbf{Unity 6 (\texttt{6000.6.10f1})} với đường ống đồ họa \textbf{URP 2D} và ngôn ngữ \textbf{C\#}, tổ chức theo kiến trúc phân tầng gồm 03 tầng (\textit{Giao diện}, \textit{Điều phối}, \textit{Miền \& Lõi Gameplay}) và quản trị theo quy trình nhóm 02 thành viên trong 03 giai đoạn độc lập không xung đột tệp tin (245 tệp dự án, 24 tệp mã nguồn C\# với 1.418 dòng). Hệ thống vận dụng đầy đủ 04 tính chất cốt lõi của OOP, 06 loại quan hệ UML chuẩn và 03 mẫu thiết kế GoF (\textbf{Observer}, \textbf{Singleton}, \textbf{Template Method}). Đặc biệt, tầng logic miền thuần C\# (\texttt{HustJump.Core}) được tách biệt hoàn toàn khỏi \texttt{UnityEngine}, cho phép thực thi thành công \textbf{30/30 bài kiểm thử đơn vị NUnit (EditMode)}.
+
+\vspace{0.32cm}
+\noindent\textbf{Abstract (English).} This report documents the survey, object-oriented analysis, architectural design, implementation, and verification of \textbf{HUST JUMP}, a pixel-art 2D platformer developed in \textbf{Unity 6 (\texttt{6000.6.10f1})} and \textbf{C\#} for the \textit{Object-Oriented Programming (MI4090, K69)} course at Hanoi University of Science and Technology (HUST). Following a student-themed progression across three Calculus stages (\textit{GiaiTich1}--\textit{GiaiTich3}), the game integrates core platforming mechanics including grounded jumping, vertically oscillating platforms, grade collectibles (\texttt{C}/\texttt{B}/\texttt{A}/\texttt{A+}/\texttt{F}), static traps, respawn checkpoints, kill zones, level-unlocking gates, in-game pause/resume state persistence, and a complete menu and selection flow.
+
+Structurally, the 245-file project (24 C\# scripts, 1,418 lines) follows a three-tier architecture (\textit{Presentation/UI}, \textit{Application/Management}, and \textit{Domain/Core Gameplay}) and applies the four pillars of OOP, six UML relationships, and three Gang of Four design patterns (\textbf{Observer}, \textbf{Singleton}, and \textbf{Template Method}). To ensure deterministic, engine-independent verification, pure domain logic is isolated inside the \texttt{HustJump.Core} assembly with zero \texttt{UnityEngine} dependencies, achieving \textbf{30/30 passing NUnit EditMode unit tests}. An honest self-assessment against the 20-item MI4090 evaluation rubric is presented alongside a structured roadmap toward version~2.0.
+
+\vspace{0.28cm}
+\noindent\textbf{Từ khóa:} \textit{Lập trình hướng đối tượng (OOP), Unity 6, Game 2D Platformer, Thiết kế UML, Design Patterns (GoF), Kiểm thử đơn vị NUnit, HUST JUMP, MI4090.}
+\endgroup
+\clearpage
+
+% --- Mục lục, Danh mục hình vẽ & bảng biểu ---
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{Danh mục hình vẽ và sơ đồ}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
+\listoftables
+
+% --- Danh mục thuật ngữ & chữ viết tắt ---
+\chapter*{DANH MỤC KÝ HIỆU VÀ THUẬT NGỮ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{Danh mục ký hiệu và thuật ngữ viết tắt}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{} L{2.85cm} L{4.6cm} Y @{}}
+\toprule
+\hdr{Ký hiệu / Viết tắt} & \hdr{Thuật ngữ đầy đủ} & \hdr{Giải nghĩa trong phạm vi đồ án} \\
+\midrule
+API & Application Programming Interface & Giao diện lập trình ứng dụng do Unity hoặc mô-đun nội bộ cung cấp. \\
+BVA & Boundary Value Analysis & Kỹ thuật kiểm thử giá trị biên (ví dụ: $\text{HP} = 0$, $\text{HP} = 5$, chỉ số màn biên). \\
+DI / DIP & Dependency Injection / Dependency Inversion Principle & Tiêm phụ thuộc và nguyên lý đảo ngược phụ thuộc giữa tầng cao và tầng thấp. \\
+DRY & Don't Repeat Yourself & Nguyên lý tránh lặp lại mã nguồn/quy tắc nghiệp vụ tại nhiều vị trí. \\
+EP & Equivalence Partitioning & Kỹ thuật phân hoạch lớp tương đương trong thiết kế ca kiểm thử hộp đen. \\
+FPS & Frames Per Second & Số khung hình được hiển thị trong một giây. \\
+GoF & Gang of Four & Nhóm 4 tác giả định nghĩa 23 mẫu thiết kế hướng đối tượng kinh điển. \\
+GUID & Globally Unique Identifier & Mã định danh duy nhất 32 ký tự hex lưu trong tệp \texttt{.meta} của Unity. \\
+HP & Health Points & Điểm máu của nhân vật chính, luôn thỏa bất biến $0 \le \text{HP} \le 5$. \\
+HUD & Heads-Up Display & Giao diện thông tin trực quan hiển thị điểm và máu khi đang chơi. \\
+HUST & Hanoi University of Science and Technology & Đại học Bách khoa Hà Nội. \\
+ISP & Interface Segregation Principle & Nguyên lý phân tách giao diện thành các hợp đồng nhỏ theo vai trò. \\
+LSP & Liskov Substitution Principle & Nguyên lý thay thế lớp con vào vị trí lớp cha mà không làm sai hành vi. \\
+OCP & Open/Closed Principle & Nguyên lý mở để mở rộng tính năng mới, đóng đối với sửa đổi lớp cũ. \\
+OOP & Object-Oriented Programming & Lập trình hướng đối tượng với 4 tính chất: đóng gói, kế thừa, đa hình, trừu tượng. \\
+PCU & Playable Content Unit & Đơn vị nội dung chơi được dùng trong chuẩn định mức đánh giá MI4090. \\
+PR & Pull Request & Yêu cầu gộp nhánh kiểm duyệt mã nguồn trên nền tảng GitHub. \\
+SRP & Single Responsibility Principle & Nguyên lý đơn trách nhiệm: mỗi lớp chỉ đảm nhận một lý do thay đổi. \\
+UC & Use Case & Trường hợp sử dụng mô tả tương tác giữa tác nhân và hệ thống. \\
+UI / UX & User Interface / User Experience & Giao diện người dùng và trải nghiệm tương tác khi chơi. \\
+UML & Unified Modeling Language & Ngôn ngữ mô hình hóa thống nhất (Class, State Machine, Sequence, Package). \\
+URP 2D & Universal Render Pipeline 2D & Đường ống kết xuất đồ họa đa năng tối ưu cho trò chơi 2D của Unity 6. \\
+VO & Value Object & Đối tượng giá trị bất biến biểu diễn khái niệm miền không mang định danh riêng. \\
+WBS & Work Breakdown Structure & Sơ đồ phân rã chức năng theo cấu trúc phân cấp hình cây. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
