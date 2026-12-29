@@ -7,6 +7,10 @@ public class GameManager : MonoBehaviour
 
     public int Score { get; private set; }
     public event Action<int> OnScoreChanged;
+
+    // Composition Root: tạo GradeBook (GoF Factory/Registry + Strategy) ở lõi và
+    // tiêm cho các MonoBehaviour dùng chung (DIP/DI) thay vì mỗi nơi tự new/hard-code.
+    public HustJump.Core.GradeBook Grades { get; private set; }
     [SerializeField] private GameObject gameOverPanel;
     private Vector2 checkpoint;
     private PlayerCharacter player;
@@ -16,6 +20,7 @@ public class GameManager : MonoBehaviour
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         Score = 0;
+        Grades = new HustJump.Core.GradeBook();   // tiêm luật điểm từ lõi (OCP: thêm/đổi luật qua Register)
         Time.timeScale = 1f;
     }
 

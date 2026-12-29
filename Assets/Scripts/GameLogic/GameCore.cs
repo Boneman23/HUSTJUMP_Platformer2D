@@ -94,7 +94,9 @@ namespace HustJump.Core
         public LevelProgress(int count, int unlocked = 1)
         {
             Count = count;
-            Unlocked = unlocked < 1 ? 1 : unlocked;
+            if (unlocked < 1) unlocked = 1;                        // save hỏng/thiếu -> tối thiểu mở màn 1
+            if (count >= 1 && unlocked > count) unlocked = count;  // save hỏng số lớn -> không mở quá số màn
+            Unlocked = unlocked;
         }
 
         public bool IsUnlocked(int index) => index >= 0 && index < Unlocked;

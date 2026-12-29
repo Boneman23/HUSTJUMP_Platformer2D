@@ -27,10 +27,18 @@ public class GradeCollectible : Collectible
     //  F   : -10 điểm, -1 máu
     public override void Collect(PlayerCharacter player)
     {
-        GameManager.Instance.AddScore(scoreValue);
+        // Lấy luật điểm từ GradeBook (Strategy/Factory) ở lõi HustJump.Core thay vì
+        // hard-code trong MonoBehaviour: GoF được GỌI lúc chạy (4.6), luật nằm ở
+        // engine (3.1), phụ thuộc tiêm qua Composition Root GameManager (DIP/DI 4.5).
+        // Ánh xạ enum theo TÊN (an toàn dù thứ tự 2 enum khác nhau).
+        var core = (HustJump.Core.GradeType)System.Enum.Parse(
+            typeof(HustJump.Core.GradeType), grade.ToString());
+        var rule = GameManager.Instance.Grades.Get(core);
 
-        if (healthDelta > 0) player.Health.Heal(healthDelta);
-        else if (healthDelta < 0) player.Health.TakeDamage(-healthDelta);
+        GameManager.Instance.AddScore(rule.Score);
+
+        if (rule.HealthDelta > 0) player.Health.Heal(rule.HealthDelta);
+        else if (rule.HealthDelta < 0) player.Health.TakeDamage(-rule.HealthDelta);
 
         if (collectEffect != null)
             Instantiate(collectEffect, transform.position, Quaternion.identity);
