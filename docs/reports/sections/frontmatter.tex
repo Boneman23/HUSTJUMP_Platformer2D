@@ -4,55 +4,44 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
-  \draw[line width=2.2pt, color=HustNavy]
-    ([xshift=1.8cm,yshift=-1.6cm]current page.north west)
+  \draw[line width=1.8pt, color=black]
+    ([xshift=2.2cm,yshift=-1.8cm]current page.north west)
     rectangle
-    ([xshift=-1.6cm,yshift=1.6cm]current page.south east);
-  \draw[line width=0.8pt, color=HustRed]
-    ([xshift=1.98cm,yshift=-1.78cm]current page.north west)
+    ([xshift=-1.8cm,yshift=1.8cm]current page.south east);
+  \draw[line width=0.6pt, color=black]
+    ([xshift=2.35cm,yshift=-1.95cm]current page.north west)
     rectangle
-    ([xshift=-1.78cm,yshift=1.78cm]current page.south east);
-  % Góc trang trí
-  \fill[HustNavy] ([xshift=1.8cm,yshift=-1.6cm]current page.north west) rectangle ([xshift=2.4cm,yshift=-1.78cm]current page.north west);
-  \fill[HustNavy] ([xshift=-1.6cm,yshift=1.6cm]current page.south east) rectangle ([xshift=-2.2cm,yshift=1.78cm]current page.south east);
+    ([xshift=-1.95cm,yshift=1.95cm]current page.south east);
 \end{tikzpicture}
 
 \begin{center}
-  \vspace*{0.05cm}
-  {\sffamily\bfseries\fontsize{14}{17}\selectfont\color{HustNavy} ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.12cm]
-  {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustRed} KHOA TOÁN -- TIN}\\[0.08cm]
-  {\color{HustNavy}\rule{6.2cm}{0.9pt}}\\[0.38cm]
+  \vspace*{0.2cm}
+  {\bfseries\fontsize{14}{17}\selectfont ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.15cm]
+  {\bfseries\fontsize{13}{16}\selectfont KHOA TOÁN -- TIN}\\[0.2cm]
+  \rule{5.5cm}{0.6pt}\\[0.8cm]
 
-  \includegraphics[height=3.25cm]{hust_logo.png}\\[0.38cm]
+  \includegraphics[height=3.4cm]{hust_logo.png}\\[0.9cm]
 
-  {\sffamily\bfseries\fontsize{13}{16}\selectfont\color{HustRed} BÁO CÁO BÀI TẬP LỚN CUỐI KỲ}\\[0.12cm]
-  {\sffamily\fontsize{11.5}{14}\selectfont\color{SlateText} HỌC PHẦN: \textbf{LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG} \quad (\textbf{MÃ HP: MI4090 -- K69})}\\[0.45cm]
+  {\bfseries\fontsize{16}{20}\selectfont BÁO CÁO BÀI TẬP LỚN}\\[0.25cm]
+  {\fontsize{13}{16}\selectfont\textbf{Học phần: Lập trình hướng đối tượng (MI4090 -- K69)}}\\[1.1cm]
 
-  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.28cm]
-  {\sffamily\bfseries\fontsize{21}{26}\selectfont\color{HustNavy} ĐỀ TÀI: HUST JUMP}\\[0.18cm]
-  {\sffamily\bfseries\fontsize{13}{17}\selectfont\color{HustNavyLight} THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER\\CHỦ ĐỀ SINH VIÊN BÁCH KHOA BẰNG UNITY VÀ C\#}\\[0.22cm]
-  \ifdefstring{\ReportEdition}{advanced}{%
-    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustRed} (PHIÊN BẢN NÂNG CAO --- CHUẨN LUẬN VĂN \& ĐỐI CHIẾU TOÀN DIỆN CHECKLIST MI4090)}%
-  }{%
-    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustNavy} (PHIÊN BẢN TIÊU CHUẨN --- BÁO CÁO TỔNG KẾT DỰ ÁN)}%
-  }\\[0.18cm]
-  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.48cm]
+  {\bfseries\fontsize{18}{24}\selectfont ĐỀ TÀI: HUST JUMP}\\[0.35cm]
+  {\bfseries\fontsize{13.5}{18}\selectfont THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER\\CHỦ ĐỀ SINH VIÊN BÁCH KHOA BẰNG UNITY VÀ C\#}\\[1.4cm]
 
-  \begin{minipage}{0.94\textwidth}
-  \renewcommand{\arraystretch}{1.32}
-  \begin{tabular}{@{} L{4.7cm} L{9.3cm} @{}}
-    \sffamily\bfseries\textcolor{HustNavy}{Giảng viên hướng dẫn:} & \sffamily\textbf{TS. Trần Ngọc Thăng} \\
-    \sffamily\bfseries\textcolor{HustNavy}{Mã học phần / Nhóm:} & \sffamily MI4090 (K69) --- Nhóm 02 sinh viên \\
-    \sffamily\bfseries\textcolor{HustNavy}{Sinh viên thực hiện:} & \sffamily \textbf{Nguyễn Thanh Cương} \hfill MSSV: \textbf{202418857} \\
-                                                                   & \sffamily \textbf{Nguyễn Việt Cường}  \hfill MSSV: \textbf{202418861} \\
-    \sffamily\bfseries\textcolor{HustNavy}{Nền tảng công nghệ:} & \sffamily Unity 6 (\texttt{6000.6.10f1}), C\#, URP 2D, NUnit \\
-    \sffamily\bfseries\textcolor{HustNavy}{Kho mã nguồn GitHub:} & \sffamily\scriptsize\url{https://github.com/Boneman23/HUSTJUMP_Platformer2D} \\
+  \begin{minipage}{0.88\textwidth}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{@{} L{4.8cm} L{8.2cm} @{}}
+    \textbf{Giảng viên hướng dẫn:} & TS. Trần Ngọc Thăng \\
+    \textbf{Mã lớp học:} & 174374 \\
+    \textbf{Nhóm thực hiện:} & Nhóm 31 \\
+    \textbf{Sinh viên thực hiện:} & Nguyễn Thanh Cương -- MSSV: 202418857 \\
+                                   & Nguyễn Việt Cường -- MSSV: 202418861 \\
   \end{tabular}
   \end{minipage}
 
   \vfill
-  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{HustNavy} HÀ NỘI, NĂM 2026}
-  \vspace*{0.15cm}
+  {\bfseries\fontsize{12}{15}\selectfont Hà Nội, tháng 12 năm 2026}
+  \vspace*{0.3cm}
 \end{center}
 \end{titlepage}
 
