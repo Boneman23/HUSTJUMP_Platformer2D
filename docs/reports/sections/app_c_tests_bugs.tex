@@ -51,8 +51,8 @@
 \end{longtable}
 \endgroup
 
-\section{Danh mục 10 Integration Test (\texttt{GameCoreIntegrationTests.cs})}
-Khác với Unit Test (kiểm 1 lớp), các ca dưới đây ghép nhiều thành phần lõi để kiểm một lượt nghiệp vụ hoàn chỉnh (nhặt vật phẩm, thông báo điểm), chạy ở EditMode không cần scene.
+\section{Danh mục 16 Integration Test (\texttt{GameCoreIntegrationTests.cs} + \texttt{GameCoreSaveLoadRegressionTests.cs})}
+Khác với Unit Test (kiểm 1 lớp), các ca dưới đây ghép nhiều thành phần lõi để kiểm một lượt nghiệp vụ hoàn chỉnh (nhặt vật phẩm, thông báo điểm, lưu/nạp tiến độ), chạy ở EditMode không cần scene.
 \begingroup\footnotesize
 \begin{longtable}{@{} C{0.7cm} L{3.9cm} L{4.6cm} C{1.0cm} @{}}
 \toprule
@@ -68,6 +68,12 @@ Khác với Unit Test (kiểm 1 lớp), các ca dưới đây ghép nhiều thà
 8 & \texttt{Detach\_StopsReceiving} & Sau detach, observer ngừng nhận thông báo. & \passbadge \\
 9 & \texttt{MultipleObservers\_AllNotified} & Nhiều observer đều nhận cùng giá trị điểm mới. & \passbadge \\
 10 & \texttt{Attach\_SameObserverTwice} & Đăng ký trùng một observer chỉ tính một lần. & \passbadge \\
+11 & \texttt{SaveLoad\_RoundTrip\_Preserves} & Save/Load: lưu trạng thái mở khóa màn rồi nạp lại giữ nguyên 100\%. & \passbadge \\
+12 & \texttt{Load\_CorruptNegativeUnlocked} & Save hỏng (giá trị âm): không crash, kẹp an toàn về 1. & \passbadge \\
+13 & \texttt{Load\_UnlockedBeyondCount} & Save ghi số lớn bất thường: không mở màn không tồn tại. & \passbadge \\
+14 & \texttt{B4\_GradeBook\_A\_B\_NotSwapped} & Regression B4: A=(+10,+1), B=(+5,0) không bị hoán đổi. & \passbadge \\
+15 & \texttt{B6\_RepeatedFatalPickup} & Regression B6: nhặt F nhiều lần, máu kẹp 0 không âm. & \passbadge \\
+16 & \texttt{Regression\_ScoreRecover} & Điểm phục hồi đúng sau khi âm (-10 rồi +20 = 10). & \passbadge \\
 \bottomrule
 \end{longtable}\endgroup
 
@@ -116,7 +122,7 @@ Khác với Unit Test (kiểm 1 lớp), các ca dưới đây ghép nhiều thà
 \texttt{BUG-04} & Hồi máu bằng A/A+ có nguy cơ vượt trần 5 & Chưa kẹp biên trên khi áp delta dương & Kẹp Mathf.Min trong Health và khóa bằng HealthModelTests & Heal\_ClampsAtMax & Đã khóa \\
 \texttt{BUG-05} & Lỗi mất tham chiếu GUID khi gộp file giữa 2 nhánh & Copy thiếu tệp .meta đồng hành & Đặt quy ước bắt buộc giữ nguyên 100\% .meta trong 3 giai đoạn & Kiểm toán 0 lỗi & Đã sửa \\
 \texttt{BUG-06} & Điểm âm khi nhặt F tại 0 điểm & ScoreModel không chặn dưới 0 & Chốt đặc tả nghiệp vụ nợ tín chỉ và kiểm chứng qua test & Add\_Negative & Đã chốt \\
-\texttt{BUG-07} & Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 & Tài liệu chưa đồng bộ với mã nguồn cuối & Sửa toàn bộ Slide 9, 15, 16, 18, 20--24, 27, 28 sang C\# chuẩn \& 40/40 & Rà soát XML + PNG & Đã sửa \\
+\texttt{BUG-07} & Slide báo cáo cũ dùng giả mã, tên hàm sai (ApplyEffect) và ghi 28/28 & Tài liệu chưa đồng bộ với mã nguồn cuối & Sửa toàn bộ Slide 9, 15, 16, 18, 20--24, 27, 28 sang C\# chuẩn \& 46/46 & Rà soát XML + PNG & Đã sửa \\
 \texttt{BUG-08} & Tên sản phẩm trên cửa sổ bản Build hiện 'My project' & Chưa đổi ProductName trong ProjectSettings & Ghi nhận vào hạng mục cập nhật bản Build v2.0 & Build audit & Kế hoạch v2 \\
 \bottomrule
 \end{tabularx}

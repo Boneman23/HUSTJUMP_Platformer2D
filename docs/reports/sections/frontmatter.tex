@@ -4,44 +4,55 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
-  \draw[line width=1.8pt, color=black]
-    ([xshift=2.2cm,yshift=-1.8cm]current page.north west)
+  \draw[line width=2.2pt, color=HustNavy]
+    ([xshift=1.8cm,yshift=-1.6cm]current page.north west)
     rectangle
-    ([xshift=-1.8cm,yshift=1.8cm]current page.south east);
-  \draw[line width=0.6pt, color=black]
-    ([xshift=2.35cm,yshift=-1.95cm]current page.north west)
+    ([xshift=-1.6cm,yshift=1.6cm]current page.south east);
+  \draw[line width=0.8pt, color=HustRed]
+    ([xshift=1.98cm,yshift=-1.78cm]current page.north west)
     rectangle
-    ([xshift=-1.95cm,yshift=1.95cm]current page.south east);
+    ([xshift=-1.78cm,yshift=1.78cm]current page.south east);
+  % Góc trang trí
+  \fill[HustNavy] ([xshift=1.8cm,yshift=-1.6cm]current page.north west) rectangle ([xshift=2.4cm,yshift=-1.78cm]current page.north west);
+  \fill[HustNavy] ([xshift=-1.6cm,yshift=1.6cm]current page.south east) rectangle ([xshift=-2.2cm,yshift=1.78cm]current page.south east);
 \end{tikzpicture}
 
 \begin{center}
-  \vspace*{0.2cm}
-  {\bfseries\fontsize{14}{17}\selectfont ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.15cm]
-  {\bfseries\fontsize{13}{16}\selectfont KHOA TOÁN -- TIN}\\[0.2cm]
-  \rule{5.5cm}{0.6pt}\\[0.8cm]
+  \vspace*{0.05cm}
+  {\sffamily\bfseries\fontsize{14}{17}\selectfont\color{HustNavy} ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[0.12cm]
+  {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustRed} KHOA TOÁN -- TIN}\\[0.08cm]
+  {\color{HustNavy}\rule{6.2cm}{0.9pt}}\\[0.38cm]
 
-  \includegraphics[height=3.4cm]{hust_logo.png}\\[0.9cm]
+  \includegraphics[height=3.25cm]{hust_logo.png}\\[0.38cm]
 
-  {\bfseries\fontsize{16}{20}\selectfont BÁO CÁO BÀI TẬP LỚN}\\[0.25cm]
-  {\fontsize{13}{16}\selectfont\textbf{Học phần: Lập trình hướng đối tượng (MI4090 -- K69)}}\\[1.1cm]
+  {\sffamily\bfseries\fontsize{13}{16}\selectfont\color{HustRed} BÁO CÁO BÀI TẬP LỚN CUỐI KỲ}\\[0.12cm]
+  {\sffamily\fontsize{11.5}{14}\selectfont\color{SlateText} HỌC PHẦN: \textbf{LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG} \quad (\textbf{MÃ HP: MI4090 -- K69})}\\[0.45cm]
 
-  {\bfseries\fontsize{18}{24}\selectfont ĐỀ TÀI: HUST JUMP}\\[0.35cm]
-  {\bfseries\fontsize{13.5}{18}\selectfont THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER\\CHỦ ĐỀ SINH VIÊN BÁCH KHOA BẰNG UNITY VÀ C\#}\\[1.4cm]
+  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.28cm]
+  {\sffamily\bfseries\fontsize{21}{26}\selectfont\color{HustNavy} ĐỀ TÀI: HUST JUMP}\\[0.18cm]
+  {\sffamily\bfseries\fontsize{13}{17}\selectfont\color{HustNavyLight} THIẾT KẾ VÀ PHÁT TRIỂN TRÒ CHƠI 2D PLATFORMER\\CHỦ ĐỀ SINH VIÊN BÁCH KHOA BẰNG UNITY VÀ C\#}\\[0.22cm]
+  \ifdefstring{\ReportEdition}{advanced}{%
+    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustRed} (PHIÊN BẢN NÂNG CAO --- CHUẨN LUẬN VĂN \& ĐỐI CHIẾU TOÀN DIỆN CHECKLIST MI4090)}%
+  }{%
+    {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{HustNavy} (PHIÊN BẢN TIÊU CHUẨN --- BÁO CÁO TỔNG KẾT DỰ ÁN)}%
+  }\\[0.18cm]
+  {\color{HustNavy}\rule{13.4cm}{1.6pt}}\\[0.48cm]
 
-  \begin{minipage}{0.88\textwidth}
-  \renewcommand{\arraystretch}{1.4}
-  \begin{tabular}{@{} L{4.8cm} L{8.2cm} @{}}
-    \textbf{Giảng viên hướng dẫn:} & TS. Trần Ngọc Thăng \\
-    \textbf{Mã lớp học:} & 174374 \\
-    \textbf{Nhóm thực hiện:} & Nhóm 31 \\
-    \textbf{Sinh viên thực hiện:} & Nguyễn Thanh Cương -- MSSV: 202418857 \\
-                                   & Nguyễn Việt Cường -- MSSV: 202418861 \\
+  \begin{minipage}{0.94\textwidth}
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabular}{@{} L{4.7cm} L{9.3cm} @{}}
+    \sffamily\bfseries\textcolor{HustNavy}{Giảng viên hướng dẫn:} & \sffamily\textbf{TS. Trần Ngọc Thăng} \\
+    \sffamily\bfseries\textcolor{HustNavy}{Mã học phần / Nhóm:} & \sffamily MI4090 (K69) --- Nhóm 02 sinh viên \\
+    \sffamily\bfseries\textcolor{HustNavy}{Sinh viên thực hiện:} & \sffamily \textbf{Nguyễn Thanh Cương} \hfill MSSV: \textbf{202418857} \\
+                                                                   & \sffamily \textbf{Nguyễn Việt Cường}  \hfill MSSV: \textbf{202418861} \\
+    \sffamily\bfseries\textcolor{HustNavy}{Nền tảng công nghệ:} & \sffamily Unity 6 (\texttt{6000.6.10f1}), C\#, URP 2D, NUnit \\
+    \sffamily\bfseries\textcolor{HustNavy}{Kho mã nguồn GitHub:} & \sffamily\scriptsize\url{https://github.com/Boneman23/HUSTJUMP_Platformer2D} \\
   \end{tabular}
   \end{minipage}
 
   \vfill
-  {\bfseries\fontsize{12}{15}\selectfont Hà Nội, tháng 12 năm 2026}
-  \vspace*{0.3cm}
+  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{HustNavy} HÀ NỘI, NĂM 2026}
+  \vspace*{0.15cm}
 \end{center}
 \end{titlepage}
 
@@ -73,7 +84,7 @@ Kiểu thực thể / Lớp UML & 22 kiểu trong UML chính + 9 lớp/mô hình
 Quy mô mã nguồn \& tài nguyên & 251 tệp dự án (gồm \texttt{.meta}), 28 tệp C\# (\textbf{1.684 dòng}), 3 Prefab, 5 Scene & TV1: 101 / TV2: 150 tệp \\
 Thuật toán lõi đã phân tích & 4 thuật toán: \texttt{OverlapCircle}, \texttt{PingPong+Lerp}, \texttt{SmoothDamp}, \texttt{Clamp} & TV1 (2) / TV2 (2) \\
 Mẫu thiết kế GoF áp dụng & 05 mẫu thuộc 03 nhóm: \textbf{Observer}, \textbf{Singleton}, \textbf{Template Method}, \textbf{Strategy}, \textbf{Factory} & TV1 + TV2 \\
-Kiểm thử tự động (NUnit) & \textbf{40/40 EditMode Tests PASS} = 30 Unit + 10 Integration (assembly tách Unity \texttt{HustJump.Core}) & TV1 + TV2 \\
+Kiểm thử tự động (NUnit) & \textbf{46/46 EditMode Tests PASS} = 30 Unit + 16 Integration (assembly tách Unity \texttt{HustJump.Core}) & TV1 + TV2 \\
 Kế hoạch kịch bản kiểm thử & 220 kịch bản (22 chức năng cấp 3 $\times$ 10 ca EP/BVA/State/Exception) & TV1 + TV2 \\
 Đóng gói \& Bàn giao Clean-room & Bản dựng Windows (\texttt{HUSTJUMP.exe}), \texttt{README.md}, \texttt{LICENSE}, \texttt{CHANGELOG.md}, Slide báo cáo, \texttt{.gitignore} chuẩn Unity & Cả nhóm \\
 Lịch sử Git thực tế & 41 commits (bao gồm PR/Merge nhánh \texttt{feature/nvc}, \texttt{feature/ntc} vào \texttt{main}) & TV1 + TV2 \\
@@ -112,7 +123,7 @@ Do thời gian và kinh nghiệm thực tế còn nhất định, báo cáo khô
 
 \noindent Báo cáo này trình bày quá trình khảo sát, phân tích, thiết kế, cài đặt và kiểm thử trò chơi 2D Platformer \textbf{HUST JUMP} --- đồ án học phần \textit{Lập trình hướng đối tượng (MI4090, K69)} tại Đại học Bách khoa Hà Nội. Lấy cảm hứng từ hành trình vượt qua các học phần đại cương của sinh viên Bách khoa, trò chơi đặt người chơi vào vai nhân vật \textit{Huster} di chuyển, nhảy qua các nền tảng tĩnh và di chuyển dọc, thu thập vật phẩm điểm số (\texttt{C}, \texttt{B}, \texttt{A}, \texttt{A+}, và \texttt{F} đã cài đặt trong mã nguồn), né bẫy gai và vùng vực sâu, kích hoạt cờ điểm hồi sinh (\textit{Checkpoint}) và đi qua cổng đích để mở khóa tuần tự 03 màn chơi \textit{Giải Tích 1}, \textit{Giải Tích 2} và \textit{Giải Tích 3}.
 
-Về mặt kỹ thuật phần mềm, dự án được phát triển trên \textbf{Unity 6 (\texttt{6000.6.10f1})} với đường ống đồ họa \textbf{URP 2D} và ngôn ngữ \textbf{C\#}, tổ chức theo kiến trúc phân tầng gồm 03 tầng (\textit{Giao diện}, \textit{Điều phối}, \textit{Miền \& Lõi Gameplay}) và quản trị theo quy trình nhóm 02 thành viên trong 03 giai đoạn độc lập không xung đột tệp tin (251 tệp dự án, 28 tệp mã nguồn C\# với 1.684 dòng). Hệ thống vận dụng đầy đủ 04 tính chất cốt lõi của OOP, 06 loại quan hệ UML chuẩn và 05 mẫu thiết kế GoF (\textbf{Observer}, \textbf{Singleton}, \textbf{Template Method}, \textbf{Strategy}, \textbf{Factory}). Đặc biệt, tầng logic miền thuần C\# (\texttt{HustJump.Core}) được tách biệt hoàn toàn khỏi \texttt{UnityEngine}, cho phép thực thi thành công \textbf{40/40 bài kiểm thử NUnit EditMode (30 đơn vị + 10 tích hợp)}.
+Về mặt kỹ thuật phần mềm, dự án được phát triển trên \textbf{Unity 6 (\texttt{6000.6.10f1})} với đường ống đồ họa \textbf{URP 2D} và ngôn ngữ \textbf{C\#}, tổ chức theo kiến trúc phân tầng gồm 03 tầng (\textit{Giao diện}, \textit{Điều phối}, \textit{Miền \& Lõi Gameplay}) và quản trị theo quy trình nhóm 02 thành viên trong 03 giai đoạn độc lập không xung đột tệp tin (251 tệp dự án, 28 tệp mã nguồn C\# với 1.684 dòng). Hệ thống vận dụng đầy đủ 04 tính chất cốt lõi của OOP, 06 loại quan hệ UML chuẩn và 05 mẫu thiết kế GoF (\textbf{Observer}, \textbf{Singleton}, \textbf{Template Method}, \textbf{Strategy}, \textbf{Factory}). Đặc biệt, tầng logic miền thuần C\# (\texttt{HustJump.Core}) được tách biệt hoàn toàn khỏi \texttt{UnityEngine}, cho phép thực thi thành công \textbf{46/46 bài kiểm thử NUnit EditMode (30 đơn vị + 16 tích hợp)}.
 
 \vspace{0.28cm}
 \noindent\textbf{Từ khóa:} \textit{Lập trình hướng đối tượng (OOP), Unity 6, Game 2D Platformer, Thiết kế UML, Design Patterns (GoF), Kiểm thử đơn vị NUnit, HUST JUMP, MI4090.}

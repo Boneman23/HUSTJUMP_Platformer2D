@@ -14,18 +14,18 @@ Chiến lược đảm bảo chất lượng của \textbf{HUST JUMP} kết hợ
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{fig_chart_testing.png}
-  \caption{Phân bố 40 test (30 Unit + 10 Integration) theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)}
+  \caption{Phân bố 46 test (30 Unit + 16 Integration) theo lớp kiểm thử (a) và cơ cấu 220 kịch bản kiểm thử theo kỹ thuật (b)}
   \label{fig:chart_testing}
 \end{figure}
 
-\section{Kết quả kiểm thử tự động (40/40 Tests PASS: 30 Unit + 10 Integration)}
+\section{Kết quả kiểm thử tự động (46/46 Tests PASS: 30 Unit + 16 Integration)}
 
-Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \texttt{HustJump.Tests.asmdef}) chứa \textbf{30 phương thức Unit Test} chia 04 nhóm lớp; bổ sung \texttt{GameCoreIntegrationTests.cs} với \textbf{10 Integration Test}, tổng \textbf{40 test} đạt \textbf{100\% (40/40 PASS)} mà không cần mở bất kỳ scene nào (Hình~\ref{fig:test_runner}).
+Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \texttt{HustJump.Tests.asmdef}) chứa \textbf{30 phương thức Unit Test} chia 04 nhóm lớp; bổ sung \texttt{GameCoreIntegrationTests.cs} (\textbf{10}) và \texttt{GameCoreSaveLoadRegressionTests.cs} (\textbf{6}: 3 Save/Load + 3 Regression) với tổng \textbf{16 Integration Test}, tổng \textbf{46 test} đạt \textbf{100\% (46/46 PASS)} mà không cần mở bất kỳ scene nào (Hình~\ref{fig:test_runner}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{fig_test_runner.png}
-  \caption{Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): \textbf{40/40 tests PASS}}
+  \caption{Ảnh chụp kết quả thực thi thực tế Unity Test Runner (EditMode): \textbf{46/46 tests PASS}}
   \label{fig:test_runner}
 \end{figure}
 
@@ -46,7 +46,7 @@ Tệp kiểm thử \texttt{Assets/Scripts/Test/GameCoreTests.cs} (assembly \text
 \texttt{PickupIntegrationTests} & \textbf{6} & \textit{(Integration)} Ghép \texttt{GradeBook}+\texttt{ScoreModel}+\texttt{HealthModel}: nhặt A/F, chuỗi C$\to$F, chết do F, khớp bảng \texttt{GradeEffect}, Live-OCP \texttt{Register}. & \passbadge\ (6/6) \\
 \texttt{ScoreObserverIntegrationTests} & \textbf{4} & \textit{(Integration)} Mẫu Observer \texttt{ScoreSubject}: attach nhận giá trị đầu, detach ngừng nhận, nhiều observer, chống đăng ký trùng (Mock \texttt{SpyObserver}). & \passbadge\ (4/4) \\
 \midrule
-\textbf{Tổng cộng} & \textbf{40} & \textbf{Đạt 100\% PASS độc lập khỏi UnityEngine (30 Unit + 10 Integration; vượt $\ge 18$ Unit \& $\ge 26$ tổng test).} & \passbadge\ (\textbf{40/40}) \\
+\textbf{Tổng cộng} & \textbf{46} & \textbf{Đạt 100\% PASS độc lập khỏi UnityEngine (30 Unit + 16 Integration; vượt $\ge 18$ Unit \& $\ge 26$ tổng test).} & \passbadge\ (\textbf{46/46}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

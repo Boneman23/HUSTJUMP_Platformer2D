@@ -130,7 +130,7 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 
 \subsection{Tiêu chí 5.1 --- Ma trận ca test (EP/BVA/State) và Unit Test tách Engine ($\ge 18$)}
 \begin{itemize}
-  \item \textbf{Thành phần A \& B:} Thiết kế đầy đủ ma trận truy vết \textbf{220 kịch bản} (Phụ lục~B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu \textbf{40/40 bài kiểm thử NUnit EditMode PASS (30 Unit + 10 Integration)} trên assembly thuần \texttt{HustJump.Core} (Phụ lục~C), vượt xa ngưỡng $\ge 18$ Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay \textit{tautology test}).
+  \item \textbf{Thành phần A \& B:} Thiết kế đầy đủ ma trận truy vết \textbf{220 kịch bản} (Phụ lục~B) phủ 04 kỹ thuật (EP, BVA, State, Exception). Về tự động hóa, dự án sở hữu \textbf{46/46 bài kiểm thử NUnit EditMode PASS (30 Unit + 16 Integration)} trên assembly thuần \texttt{HustJump.Core} (Phụ lục~C), vượt xa ngưỡng $\ge 18$ Unit Tests. Mọi ca test đều theo cấu trúc AAA rõ ràng và sử dụng khẳng định thực chất (không test getter/setter rỗng hay \textit{tautology test}).
 \end{itemize}
 
 \subsection{Tiêu chí 5.2 --- Integration Test, Playtest chéo ($\ge 15$) và Bug Log ($\ge 6$)}
@@ -140,5 +140,5 @@ Chương này mở rộng Bảng tổng hợp ở Chương~6 thành phần phân
 
 \subsection{Tiêu chí 5.3 --- Live Fault-Injection, Debugger và bảo vệ Code--Test ($\ge 26$)}
 \begin{itemize}
-  \item \textbf{Thành phần A \& B:} Toàn bộ \textbf{40/40 bài kiểm thử tự động PASS} (vượt định mức $\ge 26$ bài test), sẵn sàng cho kiểm tra đột biến (\textit{Mutation Check / Live Fault-Injection}) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu $[0,5]$, tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem \texttt{VP-18}, \texttt{VP-19} tại Phụ lục~E).
+  \item \textbf{Thành phần A \& B:} Toàn bộ \textbf{46/46 bài kiểm thử tự động PASS} (vượt định mức $\ge 26$ bài test), sẵn sàng cho kiểm tra đột biến (\textit{Mutation Check / Live Fault-Injection}) tại buổi chấm: bất kỳ sai lệch nào ở ngưỡng kẹp máu $[0,5]$, tham số âm, bảng điểm chữ hay chống tràn màn cuối đều bị bộ test phát hiện chuyển FAIL ngay lập tức (xem \texttt{VP-18}, \texttt{VP-19} tại Phụ lục~E).
 \end{itemize}
